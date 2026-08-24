@@ -175,7 +175,6 @@
     "signOut": "로그아웃",
     "signUp": "계정 만들기",
     "signedOutBody": "LingoDesk는 계정 없이도 완전히 작동합니다. 앱을 본인의 클라우드 작업 공간과 동기화하려는 경우에만 로그인하세요.",
-    "title": "계정",
     "unavailable": {
       "title": "이 빌드에서는 클라우드를 사용할 수 없습니다"
     },
@@ -365,6 +364,8 @@
       "one": "파일 1개",
       "other": "파일 {}개"
     },
+    "findLabel": "찾기",
+    "findReplace": "찾기 및 바꾸기",
     "hiddenLanguages": {
       "one": "언어 1개 더",
       "other": "언어 {}개 더"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "키 「{key}」을(를) 삭제했습니다.",
     "keyHelper": "점 표기법으로 키를 중첩된 JSON으로 묶습니다.",
     "keyLabel": "키",
+    "keyRenamedToast": "{key}(으)로 이름을 변경했습니다.",
     "languageCount": {
       "one": "1개 언어",
       "other": "{}개 언어"
     },
     "languageSourceSuffix": "{language}(원본)",
+    "matchCase": "대/소문자 구분",
     "missingOnly": "누락만 보기",
     "missingOnlyCount": "누락만 보기({count})",
     "noKeys": "키 없음",
     "noMatches": "현재 필터와 일치하는 키가 없습니다.",
     "noProvider": "제공업체 없음",
     "paginationSummary": "{lines}행 중 {start}-{end}행 - 키 {keys}개",
+    "placeholderMissing": "이 번역에 없습니다: {placeholders}",
+    "placeholderUnexpected": "원본 텍스트에 없습니다: {placeholders}",
+    "renameKey": "키 이름 변경",
+    "renameKeyBody": "각 언어의 값은 그대로 유지되고 키만 바뀝니다.",
+    "renameKeyLabel": "새 키",
+    "renameKeyTitle": "{key} 이름 변경",
+    "replaceAction": "바꾸기",
+    "replaceLabel": "바꿀 내용",
+    "replacePreview": "{count}개의 값이 변경됩니다",
+    "replacePreviewNone": "아직 일치하는 항목이 없습니다",
+    "replaceScope": "언어",
+    "replaceValuesOnly": "값만 바뀝니다 - 키는 그대로입니다.",
+    "replacedNone": "일치하는 항목이 없어 아무것도 바뀌지 않았습니다.",
+    "replacedToast": "{count}개의 값에서 텍스트를 바꿨습니다.",
     "searchHint": "키와 값 검색",
     "showInFolder": "폴더에서 보기",
     "sourceText": "원문",

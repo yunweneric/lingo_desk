@@ -175,7 +175,6 @@
     "signOut": "Oturumu kapat",
     "signUp": "Hesap oluştur",
     "signedOutBody": "LingoDesk hesap olmadan da eksiksiz çalışır. Yalnızca uygulamalarınızı kendi bulut çalışma alanınızla eşitlemek istiyorsanız oturum açın.",
-    "title": "Hesap",
     "unavailable": {
       "title": "Bu derlemede bulut kullanılamıyor"
     },
@@ -365,6 +364,8 @@
       "one": "1 dosya",
       "other": "{} dosya"
     },
+    "findLabel": "Bul",
+    "findReplace": "Bul ve değiştir",
     "hiddenLanguages": {
       "one": "1 dil daha",
       "other": "{} dil daha"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "“{key}” anahtarı silindi.",
     "keyHelper": "Nokta gösterimi anahtarları iç içe JSON olarak gruplar.",
     "keyLabel": "Anahtar",
+    "keyRenamedToast": "{key} olarak yeniden adlandırıldı.",
     "languageCount": {
       "one": "1 dil",
       "other": "{} dil"
     },
     "languageSourceSuffix": "{language} (kaynak)",
+    "matchCase": "Büyük/küçük harf duyarlı",
     "missingOnly": "Yalnızca eksikler",
     "missingOnlyCount": "Yalnızca eksikler ({count})",
     "noKeys": "Anahtar yok",
     "noMatches": "Geçerli filtrelerle eşleşen anahtar yok.",
     "noProvider": "Sağlayıcı yok",
     "paginationSummary": "{lines} satırdan {start}-{end} - {keys} anahtar",
+    "placeholderMissing": "Bu çeviride eksik: {placeholders}",
+    "placeholderUnexpected": "Kaynak metinde yok: {placeholders}",
+    "renameKey": "Anahtarı yeniden adlandır",
+    "renameKeyBody": "Her dil değerini korur. Yalnızca anahtar değişir.",
+    "renameKeyLabel": "Yeni anahtar",
+    "renameKeyTitle": "{key} yeniden adlandır",
+    "replaceAction": "Değiştir",
+    "replaceLabel": "Şununla değiştir",
+    "replacePreview": "{count} değer değişecek",
+    "replacePreviewNone": "Henüz eşleşme yok",
+    "replaceScope": "Diller",
+    "replaceValuesOnly": "Yalnızca değerler - anahtarlara dokunulmaz.",
+    "replacedNone": "Eşleşme olmadı, hiçbir şey değişmedi.",
+    "replacedToast": "{count} değerde metin değiştirildi.",
     "searchHint": "Anahtar ve değerlerde ara",
     "showInFolder": "Klasörde göster",
     "sourceText": "Kaynak metin",

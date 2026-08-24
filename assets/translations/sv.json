@@ -175,7 +175,6 @@
     "signOut": "Logga ut",
     "signUp": "Skapa konto",
     "signedOutBody": "LingoDesk fungerar fullt ut utan konto. Logga bara in om du vill synka dina appar med din egen molnyta.",
-    "title": "Konto",
     "unavailable": {
       "title": "Molnet är inte tillgängligt i det här bygget"
     },
@@ -365,6 +364,8 @@
       "one": "1 fil",
       "other": "{} filer"
     },
+    "findLabel": "Sök",
+    "findReplace": "Sök och ersätt",
     "hiddenLanguages": {
       "one": "1 språk till",
       "other": "{} språk till"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Nyckeln ”{key}” togs bort.",
     "keyHelper": "Punktnotation grupperar nycklar till nästlad JSON.",
     "keyLabel": "Nyckel",
+    "keyRenamedToast": "Namnet ändrat till {key}.",
     "languageCount": {
       "one": "1 språk",
       "other": "{} språk"
     },
     "languageSourceSuffix": "{language} (källa)",
+    "matchCase": "Matcha versaler",
     "missingOnly": "Endast saknade",
     "missingOnlyCount": "Endast saknade ({count})",
     "noKeys": "Inga nycklar",
     "noMatches": "Ingen nyckel matchar de aktuella filtren.",
     "noProvider": "Ingen leverantör",
     "paginationSummary": "{start}-{end} av {lines} rader - {keys} nycklar",
+    "placeholderMissing": "Saknas i den här översättningen: {placeholders}",
+    "placeholderUnexpected": "Finns inte i källtexten: {placeholders}",
+    "renameKey": "Byt namn på nyckel",
+    "renameKeyBody": "Varje språk behåller sitt värde. Bara nyckeln ändras.",
+    "renameKeyLabel": "Ny nyckel",
+    "renameKeyTitle": "Byt namn på {key}",
+    "replaceAction": "Ersätt",
+    "replaceLabel": "Ersätt med",
+    "replacePreview": "{count} värden kommer att ändras",
+    "replacePreviewNone": "Inga träffar än",
+    "replaceScope": "Språk",
+    "replaceValuesOnly": "Endast värden - nycklar rörs inte.",
+    "replacedNone": "Inget matchade, inget ändrades.",
+    "replacedToast": "Text ersatt i {count} värden.",
     "searchHint": "Sök nycklar och värden",
     "showInFolder": "Visa i mappen",
     "sourceText": "Källtext",

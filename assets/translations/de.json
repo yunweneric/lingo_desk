@@ -175,7 +175,6 @@
     "signOut": "Abmelden",
     "signUp": "Konto erstellen",
     "signedOutBody": "LingoDesk funktioniert vollständig ohne Konto. Melden Sie sich nur an, wenn Sie Ihre Apps mit Ihrem eigenen Cloud-Bereich synchronisieren möchten.",
-    "title": "Konto",
     "unavailable": {
       "title": "Cloud ist in diesem Build nicht verfügbar"
     },
@@ -365,6 +364,8 @@
       "one": "1 Datei",
       "other": "{} Dateien"
     },
+    "findLabel": "Suchen",
+    "findReplace": "Suchen und ersetzen",
     "hiddenLanguages": {
       "one": "1 weitere Sprache",
       "other": "{} weitere Sprachen"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Schlüssel „{key}“ gelöscht.",
     "keyHelper": "Die Punktnotation gruppiert Schlüssel zu verschachteltem JSON.",
     "keyLabel": "Schlüssel",
+    "keyRenamedToast": "In {key} umbenannt.",
     "languageCount": {
       "one": "1 Sprache",
       "other": "{} Sprachen"
     },
     "languageSourceSuffix": "{language} (Quelle)",
+    "matchCase": "Groß-/Kleinschreibung beachten",
     "missingOnly": "Nur fehlende",
     "missingOnlyCount": "Nur fehlende ({count})",
     "noKeys": "Keine Schlüssel",
     "noMatches": "Kein Schlüssel passt zu den aktuellen Filtern.",
     "noProvider": "Kein Anbieter",
     "paginationSummary": "{start}-{end} von {lines} Zeilen - {keys} Schlüssel",
+    "placeholderMissing": "Fehlt in dieser Übersetzung: {placeholders}",
+    "placeholderUnexpected": "Nicht im Ausgangstext: {placeholders}",
+    "renameKey": "Schlüssel umbenennen",
+    "renameKeyBody": "Jede Sprache behält ihren Wert. Nur der Schlüssel ändert sich.",
+    "renameKeyLabel": "Neuer Schlüssel",
+    "renameKeyTitle": "{key} umbenennen",
+    "replaceAction": "Ersetzen",
+    "replaceLabel": "Ersetzen durch",
+    "replacePreview": "{count} Werte werden geändert",
+    "replacePreviewNone": "Noch keine Treffer",
+    "replaceScope": "Sprachen",
+    "replaceValuesOnly": "Nur Werte - Schlüssel bleiben unberührt.",
+    "replacedNone": "Keine Treffer, nichts geändert.",
+    "replacedToast": "Text in {count} Werten ersetzt.",
     "searchHint": "Schlüssel und Werte durchsuchen",
     "showInFolder": "Im Ordner anzeigen",
     "sourceText": "Quelltext",

@@ -1,1 +1,1 @@
-export 'settings_account_page.dart';
+export 'auth_page.dart';

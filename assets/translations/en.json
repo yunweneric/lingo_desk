@@ -176,7 +176,6 @@
     "signOut": "Sign out",
     "signUp": "Create account",
     "signedOutBody": "LingoDesk works fully without an account. Sign in only if you want to sync your apps to your own cloud workspace.",
-    "title": "Account",
     "unavailable": {
       "title": "Cloud is not available in this build"
     },
@@ -366,6 +365,8 @@
       "one": "1 file",
       "other": "{} files"
     },
+    "findLabel": "Find",
+    "findReplace": "Find and replace",
     "hiddenLanguages": {
       "one": "1 more language",
       "other": "{} more languages"
@@ -380,17 +381,33 @@
     "keyDeletedToast": "Deleted key \"{key}\".",
     "keyHelper": "Dot notation groups keys into nested JSON.",
     "keyLabel": "Key",
+    "keyRenamedToast": "Renamed to {key}.",
     "languageCount": {
       "one": "1 language",
       "other": "{} languages"
     },
     "languageSourceSuffix": "{language} (source)",
+    "matchCase": "Match case",
     "missingOnly": "Missing only",
     "missingOnlyCount": "Missing only ({count})",
     "noKeys": "No keys",
     "noMatches": "No keys match the current filters.",
     "noProvider": "No provider",
     "paginationSummary": "{start}-{end} of {lines} lines - {keys} keys",
+    "placeholderMissing": "Missing from this translation: {placeholders}",
+    "placeholderUnexpected": "Not in the source text: {placeholders}",
+    "renameKey": "Rename key",
+    "renameKeyBody": "Every language keeps its value. Only the key changes.",
+    "renameKeyLabel": "New key",
+    "renameKeyTitle": "Rename {key}",
+    "replaceAction": "Replace",
+    "replaceLabel": "Replace with",
+    "replacePreview": "{count} values will change",
+    "replacePreviewNone": "Nothing matches yet",
+    "replaceScope": "Languages",
+    "replaceValuesOnly": "Values only - keys are not touched.",
+    "replacedNone": "Nothing matched, so nothing changed.",
+    "replacedToast": "Replaced text in {count} values.",
     "searchHint": "Search keys and values",
     "showInFolder": "Show in folder",
     "sourceText": "Source text",

@@ -19,6 +19,8 @@ import '../../domain/usecases/add_translation_key.dart';
 import '../../domain/usecases/delete_translation_key.dart';
 import '../../domain/usecases/export_translations.dart';
 import '../../domain/usecases/get_translations.dart';
+import '../../domain/usecases/rename_translation_key.dart';
+import '../../domain/usecases/replace_in_translations.dart';
 import '../../domain/usecases/save_translations.dart';
 import '../../domain/usecases/update_translation.dart';
 import 'translation_editor_event.dart';
@@ -33,6 +35,8 @@ class TranslationEditorBloc
     required this.updateTranslation,
     required this.addTranslationKey,
     required this.deleteTranslationKey,
+    required this.renameTranslationKey,
+    required this.replaceInTranslations,
     required this.exportToDownloads,
     required this.exportToFolder,
     required this.pickExportFolder,
@@ -46,6 +50,8 @@ class TranslationEditorBloc
     on<UpdateCellEvent>(_onUpdateCell);
     on<AddKeyEvent>(_onAddKey);
     on<DeleteKeyEvent>(_onDeleteKey);
+    on<RenameKeyEvent>(_onRenameKey);
+    on<ReplaceInValuesEvent>(_onReplaceInValues);
     on<ToggleMissingOnlyEvent>(_onToggleMissingOnly);
     on<SearchKeysEvent>(_onSearchKeys);
     on<ExportToDownloadsEvent>(_onExportToDownloads);
@@ -62,6 +68,8 @@ class TranslationEditorBloc
   final UpdateTranslation updateTranslation;
   final AddTranslationKey addTranslationKey;
   final DeleteTranslationKey deleteTranslationKey;
+  final RenameTranslationKey renameTranslationKey;
+  final ReplaceInTranslations replaceInTranslations;
   final ExportTranslationsToDownloads exportToDownloads;
   final ExportTranslationsToFolder exportToFolder;
   final PickExportFolder pickExportFolder;
@@ -210,6 +218,86 @@ class TranslationEditorBloc
           appId,
           notice: ToastNotice.success(
             LocaleKeys.editorKeyDeletedToast.tr(namedArgs: {'key': event.key}),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _onRenameKey(
+    RenameKeyEvent event,
+    Emitter<TranslationEditorState> emit,
+  ) async {
+    final current = state;
+    final appId = _appId;
+    if (current is! TranslationEditorLoaded || appId == null) {
+      return;
+    }
+
+    final result = await renameTranslationKey(
+      RenameTranslationKeyParams(
+        appId: appId,
+        key: event.key,
+        newKey: event.newKey,
+      ),
+    );
+
+    await result.fold(
+      (failure) async =>
+          emit(current.copyWith(notice: ToastNotice.error(failure.message))),
+      (_) async {
+        await _reloadEntries(
+          emit,
+          appId,
+          notice: ToastNotice.success(
+            LocaleKeys.editorKeyRenamedToast.tr(
+              namedArgs: {'key': event.newKey.trim()},
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _onReplaceInValues(
+    ReplaceInValuesEvent event,
+    Emitter<TranslationEditorState> emit,
+  ) async {
+    final current = state;
+    final appId = _appId;
+    if (current is! TranslationEditorLoaded || appId == null) {
+      return;
+    }
+
+    final result = await replaceInTranslations(
+      ReplaceInTranslationsParams(
+        appId: appId,
+        find: event.find,
+        replaceWith: event.replaceWith,
+        languages: event.languages,
+        matchCase: event.matchCase,
+      ),
+    );
+
+    await result.fold(
+      (failure) async =>
+          emit(current.copyWith(notice: ToastNotice.error(failure.message))),
+      (count) async {
+        // A replace that matched nothing is worth saying out loud: silence
+        // would read as "it worked" when in fact the search missed.
+        if (count == 0) {
+          emit(
+            current.copyWith(
+              notice: ToastNotice.info(LocaleKeys.editorReplacedNone.tr()),
+            ),
+          );
+          return;
+        }
+        await _reloadEntries(
+          emit,
+          appId,
+          notice: ToastNotice.success(
+            LocaleKeys.editorReplacedToast.tr(namedArgs: {'count': '$count'}),
           ),
         );
       },

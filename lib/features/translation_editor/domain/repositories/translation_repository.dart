@@ -35,6 +35,29 @@ abstract class TranslationRepository {
 
   Future<Either<Failure, void>> deleteKey(String appId, String key);
 
+  /// Replaces every occurrence of [find] with [replaceWith] in the values
+  /// of [languages], and returns how many cells changed.
+  ///
+  /// Values only — keys are renamed with [renameKey], and mixing the two
+  /// would make a find-and-replace able to restructure the file.
+  Future<Either<Failure, int>> replaceInValues({
+    required String appId,
+    required String find,
+    required String replaceWith,
+    required List<String> languages,
+    bool matchCase = true,
+  });
+
+  /// Renames [key] to [newKey], carrying every locale's value across.
+  ///
+  /// Fails when the new name is malformed or already taken, so a rename
+  /// can never silently merge two keys into one.
+  Future<Either<Failure, void>> renameKey(
+    String appId,
+    String key,
+    String newKey,
+  );
+
   /// Bundles one nested JSON file per language into an archive named
   /// [archiveName] in the user's Downloads folder.
   Future<Either<Failure, ExportOutcome>> exportZipToDownloads(

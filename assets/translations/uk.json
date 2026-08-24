@@ -179,7 +179,6 @@
     "signOut": "Вийти",
     "signUp": "Створити обліковий запис",
     "signedOutBody": "LingoDesk повністю працює без облікового запису. Входьте лише якщо хочете синхронізувати свої застосунки з власним хмарним простором.",
-    "title": "Обліковий запис",
     "unavailable": {
       "title": "Хмара недоступна в цій збірці"
     },
@@ -387,6 +386,8 @@
       "one": "1 файл",
       "other": "{} файла"
     },
+    "findLabel": "Знайти",
+    "findReplace": "Знайти та замінити",
     "hiddenLanguages": {
       "few": "ще {} мови",
       "many": "ще {} мов",
@@ -405,6 +406,7 @@
     "keyDeletedToast": "Видалено ключ «{key}».",
     "keyHelper": "Крапкова нотація групує ключі у вкладений JSON.",
     "keyLabel": "Ключ",
+    "keyRenamedToast": "Перейменовано на {key}.",
     "languageCount": {
       "few": "{} мови",
       "many": "{} мов",
@@ -412,12 +414,27 @@
       "other": "{} мови"
     },
     "languageSourceSuffix": "{language} (оригінал)",
+    "matchCase": "Враховувати регістр",
     "missingOnly": "Лише відсутні",
     "missingOnlyCount": "Лише відсутні ({count})",
     "noKeys": "Ключів немає",
     "noMatches": "Жоден ключ не відповідає поточним фільтрам.",
     "noProvider": "Постачальника немає",
     "paginationSummary": "{start}-{end} з {lines} рядків - {keys} ключів",
+    "placeholderMissing": "Відсутнє в цьому перекладі: {placeholders}",
+    "placeholderUnexpected": "Немає у вихідному тексті: {placeholders}",
+    "renameKey": "Перейменувати ключ",
+    "renameKeyBody": "Кожна мова зберігає своє значення. Змінюється лише ключ.",
+    "renameKeyLabel": "Новий ключ",
+    "renameKeyTitle": "Перейменувати {key}",
+    "replaceAction": "Замінити",
+    "replaceLabel": "Замінити на",
+    "replacePreview": "Буде змінено {count} значень",
+    "replacePreviewNone": "Поки що немає збігів",
+    "replaceScope": "Мови",
+    "replaceValuesOnly": "Лише значення - ключі не змінюються.",
+    "replacedNone": "Збігів не знайдено, нічого не змінено.",
+    "replacedToast": "Текст замінено у {count} значеннях.",
     "searchHint": "Пошук ключів і значень",
     "showInFolder": "Показати в теці",
     "sourceText": "Текст оригіналу",

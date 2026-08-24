@@ -175,7 +175,6 @@
     "signOut": "Esci",
     "signUp": "Crea account",
     "signedOutBody": "LingoDesk funziona completamente senza account. Accedi solo se vuoi sincronizzare le tue app con il tuo spazio cloud.",
-    "title": "Account",
     "unavailable": {
       "title": "Il cloud non è disponibile in questa build"
     },
@@ -365,6 +364,8 @@
       "one": "1 file",
       "other": "{} file"
     },
+    "findLabel": "Trova",
+    "findReplace": "Trova e sostituisci",
     "hiddenLanguages": {
       "one": "1 altra lingua",
       "other": "altre {} lingue"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Chiave «{key}» eliminata.",
     "keyHelper": "La notazione con i punti raggruppa le chiavi in JSON annidato.",
     "keyLabel": "Chiave",
+    "keyRenamedToast": "Rinominata in {key}.",
     "languageCount": {
       "one": "1 lingua",
       "other": "{} lingue"
     },
     "languageSourceSuffix": "{language} (origine)",
+    "matchCase": "Maiuscole/minuscole",
     "missingOnly": "Solo mancanti",
     "missingOnlyCount": "Solo mancanti ({count})",
     "noKeys": "Nessuna chiave",
     "noMatches": "Nessuna chiave corrisponde ai filtri attuali.",
     "noProvider": "Nessun fornitore",
     "paginationSummary": "{start}-{end} di {lines} righe - {keys} chiavi",
+    "placeholderMissing": "Manca in questa traduzione: {placeholders}",
+    "placeholderUnexpected": "Non presente nel testo di origine: {placeholders}",
+    "renameKey": "Rinomina chiave",
+    "renameKeyBody": "Ogni lingua mantiene il suo valore. Cambia solo la chiave.",
+    "renameKeyLabel": "Nuova chiave",
+    "renameKeyTitle": "Rinomina {key}",
+    "replaceAction": "Sostituisci",
+    "replaceLabel": "Sostituisci con",
+    "replacePreview": "{count} valori verranno modificati",
+    "replacePreviewNone": "Nessuna corrispondenza per ora",
+    "replaceScope": "Lingue",
+    "replaceValuesOnly": "Solo valori - le chiavi non vengono toccate.",
+    "replacedNone": "Nessuna corrispondenza, nulla è cambiato.",
+    "replacedToast": "Testo sostituito in {count} valori.",
     "searchHint": "Cerca chiavi e valori",
     "showInFolder": "Mostra nella cartella",
     "sourceText": "Testo di origine",

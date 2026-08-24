@@ -24,6 +24,7 @@ import '../bloc/translation_editor_event.dart';
 import '../bloc/translation_editor_state.dart';
 import '../widgets/add_key_dialog.dart';
 import '../widgets/ai_translate_dialog.dart';
+import '../widgets/find_replace_dialog.dart';
 import '../widgets/export_languages_dialog.dart';
 import '../widgets/language_progress_header.dart';
 import '../widgets/translation_table.dart';
@@ -284,6 +285,14 @@ class _EditorViewState extends State<_EditorView> {
           onPressed: () => _openProjectSync(context, state),
         ),
       EditorHeaderAction(
+        icon: HugeIcons.strokeRoundedSearchReplace,
+        label: LocaleKeys.editorFindReplace.tr(),
+        compact: compact,
+        onPressed: state.entries.isEmpty
+            ? null
+            : () => _findReplace(context, state),
+      ),
+      EditorHeaderAction(
         icon: HugeIcons.strokeRoundedSparkles,
         label: LocaleKeys.editorAiTranslate.tr(),
         compact: compact,
@@ -328,6 +337,33 @@ class _EditorViewState extends State<_EditorView> {
     final bloc = context.read<TranslationEditorBloc>();
     await context.push(AppRoutes.appSettings(state.app.id), extra: state.app);
     bloc.add(LoadEditorEvent(widget.appId));
+  }
+
+  /// Opens find and replace, then hands the result to the bloc.
+  ///
+  /// The dialog computes its preview from the rows already in state, so it
+  /// can count matches as the user types without touching storage.
+  Future<void> _findReplace(
+    BuildContext context,
+    TranslationEditorLoaded state,
+  ) async {
+    final bloc = context.read<TranslationEditorBloc>();
+    final request = await FindReplaceDialog.show(
+      context,
+      entries: state.entries,
+      languages: state.app.allLanguages,
+    );
+    if (request == null) {
+      return;
+    }
+    bloc.add(
+      ReplaceInValuesEvent(
+        find: request.find,
+        replaceWith: request.replaceWith,
+        languages: request.languages,
+        matchCase: request.matchCase,
+      ),
+    );
   }
 
   /// Opens the sync review, then reloads so pulled values show up in the

@@ -179,7 +179,6 @@
     "signOut": "Выйти",
     "signUp": "Создать аккаунт",
     "signedOutBody": "LingoDesk полностью работает без аккаунта. Входите, только если хотите синхронизировать свои приложения с собственным облачным пространством.",
-    "title": "Аккаунт",
     "unavailable": {
       "title": "Облако недоступно в этой сборке"
     },
@@ -387,6 +386,8 @@
       "one": "1 файл",
       "other": "{} файла"
     },
+    "findLabel": "Найти",
+    "findReplace": "Найти и заменить",
     "hiddenLanguages": {
       "few": "ещё {} языка",
       "many": "ещё {} языков",
@@ -405,6 +406,7 @@
     "keyDeletedToast": "Ключ «{key}» удалён.",
     "keyHelper": "Точечная нотация группирует ключи во вложенный JSON.",
     "keyLabel": "Ключ",
+    "keyRenamedToast": "Переименовано в {key}.",
     "languageCount": {
       "few": "{} языка",
       "many": "{} языков",
@@ -412,12 +414,27 @@
       "other": "{} языка"
     },
     "languageSourceSuffix": "{language} (исходный)",
+    "matchCase": "Учитывать регистр",
     "missingOnly": "Только недостающие",
     "missingOnlyCount": "Только недостающие ({count})",
     "noKeys": "Ключей нет",
     "noMatches": "Ни один ключ не подходит под текущие фильтры.",
     "noProvider": "Провайдера нет",
     "paginationSummary": "{start}-{end} из {lines} строк - {keys} ключей",
+    "placeholderMissing": "Отсутствует в этом переводе: {placeholders}",
+    "placeholderUnexpected": "Нет в исходном тексте: {placeholders}",
+    "renameKey": "Переименовать ключ",
+    "renameKeyBody": "Каждый язык сохраняет своё значение. Меняется только ключ.",
+    "renameKeyLabel": "Новый ключ",
+    "renameKeyTitle": "Переименовать {key}",
+    "replaceAction": "Заменить",
+    "replaceLabel": "Заменить на",
+    "replacePreview": "Будет изменено {count} значений",
+    "replacePreviewNone": "Пока нет совпадений",
+    "replaceScope": "Языки",
+    "replaceValuesOnly": "Только значения - ключи не затрагиваются.",
+    "replacedNone": "Совпадений нет, ничего не изменено.",
+    "replacedToast": "Текст заменён в {count} значениях.",
     "searchHint": "Поиск ключей и значений",
     "showInFolder": "Показать в папке",
     "sourceText": "Исходный текст",

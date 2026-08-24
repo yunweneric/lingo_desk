@@ -31,7 +31,9 @@ reasoning is public rather than sitting in someone's head.
 ### Projects
 
 - [x] Import a project folder — scan a directory and build the app from the
-      locale files actually found in it
+      locale files actually found in it, across the folder names projects
+      actually use (`locales`, `l10n`, `i18n`, `lang`, …) and the file names
+      they actually pick (`fr.json`, `app_en.json`, `en/common.json`)
 - [x] Upload individual JSON files into a new or existing app
 - [x] Source and target locales per app, with workspace-wide defaults
 - [x] App icons and per-app settings
@@ -41,6 +43,11 @@ reasoning is public rather than sitting in someone's head.
 
 - [x] Flattened grid — nested JSON as one row per key, nesting preserved as
       collapsible groups
+- [x] Rename a key without losing its translations
+- [x] Bulk find and replace across chosen locales, with a live match count
+      before anything is written
+- [x] Placeholder validation — a translation that drops `{count}`, or invents
+      `{cout}`, is flagged in the cell against its source
 - [x] Live coverage per target locale, recalculated as you type
 - [x] "Missing only" filter
 - [x] Full-text search across keys *and* values
@@ -134,6 +141,46 @@ Two constraints on this one, stated up front:
 2. **Nothing leaves the machine unless you push it.** Opting into an account
    does not opt your local apps into sync.
 
+### Next up, already scoped
+
+Four pieces of work with the shape agreed, listed in the order they are
+worth doing. Each one is self-contained.
+
+**1. Round-trip metadata, which unblocks ARB**
+
+The store is `key -> {language: value}` and nothing else, while an export
+writes back to the file the value came from. That is fine for plain JSON and
+lossy for anything richer: importing Flutter's `app_en.arb` and saving back
+to the project would rewrite it as plain JSON and drop every `@key` block —
+the descriptions and placeholder definitions. Same story for a `.strings`
+comment or a gettext `msgctxt`.
+
+So ARB is not "add an extension to the scanner"; it needs a per-key metadata
+side-table that survives storage and is re-emitted on export. Once that
+exists, ARB, `.strings` and `.po` are mostly parsers.
+
+**2. Undo history**
+
+Every grid mutation already goes through one bloc as a discrete event —
+update, add, delete, rename, replace, AI batch. Undo means giving each of
+those an inverse and keeping a bounded stack of them in
+`TranslationEditorBloc`. The interesting cases are the two that touch many
+cells at once: an AI batch and a bulk replace have to undo as a single step,
+not as four hundred.
+
+**3. CSV / XLSX round trip**
+
+The biggest unlock for people who are not developers. One sheet, one row per
+key, one column per locale, with the key column read-only on the way back
+in. Export is straightforward; the import needs to reject a sheet whose key
+column has drifted rather than silently creating hundreds of new keys.
+
+**4. Keyboard-first grid**
+
+Arrow keys between cells, Enter to edit, Tab to the next locale, Escape to
+cancel. For a tool whose main screen is a data-entry grid, this is the
+difference between usable and pleasant.
+
 ### Sharing
 
 - [ ] Share a read-only view of an app's coverage — the dashboard a PM or a
@@ -164,8 +211,6 @@ Ideas with a case behind them, none of them committed.
 
 **Correctness**
 
-- [ ] Placeholder validation — `{count}` present in the source but missing from
-      a translation is a crash waiting to happen, and the grid can see it
 - [ ] ICU plural and select checking
 - [ ] Length warnings where a translation will overflow the UI it's bound to
 - [ ] A `lingodesk check` CLI for CI, failing a PR that adds a key to `en.json`
@@ -182,7 +227,6 @@ Ideas with a case behind them, none of them committed.
 
 **Workflow**
 
-- [ ] Bulk find and replace across locales
 - [ ] Undo history for grid edits
 - [ ] Command palette and keyboard-first navigation
 - [ ] Git-aware view — what this branch changed in the locale files

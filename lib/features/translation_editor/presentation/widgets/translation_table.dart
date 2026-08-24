@@ -13,6 +13,9 @@ import '../../../../core/theme/lingo_desk_theme.dart';
 import '../../../../core/theme/lingo_desk_tokens.dart';
 import '../../../../core/widgets/lingo_desk_animations.dart';
 import '../../../../core/widgets/lingo_desk_icon.dart';
+import '../../../../core/utils/placeholder_check.dart';
+import '../../../../core/widgets/lingo_desk_field.dart';
+import '../../../../core/widgets/lingo_desk_text_field.dart';
 import '../../../../core/widgets/lingo_desk_menu.dart';
 import '../../../../core/widgets/lingo_desk_toast.dart';
 import '../../../../core/widgets/workspace_pagination_bar.dart';
@@ -705,6 +708,9 @@ class _TranslationRowState extends State<_TranslationRow> {
                           language: language,
                           value: widget.entry.valueFor(language),
                           highlightMissing: language != widget.sourceLanguage,
+                          sourceValue: language == widget.sourceLanguage
+                              ? null
+                              : widget.entry.valueFor(widget.sourceLanguage),
                           canTranslate: _canTranslate(language),
                           isTranslating:
                               widget.aiJob?.isPending(
@@ -998,6 +1004,12 @@ class _StackedLanguages extends StatelessWidget {
           language: language,
           value: entry.valueFor(language),
           highlightMissing: language != sourceLanguage,
+          // Nullable here: this compact layout is also used where no
+          // source column is in play, and there is nothing to check
+          // against then.
+          sourceValue: (sourceLanguage == null || language == sourceLanguage)
+              ? null
+              : entry.valueFor(sourceLanguage!),
           canTranslate: canTranslate(language),
           isTranslating: aiJob?.isPending(entry.key, language) ?? false,
         ),
@@ -1070,6 +1082,11 @@ class KeyActionsMenu extends StatelessWidget {
             label: LocaleKeys.editorCopyKey.tr(),
             icon: HugeIcons.strokeRoundedCopy01,
           ),
+          LingoDeskMenuItem(
+            value: 'rename',
+            label: LocaleKeys.editorRenameKey.tr(),
+            icon: HugeIcons.strokeRoundedTextFont,
+          ),
           const LingoDeskMenuItem.divider(),
           LingoDeskMenuItem(
             value: 'delete',
@@ -1089,12 +1106,70 @@ class KeyActionsMenu extends StatelessWidget {
               context.showInfoToast(
                 LocaleKeys.editorCopiedToast.tr(namedArgs: {'key': entry.key}),
               );
+            case 'rename':
+              _promptRename(context);
             case 'delete':
               _confirmDelete(context);
           }
         },
       ),
     );
+  }
+
+  /// Asks for a new key name, then hands it to the bloc.
+  ///
+  /// Renaming is not destructive — every language keeps its value — so this
+  /// is a plain prompt rather than the guarded confirmation delete gets.
+  /// Validation lives in the use case, so a duplicate or malformed name
+  /// comes back as a toast rather than being second-guessed here.
+  Future<void> _promptRename(BuildContext context) async {
+    final bloc = context.read<TranslationEditorBloc>();
+    final controller = TextEditingController(text: entry.key);
+
+    final newKey = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        void submit() =>
+            Navigator.of(dialogContext).pop(controller.text.trim());
+
+        return AlertDialog(
+          title: Text(
+            LocaleKeys.editorRenameKeyTitle.tr(namedArgs: {'key': entry.key}),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(LocaleKeys.editorRenameKeyBody.tr()),
+              const SizedBox(height: 12),
+              LingoDeskTextField(
+                controller: controller,
+                label: LocaleKeys.editorRenameKeyLabel.tr(),
+                size: LingoDeskFieldSize.large,
+                autofocus: true,
+                monospace: true,
+                onSubmitted: (_) => submit(),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(LocaleKeys.commonCancel.tr()),
+            ),
+            FilledButton(
+              onPressed: submit,
+              child: Text(LocaleKeys.editorRenameKey.tr()),
+            ),
+          ],
+        );
+      },
+    );
+
+    controller.dispose();
+    if (newKey != null && newKey.isNotEmpty && newKey != entry.key) {
+      bloc.add(RenameKeyEvent(key: entry.key, newKey: newKey));
+    }
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -1265,6 +1340,7 @@ class TranslationCellFieldForRow extends StatelessWidget {
     required this.language,
     required this.value,
     required this.highlightMissing,
+    this.sourceValue,
     this.canTranslate = false,
     this.isTranslating = false,
   });
@@ -1273,6 +1349,11 @@ class TranslationCellFieldForRow extends StatelessWidget {
   final String language;
   final String value;
   final bool highlightMissing;
+
+  /// The same key's text in the source language, so the cell can check its
+  /// placeholders against it. Null on the source column itself, which has
+  /// nothing to be checked against.
+  final String? sourceValue;
 
   /// Whether an AI pass could fill this cell: a target column, still empty,
   /// with source text to translate from.
@@ -1287,6 +1368,7 @@ class TranslationCellFieldForRow extends StatelessWidget {
       value: value,
       highlightMissing: highlightMissing,
       isTranslating: isTranslating,
+      warning: _placeholderWarning(),
       onAiTranslate: canTranslate
           ? () => context.read<TranslationEditorBloc>().add(
               AiTranslateCellEvent(key: entryKey, language: language),
@@ -1296,5 +1378,39 @@ class TranslationCellFieldForRow extends StatelessWidget {
         UpdateCellEvent(key: entryKey, language: language, value: newValue),
       ),
     );
+  }
+
+  /// Describes how this cell's placeholders differ from the source, or null
+  /// when they agree.
+  ///
+  /// Both halves are reported because a typo shows up as both at once —
+  /// `{cout}` for `{count}` is a missing one *and* an unexpected one, and
+  /// seeing only half of that is a puzzle rather than a diagnosis.
+  String? _placeholderWarning() {
+    final source = sourceValue;
+    if (source == null ||
+        !PlaceholderCheck.disagrees(source: source, translation: value)) {
+      return null;
+    }
+
+    final missing = PlaceholderCheck.missingFrom(
+      source: source,
+      translation: value,
+    );
+    final unexpected = PlaceholderCheck.unexpectedIn(
+      source: source,
+      translation: value,
+    );
+
+    return [
+      if (missing.isNotEmpty)
+        LocaleKeys.editorPlaceholderMissing.tr(
+          namedArgs: {'placeholders': missing.join(', ')},
+        ),
+      if (unexpected.isNotEmpty)
+        LocaleKeys.editorPlaceholderUnexpected.tr(
+          namedArgs: {'placeholders': unexpected.join(', ')},
+        ),
+    ].join('\n');
   }
 }

@@ -179,7 +179,6 @@
     "signOut": "Odhlásit se",
     "signUp": "Vytvořit účet",
     "signedOutBody": "LingoDesk plně funguje i bez účtu. Přihlaste se jen tehdy, chcete-li synchronizovat své aplikace s vlastním cloudovým prostorem.",
-    "title": "Účet",
     "unavailable": {
       "title": "Cloud není v tomto sestavení dostupný"
     },
@@ -387,6 +386,8 @@
       "one": "1 soubor",
       "other": "{} souborů"
     },
+    "findLabel": "Najít",
+    "findReplace": "Najít a nahradit",
     "hiddenLanguages": {
       "few": "ještě {} jazyky",
       "many": "ještě {} jazyka",
@@ -405,6 +406,7 @@
     "keyDeletedToast": "Klíč „{key}“ smazán.",
     "keyHelper": "Tečková notace seskupuje klíče do vnořeného JSON.",
     "keyLabel": "Klíč",
+    "keyRenamedToast": "Přejmenováno na {key}.",
     "languageCount": {
       "few": "{} jazyky",
       "many": "{} jazyka",
@@ -412,12 +414,27 @@
       "other": "{} jazyků"
     },
     "languageSourceSuffix": "{language} (zdrojový)",
+    "matchCase": "Rozlišovat velikost písmen",
     "missingOnly": "Jen chybějící",
     "missingOnlyCount": "Jen chybějící ({count})",
     "noKeys": "Žádné klíče",
     "noMatches": "Aktuálním filtrům neodpovídá žádný klíč.",
     "noProvider": "Žádný poskytovatel",
     "paginationSummary": "{start}-{end} z {lines} řádků - {keys} klíčů",
+    "placeholderMissing": "Chybí v tomto překladu: {placeholders}",
+    "placeholderUnexpected": "Není ve zdrojovém textu: {placeholders}",
+    "renameKey": "Přejmenovat klíč",
+    "renameKeyBody": "Každý jazyk si ponechá svou hodnotu. Mění se pouze klíč.",
+    "renameKeyLabel": "Nový klíč",
+    "renameKeyTitle": "Přejmenovat {key}",
+    "replaceAction": "Nahradit",
+    "replaceLabel": "Nahradit za",
+    "replacePreview": "Změní se {count} hodnot",
+    "replacePreviewNone": "Zatím žádné shody",
+    "replaceScope": "Jazyky",
+    "replaceValuesOnly": "Pouze hodnoty - klíče zůstávají beze změny.",
+    "replacedNone": "Nic neodpovídalo, nic se nezměnilo.",
+    "replacedToast": "Text nahrazen v {count} hodnotách.",
     "searchHint": "Hledat klíče a hodnoty",
     "showInFolder": "Zobrazit ve složce",
     "sourceText": "Zdrojový text",

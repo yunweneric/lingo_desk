@@ -9,7 +9,11 @@ import '../../../../core/sync/export.dart';
 import '../../../../core/theme/lingo_desk_tokens.dart';
 import '../../../../core/widgets/lingo_desk_toast.dart';
 import '../../../../core/widgets/workspace_scaffold.dart';
+import '../../../../core/preferences/auth_controller.dart';
 import '../../../app_management/domain/entities/app.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../auth/presentation/bloc/auth_state.dart';
+import '../../../auth/presentation/widgets/account_card.dart';
 import '../../../project_sync/presentation/widgets/sync_change_group.dart';
 import '../../../settings/presentation/pages/settings_pane.dart';
 import '../bloc/cloud_sync_bloc.dart';
@@ -29,15 +33,52 @@ class CloudWorkspacePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<CloudSyncBloc>()..add(LoadCloudWorkspaceEvent()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => getIt<CloudSyncBloc>()..add(LoadCloudWorkspaceEvent()),
+        ),
+        // The account lives here now that signing in is its own page: this
+        // is the only screen where being signed in changes anything.
+        BlocProvider(create: (_) => getIt<AuthBloc>()),
+      ],
       child: const _CloudWorkspaceView(),
     );
   }
 }
 
-class _CloudWorkspaceView extends StatelessWidget {
+/// Reloads the workspace whenever the account changes.
+///
+/// Signing in happens on a separate page and signing out happens here, so
+/// the listing has to react to both. Watching [AuthController] catches them
+/// with one listener instead of guessing from navigation.
+class _CloudWorkspaceView extends StatefulWidget {
   const _CloudWorkspaceView();
+
+  @override
+  State<_CloudWorkspaceView> createState() => _CloudWorkspaceViewState();
+}
+
+class _CloudWorkspaceViewState extends State<_CloudWorkspaceView> {
+  final _auth = getIt<AuthController>();
+
+  @override
+  void initState() {
+    super.initState();
+    _auth.addListener(_onAuthChanged);
+  }
+
+  @override
+  void dispose() {
+    _auth.removeListener(_onAuthChanged);
+    super.dispose();
+  }
+
+  void _onAuthChanged() {
+    if (mounted) {
+      context.read<CloudSyncBloc>().add(LoadCloudWorkspaceEvent());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +86,7 @@ class _CloudWorkspaceView extends StatelessWidget {
 
     return SettingsPane(
       title: LocaleKeys.cloudTitle.tr(),
-      listenable: Listenable.merge(const []),
+      listenable: _auth,
       builder: (context) => BlocConsumer<CloudSyncBloc, CloudSyncState>(
         listener: (context, state) {
           if (state.notice case final notice?) {
@@ -69,7 +110,9 @@ class _CloudWorkspaceView extends StatelessWidget {
               title: LocaleKeys.cloudSignedOutTitle.tr(),
               body: LocaleKeys.cloudSignedOutBody.tr(),
               action: FilledButton(
-                onPressed: () => context.go(AppRoutes.settingsAccount),
+                // Pushed, not gone to, so closing the auth page comes back
+                // here; the listener above then reloads the listing.
+                onPressed: () => context.push(AppRoutes.auth),
                 child: Text(LocaleKeys.authSignIn.tr()),
               ),
             );
@@ -117,6 +160,17 @@ class _Listing extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Who is signed in, and the way out. This is the account's only
+        // home now that signing in moved to its own page.
+        if (getIt<AuthController>().user case final user?) ...[
+          // Busy comes from the auth bloc, not the cloud one: signing out
+          // is what disables this card, and a push in progress is not.
+          BlocBuilder<AuthBloc, AuthFormState>(
+            builder: (context, auth) =>
+                AccountCard(user: user, isBusy: auth.isBusy),
+          ),
+          const SizedBox(height: 4),
+        ],
         if (state.cloudApps.any((app) => localById.containsKey(app.id))) ...[
           _SectionHeader(title: LocaleKeys.cloudInWorkspaceTitle.tr()),
           for (final cloudApp in state.cloudApps)

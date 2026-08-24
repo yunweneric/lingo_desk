@@ -36,6 +36,29 @@ class DeleteKeyEvent extends TranslationEditorEvent {
   final String key;
 }
 
+/// Renames a key, keeping every language's value.
+class RenameKeyEvent extends TranslationEditorEvent {
+  RenameKeyEvent({required this.key, required this.newKey});
+
+  final String key;
+  final String newKey;
+}
+
+/// Replaces text across the chosen locale columns.
+class ReplaceInValuesEvent extends TranslationEditorEvent {
+  ReplaceInValuesEvent({
+    required this.find,
+    required this.replaceWith,
+    required this.languages,
+    this.matchCase = true,
+  });
+
+  final String find;
+  final String replaceWith;
+  final List<String> languages;
+  final bool matchCase;
+}
+
 /// Toggles the "show missing only" filter.
 class ToggleMissingOnlyEvent extends TranslationEditorEvent {}
 

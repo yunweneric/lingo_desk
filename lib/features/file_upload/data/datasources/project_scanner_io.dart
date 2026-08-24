@@ -7,7 +7,29 @@ import 'scanned_project_data.dart';
 /// segment of its path below the project root matches one of these,
 /// which covers both `/translations` at the root and `*/translations`
 /// nested anywhere in the tree.
-const _translationDirs = {'translation', 'translations', 'languages'};
+///
+/// Deliberately broad, because the name a project picks for this folder is
+/// pure convention and every ecosystem picked a different one: `locales`
+/// for i18next and vue-i18n, `l10n` for Flutter, `i18n` and `lang` all over
+/// the place. Matching only three of them meant most projects scanned as
+/// empty and looked broken. A false positive costs nothing — a file that
+/// does not resolve to a supported locale is reported as skipped, not
+/// imported.
+const _translationDirs = {
+  'translation',
+  'translations',
+  'languages',
+  'language',
+  'locales',
+  'locale',
+  'l10n',
+  'i18n',
+  'intl',
+  'lang',
+  'langs',
+  'localization',
+  'localizations',
+};
 
 /// Directories never worth walking into. Dot-directories are skipped
 /// separately.

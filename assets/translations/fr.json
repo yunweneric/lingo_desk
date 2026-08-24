@@ -175,7 +175,6 @@
     "signOut": "Se déconnecter",
     "signUp": "Créer un compte",
     "signedOutBody": "LingoDesk fonctionne entièrement sans compte. Connectez-vous uniquement si vous souhaitez synchroniser vos applications avec votre propre espace cloud.",
-    "title": "Compte",
     "unavailable": {
       "title": "Le cloud n'est pas disponible dans cette version"
     },
@@ -365,6 +364,8 @@
       "one": "1 fichier",
       "other": "{} fichiers"
     },
+    "findLabel": "Rechercher",
+    "findReplace": "Rechercher et remplacer",
     "hiddenLanguages": {
       "one": "1 langue de plus",
       "other": "{} langues de plus"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Clé « {key} » supprimée.",
     "keyHelper": "La notation par points regroupe les clés en JSON imbriqué.",
     "keyLabel": "Clé",
+    "keyRenamedToast": "Renommée en {key}.",
     "languageCount": {
       "one": "1 langue",
       "other": "{} langues"
     },
     "languageSourceSuffix": "{language} (source)",
+    "matchCase": "Respecter la casse",
     "missingOnly": "Manquantes seulement",
     "missingOnlyCount": "Manquantes seulement ({count})",
     "noKeys": "Aucune clé",
     "noMatches": "Aucune clé ne correspond aux filtres actuels.",
     "noProvider": "Aucun fournisseur",
     "paginationSummary": "{start}-{end} sur {lines} lignes - {keys} clés",
+    "placeholderMissing": "Absent de cette traduction : {placeholders}",
+    "placeholderUnexpected": "Absent du texte source : {placeholders}",
+    "renameKey": "Renommer la clé",
+    "renameKeyBody": "Chaque langue conserve sa valeur. Seule la clé change.",
+    "renameKeyLabel": "Nouvelle clé",
+    "renameKeyTitle": "Renommer {key}",
+    "replaceAction": "Remplacer",
+    "replaceLabel": "Remplacer par",
+    "replacePreview": "{count} valeurs seront modifiées",
+    "replacePreviewNone": "Aucune correspondance pour l'instant",
+    "replaceScope": "Langues",
+    "replaceValuesOnly": "Valeurs uniquement - les clés ne sont pas touchées.",
+    "replacedNone": "Aucune correspondance, rien n'a changé.",
+    "replacedToast": "Texte remplacé dans {count} valeurs.",
     "searchHint": "Rechercher clés et valeurs",
     "showInFolder": "Afficher dans le dossier",
     "sourceText": "Texte source",

@@ -32,6 +32,7 @@ class TranslationCellField extends StatefulWidget {
     required this.onChanged,
     this.onAiTranslate,
     this.isTranslating = false,
+    this.warning,
   });
 
   final String value;
@@ -47,6 +48,12 @@ class TranslationCellField extends StatefulWidget {
 
   /// True while this cell is part of a running AI batch.
   final bool isTranslating;
+
+  /// Explains a problem with the value that is not "it is empty" — today,
+  /// placeholders that disagree with the source. Null when the cell is
+  /// fine, which is the overwhelmingly common case, so the icon stays off
+  /// the row until it has something to say.
+  final String? warning;
 
   @override
   State<TranslationCellField> createState() => _TranslationCellFieldState();
@@ -224,6 +231,8 @@ class _TranslationCellFieldState extends State<TranslationCellField>
                   ),
                 ),
               ),
+              if (widget.warning case final warning?)
+                _CellWarning(message: warning),
               _CellAiAction(
                 onPressed: widget.onAiTranslate,
                 isTranslating: widget.isTranslating,
@@ -236,6 +245,32 @@ class _TranslationCellFieldState extends State<TranslationCellField>
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Flags a cell whose text is present but wrong in a way the grid can see.
+///
+/// A dropped `{count}` ships looking finished — the cell is full and the
+/// coverage bar is green — and only breaks when the string is interpolated
+/// at runtime. This is the cheapest possible moment to catch it.
+class _CellWarning extends StatelessWidget {
+  const _CellWarning({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: message,
+      child: const Padding(
+        padding: EdgeInsets.only(left: 4, right: 2),
+        child: LingoDeskIcon(
+          HugeIcons.strokeRoundedAlert02,
+          size: 15,
+          color: LingoDeskColors.warning,
         ),
       ),
     );

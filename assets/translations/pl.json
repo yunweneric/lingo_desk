@@ -179,7 +179,6 @@
     "signOut": "Wyloguj się",
     "signUp": "Utwórz konto",
     "signedOutBody": "LingoDesk działa w pełni bez konta. Zaloguj się tylko wtedy, gdy chcesz synchronizować swoje aplikacje z własną przestrzenią w chmurze.",
-    "title": "Konto",
     "unavailable": {
       "title": "Chmura nie jest dostępna w tej kompilacji"
     },
@@ -387,6 +386,8 @@
       "one": "1 plik",
       "other": "{} pliku"
     },
+    "findLabel": "Znajdź",
+    "findReplace": "Znajdź i zamień",
     "hiddenLanguages": {
       "few": "jeszcze {} języki",
       "many": "jeszcze {} języków",
@@ -405,6 +406,7 @@
     "keyDeletedToast": "Usunięto klucz „{key}”.",
     "keyHelper": "Notacja z kropkami grupuje klucze w zagnieżdżony JSON.",
     "keyLabel": "Klucz",
+    "keyRenamedToast": "Zmieniono nazwę na {key}.",
     "languageCount": {
       "few": "{} języki",
       "many": "{} języków",
@@ -412,12 +414,27 @@
       "other": "{} języka"
     },
     "languageSourceSuffix": "{language} (źródłowy)",
+    "matchCase": "Uwzględnij wielkość liter",
     "missingOnly": "Tylko brakujące",
     "missingOnlyCount": "Tylko brakujące ({count})",
     "noKeys": "Brak kluczy",
     "noMatches": "Żaden klucz nie pasuje do bieżących filtrów.",
     "noProvider": "Brak dostawcy",
     "paginationSummary": "{start}-{end} z {lines} wierszy - {keys} kluczy",
+    "placeholderMissing": "Brakuje w tym tłumaczeniu: {placeholders}",
+    "placeholderUnexpected": "Nie występuje w tekście źródłowym: {placeholders}",
+    "renameKey": "Zmień nazwę klucza",
+    "renameKeyBody": "Każdy język zachowuje swoją wartość. Zmienia się tylko klucz.",
+    "renameKeyLabel": "Nowy klucz",
+    "renameKeyTitle": "Zmień nazwę {key}",
+    "replaceAction": "Zamień",
+    "replaceLabel": "Zamień na",
+    "replacePreview": "Zmieni się {count} wartości",
+    "replacePreviewNone": "Brak dopasowań",
+    "replaceScope": "Języki",
+    "replaceValuesOnly": "Tylko wartości - klucze pozostają nietknięte.",
+    "replacedNone": "Nic nie pasowało, nic nie zmieniono.",
+    "replacedToast": "Zamieniono tekst w {count} wartościach.",
     "searchHint": "Szukaj kluczy i wartości",
     "showInFolder": "Pokaż w folderze",
     "sourceText": "Tekst źródłowy",

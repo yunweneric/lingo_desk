@@ -505,6 +505,8 @@ class LocaleKeys {
   static const String editorExportZippedToast = 'editor.exportZippedToast';
   static const String editorExportedToast = 'editor.exportedToast';
   static const String editorFileCount = 'editor.fileCount';
+  static const String editorFindLabel = 'editor.findLabel';
+  static const String editorFindReplace = 'editor.findReplace';
   static const String editorHiddenLanguages = 'editor.hiddenLanguages';
   static const String editorHiddenLanguagesInRow =
       'editor.hiddenLanguagesInRow';
@@ -514,15 +516,32 @@ class LocaleKeys {
   static const String editorKeyDeletedToast = 'editor.keyDeletedToast';
   static const String editorKeyHelper = 'editor.keyHelper';
   static const String editorKeyLabel = 'editor.keyLabel';
+  static const String editorKeyRenamedToast = 'editor.keyRenamedToast';
   static const String editorLanguageCount = 'editor.languageCount';
   static const String editorLanguageSourceSuffix =
       'editor.languageSourceSuffix';
+  static const String editorMatchCase = 'editor.matchCase';
   static const String editorMissingOnly = 'editor.missingOnly';
   static const String editorMissingOnlyCount = 'editor.missingOnlyCount';
   static const String editorNoKeys = 'editor.noKeys';
   static const String editorNoMatches = 'editor.noMatches';
   static const String editorNoProvider = 'editor.noProvider';
   static const String editorPaginationSummary = 'editor.paginationSummary';
+  static const String editorPlaceholderMissing = 'editor.placeholderMissing';
+  static const String editorPlaceholderUnexpected =
+      'editor.placeholderUnexpected';
+  static const String editorRenameKey = 'editor.renameKey';
+  static const String editorRenameKeyBody = 'editor.renameKeyBody';
+  static const String editorRenameKeyLabel = 'editor.renameKeyLabel';
+  static const String editorRenameKeyTitle = 'editor.renameKeyTitle';
+  static const String editorReplaceAction = 'editor.replaceAction';
+  static const String editorReplaceLabel = 'editor.replaceLabel';
+  static const String editorReplacePreview = 'editor.replacePreview';
+  static const String editorReplacePreviewNone = 'editor.replacePreviewNone';
+  static const String editorReplaceScope = 'editor.replaceScope';
+  static const String editorReplaceValuesOnly = 'editor.replaceValuesOnly';
+  static const String editorReplacedNone = 'editor.replacedNone';
+  static const String editorReplacedToast = 'editor.replacedToast';
   static const String editorSearchHint = 'editor.searchHint';
   static const String editorShowInFolder = 'editor.showInFolder';
   static const String editorSourceText = 'editor.sourceText';
@@ -743,7 +762,6 @@ class LocaleKeys {
   static const String authSignOut = 'auth.signOut';
   static const String authSignUp = 'auth.signUp';
   static const String authSignedOutBody = 'auth.signedOutBody';
-  static const String authTitle = 'auth.title';
   static const String authUnavailableBody = 'auth.unavailableBody';
   static const String authUnavailableTitle = 'auth.unavailable.title';
   static const String authVerifyEmail = 'auth.verifyEmail';

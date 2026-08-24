@@ -175,7 +175,6 @@
     "signOut": "Afmelden",
     "signUp": "Account maken",
     "signedOutBody": "LingoDesk werkt volledig zonder account. Meld je alleen aan als je je apps wilt synchroniseren met je eigen cloudwerkruimte.",
-    "title": "Account",
     "unavailable": {
       "title": "Cloud is niet beschikbaar in deze build"
     },
@@ -365,6 +364,8 @@
       "one": "1 bestand",
       "other": "{} bestanden"
     },
+    "findLabel": "Zoeken",
+    "findReplace": "Zoeken en vervangen",
     "hiddenLanguages": {
       "one": "nog 1 taal",
       "other": "nog {} talen"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Sleutel „{key}” verwijderd.",
     "keyHelper": "Puntnotatie groepeert sleutels tot geneste JSON.",
     "keyLabel": "Sleutel",
+    "keyRenamedToast": "Hernoemd naar {key}.",
     "languageCount": {
       "one": "1 taal",
       "other": "{} talen"
     },
     "languageSourceSuffix": "{language} (bron)",
+    "matchCase": "Hoofdlettergevoelig",
     "missingOnly": "Alleen ontbrekend",
     "missingOnlyCount": "Alleen ontbrekend ({count})",
     "noKeys": "Geen sleutels",
     "noMatches": "Geen sleutel komt overeen met de huidige filters.",
     "noProvider": "Geen aanbieder",
     "paginationSummary": "{start}-{end} van {lines} regels - {keys} sleutels",
+    "placeholderMissing": "Ontbreekt in deze vertaling: {placeholders}",
+    "placeholderUnexpected": "Staat niet in de brontekst: {placeholders}",
+    "renameKey": "Sleutel hernoemen",
+    "renameKeyBody": "Elke taal behoudt zijn waarde. Alleen de sleutel verandert.",
+    "renameKeyLabel": "Nieuwe sleutel",
+    "renameKeyTitle": "{key} hernoemen",
+    "replaceAction": "Vervangen",
+    "replaceLabel": "Vervangen door",
+    "replacePreview": "{count} waarden worden gewijzigd",
+    "replacePreviewNone": "Nog geen overeenkomsten",
+    "replaceScope": "Talen",
+    "replaceValuesOnly": "Alleen waarden - sleutels blijven ongemoeid.",
+    "replacedNone": "Niets kwam overeen, er is niets gewijzigd.",
+    "replacedToast": "Tekst vervangen in {count} waarden.",
     "searchHint": "Sleutels en waarden zoeken",
     "showInFolder": "In map tonen",
     "sourceText": "Brontekst",

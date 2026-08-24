@@ -175,7 +175,6 @@
     "signOut": "退出登录",
     "signUp": "创建账号",
     "signedOutBody": "LingoDesk 无需账号即可完整使用。只有当您想把应用同步到自己的云端工作区时才需要登录。",
-    "title": "账号",
     "unavailable": {
       "title": "此版本不支持云端功能"
     },
@@ -365,6 +364,8 @@
       "one": "1 个文件",
       "other": "{} 个文件"
     },
+    "findLabel": "查找",
+    "findReplace": "查找和替换",
     "hiddenLanguages": {
       "one": "还有 1 种语言",
       "other": "还有 {} 种语言"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "已删除键「{key}」。",
     "keyHelper": "点号写法会把键组织成嵌套 JSON。",
     "keyLabel": "键",
+    "keyRenamedToast": "已重命名为 {key}。",
     "languageCount": {
       "one": "1 种语言",
       "other": "{} 种语言"
     },
     "languageSourceSuffix": "{language}（源语言）",
+    "matchCase": "区分大小写",
     "missingOnly": "仅看缺失",
     "missingOnlyCount": "仅看缺失（{count}）",
     "noKeys": "暂无键",
     "noMatches": "没有键符合当前筛选条件。",
     "noProvider": "无服务商",
     "paginationSummary": "第 {start}-{end} 行，共 {lines} 行 - {keys} 个键",
+    "placeholderMissing": "此翻译中缺少：{placeholders}",
+    "placeholderUnexpected": "源文本中没有：{placeholders}",
+    "renameKey": "重命名键",
+    "renameKeyBody": "每种语言都保留其值，只有键会改变。",
+    "renameKeyLabel": "新键名",
+    "renameKeyTitle": "重命名 {key}",
+    "replaceAction": "替换",
+    "replaceLabel": "替换为",
+    "replacePreview": "将更改 {count} 个值",
+    "replacePreviewNone": "暂无匹配项",
+    "replaceScope": "语言",
+    "replaceValuesOnly": "仅替换值，不会更改键。",
+    "replacedNone": "没有匹配项，未做更改。",
+    "replacedToast": "已在 {count} 个值中替换文本。",
     "searchHint": "搜索键和内容",
     "showInFolder": "在文件夹中显示",
     "sourceText": "源文本",

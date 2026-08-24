@@ -204,6 +204,8 @@ Future<void> init() async {
   getIt.registerLazySingleton(() => UpdateTranslation(getIt()));
   getIt.registerLazySingleton(() => AddTranslationKey(getIt()));
   getIt.registerLazySingleton(() => DeleteTranslationKey(getIt()));
+  getIt.registerLazySingleton(() => RenameTranslationKey(getIt()));
+  getIt.registerLazySingleton(() => ReplaceInTranslations(getIt()));
   getIt.registerLazySingleton(() => ExportTranslationsToDownloads(getIt()));
   getIt.registerLazySingleton(() => ExportTranslationsToFolder(getIt()));
   getIt.registerLazySingleton(() => PickExportFolder(getIt()));
@@ -258,6 +260,8 @@ Future<void> init() async {
       updateTranslation: getIt(),
       addTranslationKey: getIt(),
       deleteTranslationKey: getIt(),
+      renameTranslationKey: getIt(),
+      replaceInTranslations: getIt(),
       exportToDownloads: getIt(),
       exportToFolder: getIt(),
       pickExportFolder: getIt(),

@@ -6,7 +6,7 @@ import '../../features/app_management/domain/entities/app.dart';
 import '../../features/app_management/presentation/pages/app_dashboard_page.dart';
 import '../../features/app_management/presentation/pages/apps_page.dart';
 import '../../features/app_settings/presentation/pages/app_settings_page.dart';
-import '../../features/auth/presentation/pages/settings_account_page.dart';
+import '../../features/auth/presentation/pages/auth_page.dart';
 import '../../features/cloud_sync/presentation/pages/cloud_workspace_page.dart';
 import '../../features/file_upload/presentation/pages/file_upload_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -45,8 +45,10 @@ class AppRoutes {
   static const settings = '/settings';
   static const settingsProfile = '/settings/profile';
 
-  /// Sign in / sign out. Never redirected to: an account is optional.
-  static const settingsAccount = '/settings/account';
+  /// Sign in / create an account. Rendered outside the shell, so it has no
+  /// sidebar — it is a focused task, not a place to navigate around in.
+  /// Never redirected to: an account is optional.
+  static const auth = '/auth';
 
   /// The signed-in user's pushed apps.
   static const settingsCloud = '/settings/cloud';
@@ -99,6 +101,10 @@ GoRouter buildAppRouter(AppSettingsController settings) {
           OnboardingPage(onComplete: settings.completeOnboarding),
         ),
       ),
+      GoRoute(
+        path: AppRoutes.auth,
+        pageBuilder: (context, state) => _fadePage(state, const AuthPage()),
+      ),
       ShellRoute(
         observers: [appRouteObserver],
         builder: (context, state, child) =>
@@ -128,11 +134,6 @@ GoRouter buildAppRouter(AppSettingsController settings) {
             path: AppRoutes.settingsProfile,
             pageBuilder: (context, state) =>
                 _fadePage(state, const SettingsProfilePage()),
-          ),
-          GoRoute(
-            path: AppRoutes.settingsAccount,
-            pageBuilder: (context, state) =>
-                _fadePage(state, const SettingsAccountPage()),
           ),
           GoRoute(
             path: AppRoutes.settingsCloud,

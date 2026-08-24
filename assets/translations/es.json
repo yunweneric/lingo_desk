@@ -175,7 +175,6 @@
     "signOut": "Cerrar sesión",
     "signUp": "Crear cuenta",
     "signedOutBody": "LingoDesk funciona completamente sin una cuenta. Inicia sesión solo si quieres sincronizar tus apps con tu propio espacio en la nube.",
-    "title": "Cuenta",
     "unavailable": {
       "title": "La nube no está disponible en esta versión"
     },
@@ -365,6 +364,8 @@
       "one": "1 archivo",
       "other": "{} archivos"
     },
+    "findLabel": "Buscar",
+    "findReplace": "Buscar y reemplazar",
     "hiddenLanguages": {
       "one": "1 idioma más",
       "other": "{} idiomas más"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "Clave «{key}» eliminada.",
     "keyHelper": "La notación con puntos agrupa las claves en JSON anidado.",
     "keyLabel": "Clave",
+    "keyRenamedToast": "Renombrada a {key}.",
     "languageCount": {
       "one": "1 idioma",
       "other": "{} idiomas"
     },
     "languageSourceSuffix": "{language} (origen)",
+    "matchCase": "Distinguir mayúsculas",
     "missingOnly": "Solo faltantes",
     "missingOnlyCount": "Solo faltantes ({count})",
     "noKeys": "Sin claves",
     "noMatches": "Ninguna clave coincide con los filtros actuales.",
     "noProvider": "Sin proveedor",
     "paginationSummary": "{start}-{end} de {lines} líneas - {keys} claves",
+    "placeholderMissing": "Falta en esta traducción: {placeholders}",
+    "placeholderUnexpected": "No está en el texto original: {placeholders}",
+    "renameKey": "Renombrar clave",
+    "renameKeyBody": "Cada idioma conserva su valor. Solo cambia la clave.",
+    "renameKeyLabel": "Nueva clave",
+    "renameKeyTitle": "Renombrar {key}",
+    "replaceAction": "Reemplazar",
+    "replaceLabel": "Reemplazar con",
+    "replacePreview": "Se cambiarán {count} valores",
+    "replacePreviewNone": "Aún no hay coincidencias",
+    "replaceScope": "Idiomas",
+    "replaceValuesOnly": "Solo valores: las claves no se tocan.",
+    "replacedNone": "No hubo coincidencias, no se cambió nada.",
+    "replacedToast": "Texto reemplazado en {count} valores.",
     "searchHint": "Buscar claves y valores",
     "showInFolder": "Mostrar en la carpeta",
     "sourceText": "Texto de origen",

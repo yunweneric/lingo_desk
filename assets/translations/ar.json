@@ -183,7 +183,6 @@
     "signOut": "تسجيل الخروج",
     "signUp": "إنشاء حساب",
     "signedOutBody": "يعمل LingoDesk بالكامل بدون حساب. سجّل الدخول فقط إذا أردت مزامنة تطبيقاتك مع مساحتك السحابية الخاصة.",
-    "title": "الحساب",
     "unavailable": {
       "title": "السحابة غير متاحة في هذه النسخة"
     },
@@ -409,6 +408,8 @@
       "two": "ملفان",
       "zero": "لا ملفات"
     },
+    "findLabel": "بحث",
+    "findReplace": "بحث واستبدال",
     "hiddenLanguages": {
       "few": "{} لغات أخرى",
       "many": "{} لغة أخرى",
@@ -431,6 +432,7 @@
     "keyDeletedToast": "حُذف المفتاح «{key}».",
     "keyHelper": "ترميز النقاط يجمع المفاتيح في JSON متداخل.",
     "keyLabel": "المفتاح",
+    "keyRenamedToast": "أُعيدت التسمية إلى {key}.",
     "languageCount": {
       "few": "{} لغات",
       "many": "{} لغة",
@@ -440,12 +442,27 @@
       "zero": "لا لغات"
     },
     "languageSourceSuffix": "{language} (المصدر)",
+    "matchCase": "مطابقة حالة الأحرف",
     "missingOnly": "الناقص فقط",
     "missingOnlyCount": "الناقص فقط ({count})",
     "noKeys": "لا مفاتيح",
     "noMatches": "لا يوجد مفتاح يطابق عوامل التصفية الحالية.",
     "noProvider": "لا مزوّد",
     "paginationSummary": "{start}-{end} من {lines} سطرًا - {keys} مفتاحًا",
+    "placeholderMissing": "غير موجود في هذه الترجمة: {placeholders}",
+    "placeholderUnexpected": "غير موجود في النص المصدر: {placeholders}",
+    "renameKey": "إعادة تسمية المفتاح",
+    "renameKeyBody": "تحتفظ كل لغة بقيمتها. المفتاح وحده هو ما يتغيّر.",
+    "renameKeyLabel": "مفتاح جديد",
+    "renameKeyTitle": "إعادة تسمية {key}",
+    "replaceAction": "استبدال",
+    "replaceLabel": "استبدال بـ",
+    "replacePreview": "سيتم تغيير {count} قيمة",
+    "replacePreviewNone": "لا توجد مطابقات بعد",
+    "replaceScope": "اللغات",
+    "replaceValuesOnly": "القيم فقط - لا تُمسّ المفاتيح.",
+    "replacedNone": "لا توجد مطابقات، ولم يتغيّر شيء.",
+    "replacedToast": "تم استبدال النص في {count} قيمة.",
     "searchHint": "ابحث في المفاتيح والقيم",
     "showInFolder": "إظهار في المجلد",
     "sourceText": "النص المصدر",

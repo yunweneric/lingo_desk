@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/utils/json_flattener.dart';
+import '../../domain/translation_replacer.dart';
 import '../../domain/entities/export_outcome.dart';
 import '../../domain/entities/translation_entry.dart';
 import '../../domain/repositories/translation_repository.dart';
@@ -105,6 +106,102 @@ class TranslationRepositoryImpl implements TranslationRepository {
         for (final value in values.entries)
           if (value.value.trim().isNotEmpty) value.key: value.value,
       };
+      await localDataSource.saveEntries(appId, entries);
+      return const Right(null);
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } on Exception catch (e) {
+      return Left(CacheFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, int>> replaceInValues({
+    required String appId,
+    required String find,
+    required String replaceWith,
+    required List<String> languages,
+    bool matchCase = true,
+  }) async {
+    try {
+      if (find.isEmpty || languages.isEmpty) {
+        return const Right(0);
+      }
+
+      final entries = await localDataSource.getEntries(appId);
+      final wanted = languages.toSet();
+      var changed = 0;
+
+      for (final values in entries.values) {
+        for (final language in values.keys.toList()) {
+          if (!wanted.contains(language)) {
+            continue;
+          }
+          final before = values[language] ?? '';
+          final after = TranslationReplacer.apply(
+            text: before,
+            find: find,
+            replaceWith: replaceWith,
+            matchCase: matchCase,
+          );
+          if (after != before) {
+            values[language] = after;
+            changed++;
+          }
+        }
+      }
+
+      // Nothing matched, so nothing is written — a no-op replace should not
+      // bump the store's lastModified and make the app look edited.
+      if (changed > 0) {
+        await localDataSource.saveEntries(appId, entries);
+      }
+      return Right(changed);
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } on Exception catch (e) {
+      return Left(CacheFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> renameKey(
+    String appId,
+    String key,
+    String newKey,
+  ) async {
+    try {
+      final trimmed = newKey.trim();
+      if (!JsonFlattener.isValidKey(trimmed)) {
+        return Left(
+          ValidationFailure(message: LocaleKeys.errorsInvalidKey.tr()),
+        );
+      }
+      if (trimmed == key) {
+        return const Right(null); // Nothing to do.
+      }
+
+      final entries = await localDataSource.getEntries(appId);
+      final values = entries[key];
+      if (values == null) {
+        return Left(
+          CacheFailure(
+            message: LocaleKeys.errorsKeyNotFound.tr(namedArgs: {'key': key}),
+          ),
+        );
+      }
+      // Refusing rather than merging: two keys silently becoming one would
+      // drop a whole column of translations with nothing to undo it.
+      if (entries.containsKey(trimmed)) {
+        return Left(
+          ValidationFailure(
+            message: LocaleKeys.errorsKeyExists.tr(namedArgs: {'key': trimmed}),
+          ),
+        );
+      }
+
+      entries.remove(key);
+      entries[trimmed] = values;
       await localDataSource.saveEntries(appId, entries);
       return const Right(null);
     } on CacheException catch (e) {

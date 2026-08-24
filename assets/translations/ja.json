@@ -175,7 +175,6 @@
     "signOut": "サインアウト",
     "signUp": "アカウントを作成",
     "signedOutBody": "LingoDesk はアカウントなしでも完全に動作します。自分のクラウドワークスペースにアプリを同期したい場合のみサインインしてください。",
-    "title": "アカウント",
     "unavailable": {
       "title": "このビルドではクラウドを利用できません"
     },
@@ -365,6 +364,8 @@
       "one": "1 ファイル",
       "other": "{} ファイル"
     },
+    "findLabel": "検索",
+    "findReplace": "検索と置換",
     "hiddenLanguages": {
       "one": "他に 1 言語",
       "other": "他に {} 言語"
@@ -379,17 +380,33 @@
     "keyDeletedToast": "キー「{key}」を削除しました。",
     "keyHelper": "ドット記法でキーをネストした JSON にまとめます。",
     "keyLabel": "キー",
+    "keyRenamedToast": "{key} に名前を変更しました。",
     "languageCount": {
       "one": "1 言語",
       "other": "{} 言語"
     },
     "languageSourceSuffix": "{language}（ソース）",
+    "matchCase": "大文字と小文字を区別",
     "missingOnly": "未翻訳のみ",
     "missingOnlyCount": "未翻訳のみ（{count}）",
     "noKeys": "キーなし",
     "noMatches": "現在の絞り込みに一致するキーはありません。",
     "noProvider": "プロバイダーなし",
     "paginationSummary": "{lines} 行中 {start}-{end} 行 - キー {keys} 件",
+    "placeholderMissing": "この翻訳に不足しています: {placeholders}",
+    "placeholderUnexpected": "元のテキストにありません: {placeholders}",
+    "renameKey": "キーの名前を変更",
+    "renameKeyBody": "各言語の値はそのまま残ります。変わるのはキーだけです。",
+    "renameKeyLabel": "新しいキー",
+    "renameKeyTitle": "{key} の名前を変更",
+    "replaceAction": "置換",
+    "replaceLabel": "置換後の文字列",
+    "replacePreview": "{count} 件の値が変更されます",
+    "replacePreviewNone": "まだ一致するものがありません",
+    "replaceScope": "言語",
+    "replaceValuesOnly": "値のみ - キーは変更されません。",
+    "replacedNone": "一致するものがなく、何も変更されていません。",
+    "replacedToast": "{count} 件の値でテキストを置換しました。",
     "searchHint": "キーと値を検索",
     "showInFolder": "フォルダで表示",
     "sourceText": "原文",

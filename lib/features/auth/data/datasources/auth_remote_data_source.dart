@@ -55,9 +55,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required http.Client client,
     required AuthSessionStore sessionStore,
     required GoogleAuthDelegate googleDelegate,
+    bool Function()? cloudEnabled,
   }) : _client = client,
        _store = sessionStore,
-       _google = googleDelegate;
+       _google = googleDelegate,
+       _cloudEnabled = cloudEnabled ?? _configuredCloud;
+
+  /// Whether a project is configured, read through a function so a test can
+  /// exercise the request path without build-time defines.
+  ///
+  /// `--dart-define` values are baked in at compile time, so a plain
+  /// `flutter test` run always looks unconfigured — which would make every
+  /// call bail out before reaching the code worth testing.
+  final bool Function() _cloudEnabled;
+
+  static bool _configuredCloud() => CloudAvailability.isEnabled;
 
   final http.Client _client;
   final AuthSessionStore _store;
@@ -82,7 +94,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> restore() async {
-    if (!CloudAvailability.isEnabled) {
+    if (!_cloudEnabled()) {
       return;
     }
     // Show the cached profile immediately; the refresh below corrects it if
@@ -274,7 +286,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   /// POSTs a JSON body to an Identity Toolkit method.
   Future<Map<String, dynamic>> _post(String method, Map<String, Object?> body) {
-    if (!CloudAvailability.isEnabled) {
+    if (!_cloudEnabled()) {
       throw AuthException(LocaleKeys.errorsAuthUnavailable.tr());
     }
     return _send(

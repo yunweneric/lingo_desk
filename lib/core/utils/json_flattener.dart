@@ -50,7 +50,8 @@ class JsonFlattener {
 
   /// Reconstructs a nested JSON map from dot-notation keys.
   ///
-  /// Keys are inserted in sorted order so exported files are stable.
+  /// Keys are inserted in sorted order so exported files are stable, and
+  /// index-shaped groups are turned back into lists — see [_restoreLists].
   static Map<String, dynamic> unflatten(Map<String, String> flat) {
     final result = <String, dynamic>{};
     final sortedKeys = flat.keys.toList()..sort();
@@ -78,7 +79,59 @@ class JsonFlattener {
       }
     }
 
-    return result;
+    // The root of a locale file is an object, never an array, so only the
+    // values below it are considered.
+    return {
+      for (final entry in result.entries) entry.key: _restoreLists(entry.value),
+    };
+  }
+
+  /// Turns `{"0": a, "1": b}` back into `[a, b]`, depth first.
+  ///
+  /// [flatten] indexes a list as `days.0`, `days.1`, which reads back as a
+  /// map of numeric keys. Leaving it that way rewrites `["Mon","Tue"]` as
+  /// `{"0":"Mon","1":"Tue"}` on the next export — silently changing the
+  /// shape of a file the app that consumes it is indexing into.
+  ///
+  /// The reverse is genuinely ambiguous: a map whose keys happen to be
+  /// `"0"`, `"1"`, … is indistinguishable from a list once flattened, and
+  /// nothing in storage records which it was. This errs towards a list,
+  /// because lists of strings (weekdays, months, onboarding slides) are
+  /// common in locale files and objects keyed by consecutive integers from
+  /// zero are not. Recording the original shape at import would remove the
+  /// guess, and is the proper fix if that assumption ever bites.
+  static Object? _restoreLists(Object? node) {
+    if (node is! Map<String, dynamic>) {
+      return node;
+    }
+
+    final restored = <String, dynamic>{
+      for (final entry in node.entries) entry.key: _restoreLists(entry.value),
+    };
+
+    if (!_isIndexShaped(restored)) {
+      return restored;
+    }
+    return [
+      for (var index = 0; index < restored.length; index++) restored['$index'],
+    ];
+  }
+
+  /// Whether [node] is exactly `0 .. length - 1` and nothing else.
+  ///
+  /// Checking every index rather than just counting rejects a map that has
+  /// numeric keys with a gap, or numeric keys mixed with named ones — both
+  /// of which were objects to begin with.
+  static bool _isIndexShaped(Map<String, dynamic> node) {
+    if (node.isEmpty) {
+      return false;
+    }
+    for (var index = 0; index < node.length; index++) {
+      if (!node.containsKey('$index')) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /// Whether [key] is a valid dot-notation translation key.
