@@ -153,6 +153,76 @@
       "subtitle": "현재 현지화 작업 공간"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "이 창을 닫고 LingoDesk로 돌아가셔도 됩니다.",
+      "failed": "로그인이 완료되지 않았습니다.",
+      "success": "로그인되었습니다. LingoDesk에서 마무리하는 중입니다."
+    },
+    "continueWithGoogle": "Google로 계속하기",
+    "displayName": "표시 이름",
+    "displayNameHint": "선택 사항",
+    "email": "이메일",
+    "emailHint": "you@example.com",
+    "forgotPassword": "비밀번호를 잊으셨나요?",
+    "haveAccount": "이미 계정이 있으신가요? 로그인",
+    "needAccount": "계정이 없으신가요? 새로 만들기",
+    "or": "또는",
+    "password": "비밀번호",
+    "passwordHint": "6자 이상",
+    "resetSent": "비밀번호 재설정 이메일을 {email}(으)로 보냈습니다.",
+    "signIn": "로그인",
+    "signOut": "로그아웃",
+    "signUp": "계정 만들기",
+    "signedOutBody": "LingoDesk는 계정 없이도 완전히 작동합니다. 앱을 본인의 클라우드 작업 공간과 동기화하려는 경우에만 로그인하세요.",
+    "title": "계정",
+    "unavailable": {
+      "title": "이 빌드에서는 클라우드를 사용할 수 없습니다"
+    },
+    "unavailableBody": "계정과 클라우드 동기화에는 구성된 Firebase 프로젝트가 필요하며 Linux에서는 지원되지 않습니다. 나머지는 평소대로 작동합니다.",
+    "verifyEmail": "계정을 보호하려면 이메일 주소를 인증하세요.",
+    "welcomeToast": "{email}(으)로 로그인했습니다."
+  },
+  "cloud": {
+    "apply": "변경 사항 {count}건 적용",
+    "delete": "클라우드에서 제거",
+    "deleteBody": "클라우드 작업 공간의 사본이 삭제됩니다. 이 컴퓨터의 앱은 그대로 유지됩니다.",
+    "deleteTitle": "{name}을(를) 클라우드에서 제거할까요?",
+    "deletedToast": "{name}을(를) 클라우드 작업 공간에서 제거했습니다.",
+    "empty": {
+      "body": "앱 페이지에서 앱을 업로드하면 여기에 표시되어 다른 컴퓨터에서 가져올 수 있습니다.",
+      "title": "작업 공간이 아직 비어 있습니다"
+    },
+    "inWorkspace": {
+      "title": "작업 공간에 있음"
+    },
+    "keyCount": "키 {count}개",
+    "localOnly": {
+      "body": "이 앱들은 한 번도 업로드되지 않았습니다. 직접 업로드하기 전까지는 아무것도 전송되지 않습니다.",
+      "title": "이 컴퓨터에만 있음"
+    },
+    "menuEntry": "클라우드 작업 공간",
+    "pull": "클라우드에서 가져오기",
+    "pullNew": "이 컴퓨터로 가져오기",
+    "pulledNoneToast": "가져온 항목이 없습니다 - 기존 값이 유지되었습니다.",
+    "pulledToast": "클라우드에서 변경 사항 {count}건을 가져왔습니다.",
+    "push": "클라우드에 업로드",
+    "pushedAt": "{time}에 업로드됨",
+    "pushedToast": "{name}을(를) 클라우드 작업 공간에 업로드했습니다.",
+    "remoteOnly": {
+      "body": "이 앱들은 작업 공간에는 있지만 이 컴퓨터에는 없습니다.",
+      "title": "클라우드에만 있음"
+    },
+    "repush": "다시 업로드",
+    "reviewTitle": "클라우드 변경 사항 검토",
+    "signedOut": {
+      "body": "업로드하기 전까지 앱은 이 컴퓨터에 남아 있습니다. 자동으로 업로드되는 것은 없습니다.",
+      "title": "클라우드 동기화를 사용하려면 로그인하세요"
+    },
+    "title": "클라우드 작업 공간",
+    "upToDate": "이미 클라우드와 일치합니다.",
+    "valueInCloud": "클라우드"
+  },
   "common": {
     "back": "뒤로",
     "cancel": "취소",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "대상 언어를 하나 이상 선택하세요.",
       "sourceIsTarget": "원본 언어는 대상 언어가 될 수 없습니다."
     },
+    "auth": {
+      "emailInUse": "이 이메일에는 이미 계정이 있습니다. 대신 로그인하세요.",
+      "emailRequired": "이메일 주소를 입력하세요.",
+      "generic": "로그인 실패: {error}",
+      "googleFailed": "Google 로그인이 완료되지 않았습니다: {error}",
+      "googleNoToken": "Google이 ID 토큰을 반환하지 않았습니다.",
+      "googleUnavailable": "이 빌드에는 Google 로그인이 구성되어 있지 않습니다.",
+      "invalidEmail": "이메일 주소처럼 보이지 않습니다.",
+      "network": "연결이 없습니다. 네트워크를 확인한 뒤 다시 시도하세요.",
+      "passwordRequired": "비밀번호를 입력하세요.",
+      "providerDisabled": "이 로그인 방법은 Firebase 프로젝트에서 사용 설정되지 않았습니다. Firebase 콘솔의 Authentication에서 사용 설정하세요.",
+      "sessionExpired": "세션이 만료되었습니다. 다시 로그인하세요.",
+      "tooManyRequests": "시도가 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "unavailable": "이 빌드에서는 계정을 사용할 수 없습니다.",
+      "userDisabled": "이 계정은 비활성화되었습니다.",
+      "weakPassword": "6자 이상의 비밀번호를 선택하세요.",
+      "wrongCredentials": "이메일 또는 비밀번호가 올바르지 않습니다."
+    },
     "cache": {
       "appListCorrupt": "저장된 앱 목록이 손상되었습니다: {error}",
       "appNotFound": "앱을 찾을 수 없습니다.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "저장된 번역이 손상되었습니다: {error}",
       "writeAppList": "앱 목록을 저장하지 못했습니다.",
       "writeTranslations": "번역을 저장하지 못했습니다."
+    },
+    "cloud": {
+      "alreadyLocal": "이 앱은 이미 이 컴퓨터에 있습니다. 차이를 확인하려면 클라우드에서 가져오기를 사용하세요.",
+      "denied": "클라우드가 이 요청을 거부했습니다. 다시 로그인하거나 프로젝트의 보안 규칙을 확인하세요. ({error})",
+      "notFound": "이 앱은 클라우드 작업 공간에 없습니다.",
+      "read": "클라우드에서 읽지 못했습니다: {error}",
+      "signedOut": "클라우드 동기화를 사용하려면 먼저 로그인하세요.",
+      "unavailable": "이 빌드에서는 클라우드 동기화를 사용할 수 없습니다.",
+      "write": "클라우드에 쓰지 못했습니다: {error}"
     },
     "editor": {
       "invalidKey": "문자, 숫자, 「_」 또는 「-」를 사용한 점 표기법으로 입력하세요(예: nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "잘못된 JSON: {error}",
       "noKeys": "이 파일에는 번역 키가 없습니다.",
       "notObject": "파일 최상위는 JSON 객체여야 합니다."
+    },
+    "sync": {
+      "noLinkedProject": "이 앱은 어떤 프로젝트 폴더에도 연결되어 있지 않습니다.",
+      "projectFolderMissing": "프로젝트 폴더가 더 이상 {path}에 없습니다. 다시 연결하려면 프로젝트를 다시 가져오세요.",
+      "snapshotCorrupt": "저장된 동기화 기준이 손상되어 초기화되었습니다: {error}",
+      "writeSnapshot": "동기화 기준을 저장하지 못했습니다."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "빌드에 서명이 없어 처음 열 때 시스템이 확인을 요청합니다.",
       "upToDate": "최신 릴리스를 사용 중입니다."
     }
+  },
+  "sync": {
+    "action": "프로젝트와 동기화",
+    "adoptLanguages": "추가하고 다시 검사",
+    "appliedNoneToast": "적용된 항목이 없습니다 - 기존 값이 유지되었습니다.",
+    "appliedToast": "프로젝트에서 변경 사항 {count}건을 적용했습니다.",
+    "apply": "변경 사항 {count}건 적용",
+    "applyNone": "적용",
+    "applying": "적용 중…",
+    "breadcrumb": "동기화",
+    "clean": {
+      "body": "프로젝트 폴더와 이 앱이 동일한 번역을 담고 있습니다.",
+      "title": "모두 동기화되어 있습니다"
+    },
+    "firstRun": {
+      "body": "이전에 폴더에 무엇이 있었는지 기록이 없어 모든 차이를 검토용으로 나열했습니다. 선택하기 전까지는 아무것도 적용되지 않습니다.",
+      "title": "이 앱의 첫 동기화"
+    },
+    "folderLabel": "연결된 폴더",
+    "keepAllMine": "모두 내 값 유지",
+    "keepMine": "내 값 유지",
+    "kind": {
+      "added": "디스크에서 추가됨",
+      "changed": "디스크에서 변경됨",
+      "conflict": "충돌",
+      "deleted": "디스크에서 삭제됨"
+    },
+    "localOnly": "로컬 편집 {count}건이 아직 디스크에 없습니다. 프로젝트에 저장을 사용해 기록하세요.",
+    "missingLanguages": {
+      "body": "이 앱은 {languages}을(를) 관리하지만 폴더에 해당 파일이 없습니다. 그대로 두었습니다.",
+      "title": "디스크에 파일 없음"
+    },
+    "newLanguages": {
+      "body": "폴더에 {languages} 파일이 있지만 이 앱은 아직 관리하지 않습니다.",
+      "title": "디스크의 새 언어"
+    },
+    "recheck": "다시 확인",
+    "scanning": "프로젝트 폴더를 읽는 중…",
+    "summary": {
+      "added": "디스크에서 {count}건 추가",
+      "changed": "디스크에서 {count}건 변경",
+      "conflicts": "충돌 {count}건",
+      "deleted": "디스크에서 {count}건 삭제",
+      "title": "차이 {count}건 발견"
+    },
+    "takeAllDisk": "모두 디스크 값 사용",
+    "takeDisk": "디스크 값 사용",
+    "undecided": "충돌 {count}건이 아직 선택을 기다리고 있습니다",
+    "valueAbsent": "(값 없음)",
+    "valueEmpty": "(비어 있음)",
+    "valueInApp": "LingoDesk",
+    "valueOnDisk": "디스크"
   },
   "theme": {
     "amber": {

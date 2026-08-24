@@ -153,6 +153,76 @@
       "subtitle": "当前的本地化工作区"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "您可以关闭此窗口并返回 LingoDesk。",
+      "failed": "登录未完成。",
+      "success": "已登录。LingoDesk 正在完成操作。"
+    },
+    "continueWithGoogle": "使用 Google 继续",
+    "displayName": "显示名称",
+    "displayNameHint": "可选",
+    "email": "电子邮箱",
+    "emailHint": "you@example.com",
+    "forgotPassword": "忘记密码？",
+    "haveAccount": "已有账号？立即登录",
+    "needAccount": "还没有账号？立即创建",
+    "or": "或",
+    "password": "密码",
+    "passwordHint": "至少 6 个字符",
+    "resetSent": "密码重置邮件已发送至 {email}。",
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "signUp": "创建账号",
+    "signedOutBody": "LingoDesk 无需账号即可完整使用。只有当您想把应用同步到自己的云端工作区时才需要登录。",
+    "title": "账号",
+    "unavailable": {
+      "title": "此版本不支持云端功能"
+    },
+    "unavailableBody": "账号和云同步需要已配置的 Firebase 项目，且不支持 Linux。其他功能一切照常。",
+    "verifyEmail": "请验证您的电子邮箱以保护账号安全。",
+    "welcomeToast": "已以 {email} 登录。"
+  },
+  "cloud": {
+    "apply": "应用 {count} 项更改",
+    "delete": "从云端移除",
+    "deleteBody": "云端工作区中的副本将被删除。本机上的应用不受影响。",
+    "deleteTitle": "从云端移除 {name}？",
+    "deletedToast": "已从云端工作区移除 {name}。",
+    "empty": {
+      "body": "在“应用”页面上传一个应用，它会显示在这里，可在另一台机器上拉取。",
+      "title": "您的工作区还是空的"
+    },
+    "inWorkspace": {
+      "title": "在您的工作区中"
+    },
+    "keyCount": "{count} 个键",
+    "localOnly": {
+      "body": "这些应用从未上传过。在您上传之前不会有任何内容被传出。",
+      "title": "仅在本机"
+    },
+    "menuEntry": "云端工作区",
+    "pull": "从云端拉取",
+    "pullNew": "拉取到本机",
+    "pulledNoneToast": "未拉取任何内容 - 已保留您的值。",
+    "pulledToast": "已从云端拉取 {count} 项更改。",
+    "push": "上传到云端",
+    "pushedAt": "上传于 {time}",
+    "pushedToast": "已将 {name} 上传到您的云端工作区。",
+    "remoteOnly": {
+      "body": "这些应用在您的工作区中，但不在本机上。",
+      "title": "仅在云端"
+    },
+    "repush": "重新上传",
+    "reviewTitle": "检查云端更改",
+    "signedOut": {
+      "body": "在您上传之前，应用只留在本机。不会自动上传任何内容。",
+      "title": "登录以使用云同步"
+    },
+    "title": "云端工作区",
+    "upToDate": "已与云端保持一致。",
+    "valueInCloud": "云端"
+  },
   "common": {
     "back": "返回",
     "cancel": "取消",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "请至少选择一种目标语言。",
       "sourceIsTarget": "源语言不能同时作为目标语言。"
     },
+    "auth": {
+      "emailInUse": "该邮箱已注册账号，请改为登录。",
+      "emailRequired": "请输入您的电子邮箱。",
+      "generic": "登录失败：{error}",
+      "googleFailed": "Google 登录未完成：{error}",
+      "googleNoToken": "Google 未返回身份令牌。",
+      "googleUnavailable": "此版本未配置 Google 登录。",
+      "invalidEmail": "这看起来不像电子邮箱地址。",
+      "network": "无网络连接。请检查网络后重试。",
+      "passwordRequired": "请输入您的密码。",
+      "providerDisabled": "该登录方式未在 Firebase 项目中启用。请在 Firebase 控制台的 Authentication 中启用。",
+      "sessionExpired": "登录已过期，请重新登录。",
+      "tooManyRequests": "尝试次数过多。请稍候再试。",
+      "unavailable": "此版本不支持账号功能。",
+      "userDisabled": "该账号已被停用。",
+      "weakPassword": "请设置至少 6 个字符的密码。",
+      "wrongCredentials": "邮箱或密码不正确。"
+    },
     "cache": {
       "appListCorrupt": "保存的应用列表已损坏：{error}",
       "appNotFound": "找不到该应用。",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "保存的翻译已损坏：{error}",
       "writeAppList": "无法保存应用列表。",
       "writeTranslations": "无法保存翻译。"
+    },
+    "cloud": {
+      "alreadyLocal": "该应用已在本机上。请改用“从云端拉取”来查看差异。",
+      "denied": "云端拒绝了该请求。请重新登录，或检查项目的安全规则。（{error}）",
+      "notFound": "该应用不在您的云端工作区中。",
+      "read": "无法从云端读取：{error}",
+      "signedOut": "请先登录以使用云同步。",
+      "unavailable": "此版本不支持云同步。",
+      "write": "无法写入云端：{error}"
     },
     "editor": {
       "invalidKey": "请使用点号写法，只用字母、数字、「_」或「-」（例如 nav.home）。",
@@ -400,6 +497,12 @@
       "invalid": "无效的 JSON：{error}",
       "noKeys": "该文件不包含任何翻译键。",
       "notObject": "文件的顶层必须是一个 JSON 对象。"
+    },
+    "sync": {
+      "noLinkedProject": "此应用未关联任何项目文件夹。",
+      "projectFolderMissing": "项目文件夹已不在 {path}。请重新导入项目以重新关联。",
+      "snapshotCorrupt": "已保存的同步基准已损坏并被重置：{error}",
+      "writeSnapshot": "无法保存同步基准。"
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "构建未签名，首次打开时系统会要求你确认。",
       "upToDate": "已是最新版本。"
     }
+  },
+  "sync": {
+    "action": "与项目同步",
+    "adoptLanguages": "添加并重新扫描",
+    "appliedNoneToast": "未应用任何内容 - 已保留您的值。",
+    "appliedToast": "已从项目应用 {count} 项更改。",
+    "apply": "应用 {count} 项更改",
+    "applyNone": "应用",
+    "applying": "正在应用…",
+    "breadcrumb": "同步",
+    "clean": {
+      "body": "项目文件夹与此应用包含相同的翻译。",
+      "title": "一切保持同步"
+    },
+    "firstRun": {
+      "body": "没有该文件夹先前内容的记录，因此所有差异都列出供您查看。在您做出选择之前不会应用任何更改。",
+      "title": "此应用的首次同步"
+    },
+    "folderLabel": "关联的文件夹",
+    "keepAllMine": "全部保留我的",
+    "keepMine": "保留我的",
+    "kind": {
+      "added": "磁盘上新增",
+      "changed": "磁盘上已更改",
+      "conflict": "冲突",
+      "deleted": "磁盘上已删除"
+    },
+    "localOnly": "{count} 项本地修改尚未写入磁盘。请使用“保存到项目”来写出。",
+    "missingLanguages": {
+      "body": "此应用管理 {languages}，但文件夹中没有对应文件。它们保持不变。",
+      "title": "磁盘上没有文件"
+    },
+    "newLanguages": {
+      "body": "文件夹中有 {languages} 的文件，而此应用尚未管理这些语言。",
+      "title": "磁盘上的新语言"
+    },
+    "recheck": "重新检查",
+    "scanning": "正在读取项目文件夹…",
+    "summary": {
+      "added": "磁盘上新增 {count} 项",
+      "changed": "磁盘上更改 {count} 项",
+      "conflicts": "{count} 处冲突",
+      "deleted": "磁盘上删除 {count} 项",
+      "title": "发现 {count} 处差异"
+    },
+    "takeAllDisk": "全部采用磁盘",
+    "takeDisk": "采用磁盘",
+    "undecided": "仍有 {count} 处冲突需要选择",
+    "valueAbsent": "（无值）",
+    "valueEmpty": "（空）",
+    "valueInApp": "LingoDesk 中",
+    "valueOnDisk": "磁盘上"
   },
   "theme": {
     "amber": {

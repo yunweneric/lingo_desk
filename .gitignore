@@ -51,3 +51,45 @@ app.*.map.json
 coverage/
 *.lcov
 .test_coverage/
+
+# Firebase / secrets
+#
+# LingoDesk is open source and keeps NOTHING about a Firebase project in
+# version control. A committed API key on a public repo gets scraped: rules
+# stop the data being read, but nothing stops a stranger spending your
+# request quota or filling your auth tenant with sign-ups.
+#
+# All configuration is passed at build time from an env file via
+# --dart-define-from-file: env/dev.env.json for dev, env/env.json for prod.
+# See docs/firebase.md. env/env.example.json is the committed template;
+# everything else in env/ is yours and stays here.
+env/*
+!env/env.example.json
+
+# Belt and braces: a stray config at the repo root, or a dotenv file
+# anywhere, is ignored too.
+env.json
+env.local.json
+*.env.json
+.env
+.env.*
+
+# Native Firebase config. Not needed at all (options are passed explicitly
+# at runtime), but ignored so a stray `flutterfire configure` cannot commit
+# one by accident.
+**/google-services.json
+**/GoogleService-Info.plist
+**/GoogleService-Info-*.plist
+lib/firebase_options.dart
+firebase.json
+.firebaserc
+**/firebase-debug.log
+**/firebase-debug.*.log
+**/.firebase/
+
+# Service accounts and signing material - these are real secrets.
+**/*-service-account*.json
+**/serviceAccountKey.json
+**/*.keystore
+**/*.jks
+**/key.properties

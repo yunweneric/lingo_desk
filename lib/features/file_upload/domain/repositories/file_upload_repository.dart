@@ -16,4 +16,11 @@ abstract class FileUploadRepository {
   ///
   /// Returns `null` when the user cancels the folder picker.
   Future<Either<Failure, ScannedProjectData?>> scanProject();
+
+  /// Re-reads a folder that was already picked, for an app that is linked
+  /// to one.
+  ///
+  /// Returns `null` when the folder is gone, so the caller can say which
+  /// path went missing instead of reporting an empty project.
+  Future<Either<Failure, ScannedProjectData?>> scanProjectAt(String root);
 }

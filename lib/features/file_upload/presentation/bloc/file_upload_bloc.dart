@@ -9,6 +9,7 @@ import '../../../app_management/domain/entities/app.dart';
 import '../../../app_management/domain/usecases/create_app.dart';
 import '../../../app_management/domain/usecases/pick_app_icon.dart';
 import '../../../app_management/domain/usecases/update_app.dart';
+import '../../../project_sync/domain/usecases/record_sync_baseline.dart';
 import '../../../translation_editor/domain/usecases/save_translations.dart';
 import '../../domain/entities/scanned_project.dart';
 import '../../domain/entities/uploaded_translation_file.dart';
@@ -30,6 +31,7 @@ class FileUploadBloc extends Bloc<FileUploadEvent, FileUploadState> {
     required this.createApp,
     required this.updateApp,
     required this.pickAppIcon,
+    required this.recordSyncBaseline,
     required this.settings,
   }) : super(FileUploadInitial()) {
     on<LoadUploadContextEvent>(_onLoadUploadContext);
@@ -52,6 +54,7 @@ class FileUploadBloc extends Bloc<FileUploadEvent, FileUploadState> {
   final CreateApp createApp;
   final UpdateApp updateApp;
   final PickAppIcon pickAppIcon;
+  final RecordSyncBaseline recordSyncBaseline;
   final AppSettingsController settings;
 
   void _onLoadUploadContext(
@@ -405,9 +408,41 @@ class FileUploadBloc extends Bloc<FileUploadEvent, FileUploadState> {
     // Project mode already created the app with its origin attached; an
     // existing app picks it up here, so scanning a folder into an app
     // made by hand also earns it a save-back-to-project.
-    emit(
-      FileUploadImportSuccess(
-        current.isProjectMode ? app : await _withSource(app, current),
+    final imported = current.isProjectMode
+        ? app
+        : await _withSource(app, current);
+
+    await _recordBaseline(imported, current, filesByLanguage);
+
+    emit(FileUploadImportSuccess(imported));
+  }
+
+  /// Remembers what the folder held, so the first sync compares against
+  /// the real thing instead of seeding a baseline from the app.
+  ///
+  /// Only folder scans have a disk state to record — files picked by hand
+  /// come from nowhere in particular. A failure here is swallowed: the
+  /// import itself succeeded, and a missing baseline costs one noisy first
+  /// sync rather than any data.
+  Future<void> _recordBaseline(
+    App app,
+    FileUploadReady state,
+    Map<String, Map<String, String>> filesByLanguage,
+  ) async {
+    final rootPath = state.scannedSource?.rootPath ?? '';
+    if (rootPath.isEmpty) {
+      return;
+    }
+
+    final scanned = {
+      for (final group in state.includedGroups) group.languageCode,
+    };
+    await recordSyncBaseline(
+      RecordSyncBaselineParams(
+        appId: app.id,
+        rootPath: rootPath,
+        languages: scanned.intersection(filesByLanguage.keys.toSet()),
+        filesByLanguage: filesByLanguage,
       ),
     );
   }

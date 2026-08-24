@@ -122,6 +122,27 @@ flutter pub get
 flutter run -d macos     # or: windows, linux, chrome, <device-id>
 ```
 
+That is the whole setup. LingoDesk is local-first: no account, no backend, no
+configuration file.
+
+### Optional: cloud sync
+
+Accounts and cloud sync are opt-in and off unless you configure them. LingoDesk
+talks to Firebase over its REST APIs rather than the FlutterFire plugins, so
+there is no native SDK to install and every platform behaves the same, Linux
+included. Nothing about a Firebase project is committed to this repo, so you
+supply your own — four values:
+
+```bash
+cp env/env.example.json env/dev.env.json   # dev  - gitignored
+cp env/env.example.json env/env.json       # prod - gitignored
+flutter run -d macos --dart-define-from-file=env/dev.env.json
+```
+
+Leave the values blank to stay local-only. The VS Code launch configurations
+come in **· dev** / **· prod** pairs and already pass the right file. See
+[Firebase setup](docs/firebase.md) for what goes in them.
+
 ### First run
 
 1. **Import project** in the sidebar, and pick a folder containing your locale

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/di/injection_container.dart';
+import '../../../core/firebase/cloud_availability.dart';
+import '../../../core/preferences/auth_controller.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/lingo_desk_theme.dart';
 import '../../../core/theme/lingo_desk_tokens.dart';
@@ -63,6 +66,29 @@ void openFileUpload(BuildContext context, AppOverview overview) {
 
 void openEditor(BuildContext context, AppOverview overview) {
   context.push(AppRoutes.editor(overview.app.id));
+}
+
+/// Opens the sync review for an app linked to a project folder.
+///
+/// Only meaningful when the app has one: an app built from hand-picked
+/// files has nothing to reconcile against, so callers gate on
+/// [App.hasProject].
+void openProjectSync(BuildContext context, AppOverview overview) {
+  context.push(AppRoutes.projectSync(overview.app.id));
+}
+
+/// Whether the cloud entries are worth showing in a menu at all.
+///
+/// False on Linux, on a build with no Firebase project, and while nobody
+/// is signed in — the menu simply does not carry them rather than
+/// offering an action that would only report why it cannot run.
+bool canUseCloud() =>
+    CloudAvailability.isEnabled && getIt<AuthController>().isSignedIn;
+
+/// Pushes one app to the signed-in user's workspace and reports the
+/// outcome from the cloud page, which owns that bloc.
+void openCloudWorkspace(BuildContext context) {
+  context.go(AppRoutes.settingsCloud);
 }
 
 Future<void> confirmDeleteApp(

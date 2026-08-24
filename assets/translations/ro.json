@@ -155,6 +155,76 @@
       "subtitle": "Spațiile de lucru actuale de localizare"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Puteți închide această fereastră și reveni la LingoDesk.",
+      "failed": "Autentificarea nu a fost finalizată.",
+      "success": "Autentificat. LingoDesk finalizează operațiunea."
+    },
+    "continueWithGoogle": "Continuă cu Google",
+    "displayName": "Nume afișat",
+    "displayNameHint": "Opțional",
+    "email": "E-mail",
+    "emailHint": "tu@exemplu.ro",
+    "forgotPassword": "Ai uitat parola?",
+    "haveAccount": "Ai deja un cont? Autentifică-te",
+    "needAccount": "Încă nu ai cont? Creează unul",
+    "or": "sau",
+    "password": "Parolă",
+    "passwordHint": "Cel puțin 6 caractere",
+    "resetSent": "E-mail de resetare trimis la {email}.",
+    "signIn": "Autentificare",
+    "signOut": "Deconectare",
+    "signUp": "Creează cont",
+    "signedOutBody": "LingoDesk funcționează complet fără cont. Autentifică-te doar dacă vrei să sincronizezi aplicațiile cu propriul tău spațiu în cloud.",
+    "title": "Cont",
+    "unavailable": {
+      "title": "Cloudul nu este disponibil în această versiune"
+    },
+    "unavailableBody": "Conturile și sincronizarea în cloud necesită un proiect Firebase configurat și nu sunt acceptate pe Linux. Restul funcționează ca de obicei.",
+    "verifyEmail": "Verifică-ți adresa de e-mail pentru a securiza contul.",
+    "welcomeToast": "Autentificat ca {email}."
+  },
+  "cloud": {
+    "apply": "Aplică {count} modificări",
+    "delete": "Elimină din cloud",
+    "deleteBody": "Copia din spațiul tău din cloud este ștearsă. Aplicația de pe acest calculator rămâne neatinsă.",
+    "deleteTitle": "Elimini {name} din cloud?",
+    "deletedToast": "{name} a fost eliminată din spațiul tău din cloud.",
+    "empty": {
+      "body": "Trimite o aplicație din pagina Aplicații și va apărea aici, gata de descărcat pe alt calculator.",
+      "title": "Încă nu ai nimic în spațiul tău"
+    },
+    "inWorkspace": {
+      "title": "În spațiul tău"
+    },
+    "keyCount": "{count} chei",
+    "localOnly": {
+      "body": "Aceste aplicații nu au fost niciodată trimise. Nimic nu se încarcă până nu o faci tu.",
+      "title": "Doar pe acest calculator"
+    },
+    "menuEntry": "Spațiu în cloud",
+    "pull": "Descarcă din cloud",
+    "pullNew": "Descarcă pe acest calculator",
+    "pulledNoneToast": "Nu s-a descărcat nimic - valorile tale au fost păstrate.",
+    "pulledToast": "S-au descărcat {count} modificări din cloud.",
+    "push": "Trimite în cloud",
+    "pushedAt": "Trimisă {time}",
+    "pushedToast": "{name} a fost trimisă în spațiul tău din cloud.",
+    "remoteOnly": {
+      "body": "Aceste aplicații sunt în spațiul tău, dar nu pe acest calculator.",
+      "title": "Doar în cloud"
+    },
+    "repush": "Trimite din nou",
+    "reviewTitle": "Verifică modificările din cloud",
+    "signedOut": {
+      "body": "Aplicațiile tale rămân pe acest calculator până le trimiți. Nimic nu se încarcă automat.",
+      "title": "Autentifică-te pentru a folosi sincronizarea în cloud"
+    },
+    "title": "Spațiu în cloud",
+    "upToDate": "Deja la zi cu cloudul.",
+    "valueInCloud": "În cloud"
+  },
   "common": {
     "back": "Înapoi",
     "cancel": "Anulează",
@@ -369,6 +439,24 @@
       "noTargetLanguage": "Alege cel puțin o limbă țintă.",
       "sourceIsTarget": "Limba sursă nu poate fi și limbă țintă."
     },
+    "auth": {
+      "emailInUse": "Acest e-mail are deja un cont. Autentifică-te în schimb.",
+      "emailRequired": "Introdu adresa ta de e-mail.",
+      "generic": "Autentificarea a eșuat: {error}",
+      "googleFailed": "Autentificarea cu Google nu a fost finalizată: {error}",
+      "googleNoToken": "Google nu a returnat un token de identitate.",
+      "googleUnavailable": "Autentificarea cu Google nu este configurată pentru această versiune.",
+      "invalidEmail": "Nu pare o adresă de e-mail.",
+      "network": "Fără conexiune. Verifică rețeaua și încearcă din nou.",
+      "passwordRequired": "Introdu parola.",
+      "providerDisabled": "Această metodă de autentificare nu este activată în proiectul Firebase. Activează-o din Authentication în consola Firebase.",
+      "sessionExpired": "Sesiunea ta a expirat. Autentifică-te din nou.",
+      "tooManyRequests": "Prea multe încercări. Așteaptă un moment și încearcă din nou.",
+      "unavailable": "Conturile nu sunt disponibile în această versiune.",
+      "userDisabled": "Acest cont a fost dezactivat.",
+      "weakPassword": "Alege o parolă de cel puțin 6 caractere.",
+      "wrongCredentials": "E-mail sau parolă incorecte."
+    },
     "cache": {
       "appListCorrupt": "Lista de aplicații salvată este coruptă: {error}",
       "appNotFound": "Aplicația nu a fost găsită.",
@@ -376,6 +464,15 @@
       "translationsCorrupt": "Traducerile salvate sunt corupte: {error}",
       "writeAppList": "Lista de aplicații nu a putut fi salvată.",
       "writeTranslations": "Traducerile nu au putut fi salvate."
+    },
+    "cloud": {
+      "alreadyLocal": "Aplicația este deja pe acest calculator. Folosește Descarcă din cloud pentru a verifica diferențele.",
+      "denied": "Cloudul a respins această cerere. Autentifică-te din nou sau verifică regulile de securitate ale proiectului. ({error})",
+      "notFound": "Aplicația nu se află în spațiul tău din cloud.",
+      "read": "Nu s-a putut citi din cloud: {error}",
+      "signedOut": "Autentifică-te mai întâi pentru a folosi sincronizarea în cloud.",
+      "unavailable": "Sincronizarea în cloud nu este disponibilă în această versiune.",
+      "write": "Nu s-a putut scrie în cloud: {error}"
     },
     "editor": {
       "invalidKey": "Folosește notația cu puncte, cu litere, cifre, „_” sau „-” (ex. nav.home).",
@@ -415,6 +512,12 @@
       "invalid": "JSON invalid: {error}",
       "noKeys": "Fișierul nu conține chei de traducere.",
       "notObject": "Fișierul trebuie să conțină un obiect JSON la nivelul superior."
+    },
+    "sync": {
+      "noLinkedProject": "Această aplicație nu este legată de niciun folder de proiect.",
+      "projectFolderMissing": "Folderul proiectului nu mai este la {path}. Reimportă proiectul pentru a-l relega.",
+      "snapshotCorrupt": "Referința de sincronizare salvată este coruptă și a fost resetată: {error}",
+      "writeSnapshot": "Nu s-a putut salva referința de sincronizare."
     }
   },
   "landing": {
@@ -706,6 +809,58 @@
       "unsigned": "Build-urile nu sunt semnate, așa că sistemul cere o confirmare la prima deschidere.",
       "upToDate": "Ai cea mai recentă versiune."
     }
+  },
+  "sync": {
+    "action": "Sincronizează cu proiectul",
+    "adoptLanguages": "Adaugă și rescanează",
+    "appliedNoneToast": "Nu s-a aplicat nimic - valorile tale au fost păstrate.",
+    "appliedToast": "S-au aplicat {count} modificări din proiect.",
+    "apply": "Aplică {count} modificări",
+    "applyNone": "Aplică",
+    "applying": "Se aplică...",
+    "breadcrumb": "Sincronizare",
+    "clean": {
+      "body": "Folderul proiectului și această aplicație au aceleași traduceri.",
+      "title": "Totul este sincronizat"
+    },
+    "firstRun": {
+      "body": "Nu există nicio înregistrare a ce conținea folderul înainte, așa că fiecare diferență este listată pentru verificare. Nimic nu se aplică până nu alegi.",
+      "title": "Prima sincronizare a acestei aplicații"
+    },
+    "folderLabel": "Folder legat",
+    "keepAllMine": "Păstrează-le pe toate ale mele",
+    "keepMine": "Păstrează-l pe al meu",
+    "kind": {
+      "added": "Adăugată pe disc",
+      "changed": "Modificată pe disc",
+      "conflict": "Conflict",
+      "deleted": "Ștearsă pe disc"
+    },
+    "localOnly": "{count} modificări locale nu sunt încă pe disc. Folosește Salvează în proiect pentru a le scrie.",
+    "missingLanguages": {
+      "body": "Această aplicație gestionează {languages}, dar folderul nu are fișiere pentru ele. Au fost lăsate neatinse.",
+      "title": "Niciun fișier pe disc"
+    },
+    "newLanguages": {
+      "body": "Folderul conține fișiere pentru {languages}, pe care această aplicație nu le gestionează încă.",
+      "title": "Limbi noi pe disc"
+    },
+    "recheck": "Verifică din nou",
+    "scanning": "Se citește folderul proiectului...",
+    "summary": {
+      "added": "{count} adăugate pe disc",
+      "changed": "{count} modificate pe disc",
+      "conflicts": "{count} conflicte",
+      "deleted": "{count} șterse pe disc",
+      "title": "S-au găsit {count} diferențe"
+    },
+    "takeAllDisk": "Folosește discul pentru tot",
+    "takeDisk": "Folosește discul",
+    "undecided": "{count} conflicte încă necesită o alegere",
+    "valueAbsent": "(fără valoare)",
+    "valueEmpty": "(gol)",
+    "valueInApp": "În LingoDesk",
+    "valueOnDisk": "Pe disc"
   },
   "theme": {
     "amber": {

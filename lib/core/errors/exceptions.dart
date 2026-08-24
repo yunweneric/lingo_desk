@@ -39,3 +39,31 @@ class AiException implements Exception {
   @override
   String toString() => message;
 }
+
+/// Exception thrown by the auth data source when a Firebase call fails.
+///
+/// Repository implementations catch this and convert it to an
+/// [AuthFailure], mapping the provider's error code to a message the user
+/// can act on.
+class AuthException implements Exception {
+  const AuthException(this.message, {this.isCancellation = false});
+
+  final String message;
+
+  /// Whether the user dismissed the flow rather than hitting an error.
+  final bool isCancellation;
+
+  @override
+  String toString() => message;
+}
+
+/// Exception thrown by the cloud data source when a Firestore read or
+/// write fails.
+class CloudException implements Exception {
+  const CloudException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}

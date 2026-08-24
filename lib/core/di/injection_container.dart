@@ -8,9 +8,18 @@ import '../../features/app_management/data/export.dart';
 import '../../features/app_management/domain/export.dart';
 import '../../features/app_management/presentation/bloc/export.dart';
 import '../../features/app_settings/presentation/bloc/export.dart';
+import '../../features/auth/data/export.dart';
+import '../../features/auth/domain/export.dart';
+import '../../features/auth/presentation/bloc/export.dart';
+import '../../features/cloud_sync/data/export.dart';
+import '../../features/cloud_sync/domain/export.dart';
+import '../../features/cloud_sync/presentation/bloc/export.dart';
 import '../../features/file_upload/data/export.dart';
 import '../../features/file_upload/domain/export.dart';
 import '../../features/file_upload/presentation/bloc/export.dart';
+import '../../features/project_sync/data/export.dart';
+import '../../features/project_sync/domain/export.dart';
+import '../../features/project_sync/presentation/bloc/export.dart';
 import '../../features/translation_editor/data/export.dart';
 import '../../features/translation_editor/domain/export.dart';
 import '../../features/translation_editor/presentation/bloc/export.dart';
@@ -18,6 +27,8 @@ import '../preferences/ai_credential_store.dart';
 import '../preferences/ai_settings_controller.dart';
 import '../preferences/app_preferences.dart';
 import '../preferences/app_settings_controller.dart';
+import '../preferences/auth_controller.dart';
+import '../sync/export.dart';
 import '../updates/update_controller.dart';
 import '../updates/update_service.dart';
 
@@ -49,6 +60,11 @@ Future<void> init() async {
     () => AppSettingsController(getIt()),
   );
   getIt.registerLazySingleton<http.Client>(http.Client.new);
+  // Baselines for the three-way merge. Shared by project sync and cloud
+  // sync, so it lives beside the other cross-feature stores.
+  getIt.registerLazySingleton<EntrySnapshotStore>(
+    () => EntrySnapshotStoreImpl(preferences: getIt()),
+  );
   // One controller for the whole run: the update check is remembered so
   // reopening the pane does not ask GitHub again.
   getIt.registerLazySingleton<UpdateService>(
@@ -90,6 +106,28 @@ Future<void> init() async {
   getIt.registerLazySingleton<FilePickerDataSource>(
     () => const FilePickerDataSourceImpl(),
   );
+  // Which Google flow this platform can run is decided once, here: the
+  // plugin where it exists, the loopback OAuth server on Windows, and an
+  // "unavailable" stand-in on Linux so the UI can hide the button.
+  getIt.registerLazySingleton<GoogleAuthDelegate>(
+    () => createGoogleAuthDelegate(getIt()),
+  );
+  getIt.registerLazySingleton<AuthSessionStore>(
+    () => AuthSessionStore(
+      secureStorage: AuthSessionStore.defaultSecureStorage,
+      preferences: getIt(),
+    ),
+  );
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(
+      client: getIt(),
+      sessionStore: getIt(),
+      googleDelegate: getIt(),
+    ),
+  );
+  getIt.registerLazySingleton<CloudRemoteDataSource>(
+    () => CloudRemoteDataSourceImpl(client: getIt()),
+  );
   getIt.registerLazySingleton<AnthropicClient>(() => AnthropicClient(getIt()));
   getIt.registerLazySingleton<OpenAiClient>(() => OpenAiClient(getIt()));
   getIt.registerLazySingleton<GeminiClient>(() => GeminiClient(getIt()));
@@ -112,6 +150,26 @@ Future<void> init() async {
   getIt.registerLazySingleton<FileUploadRepository>(
     () => FileUploadRepositoryImpl(filePickerDataSource: getIt()),
   );
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(remoteDataSource: getIt()),
+  );
+  getIt.registerLazySingleton<CloudSyncRepository>(
+    () => CloudSyncRepositoryImpl(
+      remoteDataSource: getIt(),
+      authRepository: getIt(),
+      appRepository: getIt(),
+      translationLocalDataSource: getIt(),
+      snapshotStore: getIt(),
+    ),
+  );
+  getIt.registerLazySingleton<ProjectSyncRepository>(
+    () => ProjectSyncRepositoryImpl(
+      fileUploadRepository: getIt(),
+      parseTranslationFile: getIt(),
+      translationLocalDataSource: getIt(),
+      snapshotStore: getIt(),
+    ),
+  );
   getIt.registerLazySingleton<AiTranslationRepository>(
     () => AiTranslationRepositoryImpl(
       clients: {
@@ -121,6 +179,13 @@ Future<void> init() async {
       },
     ),
   );
+
+  // Restores the session from the stored refresh token before the first
+  // frame, so the sidebar and the account pane never flash "signed out"
+  // and then correct themselves.
+  final authController = AuthController(getIt<AuthRepository>());
+  await authController.load();
+  getIt.registerLazySingleton<AuthController>(() => authController);
 
   // ==========================================
   // Use Cases
@@ -147,6 +212,26 @@ Future<void> init() async {
   // AI translation
   getIt.registerLazySingleton(() => TranslateBatch(getIt()));
   getIt.registerLazySingleton(() => VerifyAiCredentials(getIt()));
+
+  // Auth
+  getIt.registerLazySingleton(() => SignInWithEmail(getIt()));
+  getIt.registerLazySingleton(() => SignUpWithEmail(getIt()));
+  getIt.registerLazySingleton(() => SignInWithGoogle(getIt()));
+  getIt.registerLazySingleton(() => SendPasswordReset(getIt()));
+  getIt.registerLazySingleton(() => SignOut(getIt()));
+
+  // Cloud sync
+  getIt.registerLazySingleton(() => ListCloudApps(getIt()));
+  getIt.registerLazySingleton(() => PushAppToCloud(getIt()));
+  getIt.registerLazySingleton(() => PrepareCloudPull(getIt()));
+  getIt.registerLazySingleton(() => ApplyCloudPull(getIt()));
+  getIt.registerLazySingleton(() => PullNewCloudApp(getIt()));
+  getIt.registerLazySingleton(() => DeleteCloudApp(getIt()));
+
+  // Project sync
+  getIt.registerLazySingleton(() => CheckProjectChanges(getIt()));
+  getIt.registerLazySingleton(() => ApplyProjectSync(getIt()));
+  getIt.registerLazySingleton(() => RecordSyncBaseline(getIt()));
 
   // File upload
   getIt.registerLazySingleton(() => PickTranslationFiles(getIt()));
@@ -179,7 +264,37 @@ Future<void> init() async {
       revealExportLocation: getIt(),
       saveTranslations: getIt(),
       translateBatch: getIt(),
+      recordSyncBaseline: getIt(),
       aiSettings: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => AuthBloc(
+      signInWithEmail: getIt(),
+      signUpWithEmail: getIt(),
+      signInWithGoogle: getIt(),
+      sendPasswordReset: getIt(),
+      signOut: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => CloudSyncBloc(
+      listCloudApps: getIt(),
+      pushAppToCloud: getIt(),
+      prepareCloudPull: getIt(),
+      applyCloudPull: getIt(),
+      pullNewCloudApp: getIt(),
+      deleteCloudApp: getIt(),
+      getAppOverviews: getIt(),
+      authController: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => ProjectSyncBloc(
+      getAppById: getIt(),
+      checkProjectChanges: getIt(),
+      applyProjectSync: getIt(),
+      updateApp: getIt(),
     ),
   );
   getIt.registerFactory(
@@ -191,6 +306,7 @@ Future<void> init() async {
       createApp: getIt(),
       updateApp: getIt(),
       pickAppIcon: getIt(),
+      recordSyncBaseline: getIt(),
       settings: getIt(),
     ),
   );

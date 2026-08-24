@@ -157,6 +157,76 @@
       "subtitle": "Aktuální lokalizační pracovní prostory"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Toto okno můžete zavřít a vrátit se do LingoDesk.",
+      "failed": "Přihlášení nebylo dokončeno.",
+      "success": "Přihlášeno. LingoDesk dokončuje operaci."
+    },
+    "continueWithGoogle": "Pokračovat přes Google",
+    "displayName": "Zobrazované jméno",
+    "displayNameHint": "Nepovinné",
+    "email": "E-mail",
+    "emailHint": "vy@priklad.cz",
+    "forgotPassword": "Zapomněli jste heslo?",
+    "haveAccount": "Už máte účet? Přihlaste se",
+    "needAccount": "Ještě nemáte účet? Vytvořte si ho",
+    "or": "nebo",
+    "password": "Heslo",
+    "passwordHint": "Alespoň 6 znaků",
+    "resetSent": "E-mail pro obnovení hesla odeslán na {email}.",
+    "signIn": "Přihlásit se",
+    "signOut": "Odhlásit se",
+    "signUp": "Vytvořit účet",
+    "signedOutBody": "LingoDesk plně funguje i bez účtu. Přihlaste se jen tehdy, chcete-li synchronizovat své aplikace s vlastním cloudovým prostorem.",
+    "title": "Účet",
+    "unavailable": {
+      "title": "Cloud není v tomto sestavení dostupný"
+    },
+    "unavailableBody": "Účty a cloudová synchronizace vyžadují nakonfigurovaný projekt Firebase a nejsou podporovány na Linuxu. Vše ostatní funguje jako obvykle.",
+    "verifyEmail": "Ověřte svou e-mailovou adresu, abyste účet zabezpečili.",
+    "welcomeToast": "Přihlášeno jako {email}."
+  },
+  "cloud": {
+    "apply": "Použít {count} změn",
+    "delete": "Odebrat z cloudu",
+    "deleteBody": "Kopie ve vašem cloudovém prostoru bude smazána. Aplikace na tomto počítači zůstane nedotčena.",
+    "deleteTitle": "Odebrat {name} z cloudu?",
+    "deletedToast": "{name} odebráno z vašeho cloudového prostoru.",
+    "empty": {
+      "body": "Odešlete aplikaci ze stránky Aplikace a objeví se zde, připravená ke stažení na jiném počítači.",
+      "title": "Ve vašem prostoru zatím nic není"
+    },
+    "inWorkspace": {
+      "title": "Ve vašem prostoru"
+    },
+    "keyCount": "{count} klíčů",
+    "localOnly": {
+      "body": "Tyto aplikace nebyly nikdy odeslány. Nic se nenahrává, dokud to neuděláte.",
+      "title": "Pouze na tomto počítači"
+    },
+    "menuEntry": "Cloudový prostor",
+    "pull": "Stáhnout z cloudu",
+    "pullNew": "Stáhnout do tohoto počítače",
+    "pulledNoneToast": "Nic nestaženo - vaše hodnoty byly zachovány.",
+    "pulledToast": "Staženo {count} změn z cloudu.",
+    "push": "Odeslat do cloudu",
+    "pushedAt": "Odesláno {time}",
+    "pushedToast": "{name} odesláno do vašeho cloudového prostoru.",
+    "remoteOnly": {
+      "body": "Tyto aplikace jsou ve vašem prostoru, ale ne na tomto počítači.",
+      "title": "Pouze v cloudu"
+    },
+    "repush": "Odeslat znovu",
+    "reviewTitle": "Zkontrolovat změny z cloudu",
+    "signedOut": {
+      "body": "Vaše aplikace zůstávají na tomto počítači, dokud je neodešlete. Nic se nenahrává automaticky.",
+      "title": "Přihlaste se pro použití cloudové synchronizace"
+    },
+    "title": "Cloudový prostor",
+    "upToDate": "Již odpovídá cloudu.",
+    "valueInCloud": "V cloudu"
+  },
   "common": {
     "back": "Zpět",
     "cancel": "Zrušit",
@@ -384,6 +454,24 @@
       "noTargetLanguage": "Vyberte alespoň jeden cílový jazyk.",
       "sourceIsTarget": "Zdrojový jazyk nemůže být zároveň cílovým jazykem."
     },
+    "auth": {
+      "emailInUse": "Tento e-mail už má účet. Přihlaste se místo toho.",
+      "emailRequired": "Zadejte svou e-mailovou adresu.",
+      "generic": "Přihlášení selhalo: {error}",
+      "googleFailed": "Přihlášení přes Google nebylo dokončeno: {error}",
+      "googleNoToken": "Google nevrátil identifikační token.",
+      "googleUnavailable": "Přihlášení přes Google není v tomto sestavení nakonfigurováno.",
+      "invalidEmail": "To nevypadá jako e-mailová adresa.",
+      "network": "Bez připojení. Zkontrolujte síť a zkuste to znovu.",
+      "passwordRequired": "Zadejte své heslo.",
+      "providerDisabled": "Tento způsob přihlášení není v projektu Firebase povolen. Povolte jej v části Authentication v konzoli Firebase.",
+      "sessionExpired": "Vaše přihlášení vypršelo. Přihlaste se znovu.",
+      "tooManyRequests": "Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
+      "unavailable": "Účty nejsou v tomto sestavení dostupné.",
+      "userDisabled": "Tento účet byl deaktivován.",
+      "weakPassword": "Zvolte heslo s alespoň 6 znaky.",
+      "wrongCredentials": "Nesprávný e-mail nebo heslo."
+    },
     "cache": {
       "appListCorrupt": "Uložený seznam aplikací je poškozený: {error}",
       "appNotFound": "Aplikace nenalezena.",
@@ -391,6 +479,15 @@
       "translationsCorrupt": "Uložené překlady jsou poškozené: {error}",
       "writeAppList": "Seznam aplikací se nepodařilo uložit.",
       "writeTranslations": "Překlady se nepodařilo uložit."
+    },
+    "cloud": {
+      "alreadyLocal": "Tato aplikace už na tomto počítači je. Použijte místo toho Stáhnout z cloudu a projděte si rozdíly.",
+      "denied": "Cloud tento požadavek odmítl. Přihlaste se znovu nebo zkontrolujte pravidla zabezpečení projektu. ({error})",
+      "notFound": "Tato aplikace není ve vašem cloudovém prostoru.",
+      "read": "Nepodařilo se číst z cloudu: {error}",
+      "signedOut": "Nejprve se přihlaste, abyste mohli používat cloudovou synchronizaci.",
+      "unavailable": "Cloudová synchronizace není v tomto sestavení dostupná.",
+      "write": "Nepodařilo se zapsat do cloudu: {error}"
     },
     "editor": {
       "invalidKey": "Použijte tečkovou notaci s písmeny, číslicemi, „_“ nebo „-“ (např. nav.home).",
@@ -430,6 +527,12 @@
       "invalid": "Neplatný JSON: {error}",
       "noKeys": "Soubor neobsahuje žádné klíče překladu.",
       "notObject": "Soubor musí na nejvyšší úrovni obsahovat objekt JSON."
+    },
+    "sync": {
+      "noLinkedProject": "Tato aplikace není propojena s žádnou složkou projektu.",
+      "projectFolderMissing": "Složka projektu už není v {path}. Znovu importujte projekt, abyste ji propojili.",
+      "snapshotCorrupt": "Uložený referenční bod synchronizace je poškozený a byl obnoven: {error}",
+      "writeSnapshot": "Nepodařilo se uložit referenční bod synchronizace."
     }
   },
   "landing": {
@@ -723,6 +826,58 @@
       "unsigned": "Sestavení nejsou podepsaná, takže systém při prvním spuštění vyžádá potvrzení.",
       "upToDate": "Máte nejnovější vydání."
     }
+  },
+  "sync": {
+    "action": "Synchronizovat s projektem",
+    "adoptLanguages": "Přidat a znovu prohledat",
+    "appliedNoneToast": "Nic nepoužito - vaše hodnoty byly zachovány.",
+    "appliedToast": "Použito {count} změn z projektu.",
+    "apply": "Použít {count} změn",
+    "applyNone": "Použít",
+    "applying": "Používání...",
+    "breadcrumb": "Synchronizace",
+    "clean": {
+      "body": "Složka projektu a tato aplikace obsahují stejné překlady.",
+      "title": "Vše je v souladu"
+    },
+    "firstRun": {
+      "body": "Neexistuje záznam o tom, co složka obsahovala dříve, proto je každý rozdíl uveden ke kontrole. Nic se nepoužije, dokud nerozhodnete.",
+      "title": "První synchronizace této aplikace"
+    },
+    "folderLabel": "Propojená složka",
+    "keepAllMine": "Ponechat všechny mé",
+    "keepMine": "Ponechat mou",
+    "kind": {
+      "added": "Přidáno na disku",
+      "changed": "Změněno na disku",
+      "conflict": "Konflikt",
+      "deleted": "Smazáno na disku"
+    },
+    "localOnly": "{count} místních úprav zatím není na disku. Použijte Uložit do projektu, abyste je zapsali.",
+    "missingLanguages": {
+      "body": "Tato aplikace vede {languages}, ale složka pro ně nemá soubory. Byly ponechány beze změny.",
+      "title": "Žádný soubor na disku"
+    },
+    "newLanguages": {
+      "body": "Složka obsahuje soubory pro {languages}, které tato aplikace zatím nevede.",
+      "title": "Nové jazyky na disku"
+    },
+    "recheck": "Zkontrolovat znovu",
+    "scanning": "Čtení složky projektu...",
+    "summary": {
+      "added": "{count} přidáno na disku",
+      "changed": "{count} změněno na disku",
+      "conflicts": "{count} konfliktů",
+      "deleted": "{count} smazáno na disku",
+      "title": "Nalezeno {count} rozdílů"
+    },
+    "takeAllDisk": "Všude použít disk",
+    "takeDisk": "Použít disk",
+    "undecided": "{count} konfliktů stále vyžaduje volbu",
+    "valueAbsent": "(bez hodnoty)",
+    "valueEmpty": "(prázdné)",
+    "valueInApp": "V LingoDesk",
+    "valueOnDisk": "Na disku"
   },
   "theme": {
     "amber": {

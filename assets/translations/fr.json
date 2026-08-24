@@ -153,6 +153,76 @@
       "subtitle": "Espaces de localisation actuels"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Vous pouvez fermer cette fenêtre et revenir à LingoDesk.",
+      "failed": "La connexion n'a pas abouti.",
+      "success": "Connexion réussie. LingoDesk termine l'opération."
+    },
+    "continueWithGoogle": "Continuer avec Google",
+    "displayName": "Nom affiché",
+    "displayNameHint": "Facultatif",
+    "email": "E-mail",
+    "emailHint": "vous@exemple.com",
+    "forgotPassword": "Mot de passe oublié ?",
+    "haveAccount": "Vous avez déjà un compte ? Connectez-vous",
+    "needAccount": "Pas encore de compte ? Créez-en un",
+    "or": "ou",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 6 caractères",
+    "resetSent": "E-mail de réinitialisation envoyé à {email}.",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signUp": "Créer un compte",
+    "signedOutBody": "LingoDesk fonctionne entièrement sans compte. Connectez-vous uniquement si vous souhaitez synchroniser vos applications avec votre propre espace cloud.",
+    "title": "Compte",
+    "unavailable": {
+      "title": "Le cloud n'est pas disponible dans cette version"
+    },
+    "unavailableBody": "Les comptes et la synchronisation cloud nécessitent un projet Firebase configuré et ne sont pas pris en charge sous Linux. Tout le reste fonctionne normalement.",
+    "verifyEmail": "Vérifiez votre adresse e-mail pour sécuriser le compte.",
+    "welcomeToast": "Connecté en tant que {email}."
+  },
+  "cloud": {
+    "apply": "Appliquer {count} modifications",
+    "delete": "Retirer du cloud",
+    "deleteBody": "La copie dans votre espace cloud est supprimée. L'application sur cette machine n'est pas touchée.",
+    "deleteTitle": "Retirer {name} du cloud ?",
+    "deletedToast": "{name} retiré de votre espace cloud.",
+    "empty": {
+      "body": "Envoyez une application depuis la page Applications et elle apparaîtra ici, prête à être récupérée sur une autre machine.",
+      "title": "Votre espace est encore vide"
+    },
+    "inWorkspace": {
+      "title": "Dans votre espace"
+    },
+    "keyCount": "{count} clés",
+    "localOnly": {
+      "body": "Ces applications n'ont jamais été envoyées. Rien n'est téléversé tant que vous ne l'envoyez pas.",
+      "title": "Uniquement sur cette machine"
+    },
+    "menuEntry": "Espace cloud",
+    "pull": "Récupérer du cloud",
+    "pullNew": "Récupérer sur cette machine",
+    "pulledNoneToast": "Rien récupéré - vos valeurs ont été conservées.",
+    "pulledToast": "{count} modifications récupérées du cloud.",
+    "push": "Envoyer vers le cloud",
+    "pushedAt": "Envoyé {time}",
+    "pushedToast": "{name} envoyé vers votre espace cloud.",
+    "remoteOnly": {
+      "body": "Ces applications sont dans votre espace mais pas sur cette machine.",
+      "title": "Uniquement dans le cloud"
+    },
+    "repush": "Envoyer à nouveau",
+    "reviewTitle": "Examiner les modifications du cloud",
+    "signedOut": {
+      "body": "Vos applications restent sur cette machine tant que vous ne les envoyez pas. Rien n'est téléversé automatiquement.",
+      "title": "Connectez-vous pour utiliser la synchronisation cloud"
+    },
+    "title": "Espace cloud",
+    "upToDate": "Déjà à jour avec le cloud.",
+    "valueInCloud": "Dans le cloud"
+  },
   "common": {
     "back": "Retour",
     "cancel": "Annuler",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "Sélectionnez au moins une langue cible.",
       "sourceIsTarget": "La langue source ne peut pas aussi être une langue cible."
     },
+    "auth": {
+      "emailInUse": "Cette adresse e-mail a déjà un compte. Connectez-vous plutôt.",
+      "emailRequired": "Saisissez votre adresse e-mail.",
+      "generic": "Échec de la connexion : {error}",
+      "googleFailed": "La connexion Google n'a pas abouti : {error}",
+      "googleNoToken": "Google n'a pas renvoyé de jeton d'identité.",
+      "googleUnavailable": "La connexion Google n'est pas configurée pour cette version.",
+      "invalidEmail": "Cela ne ressemble pas à une adresse e-mail.",
+      "network": "Aucune connexion. Vérifiez votre réseau et réessayez.",
+      "passwordRequired": "Saisissez votre mot de passe.",
+      "providerDisabled": "Cette méthode de connexion n'est pas activée sur le projet Firebase. Activez-la sous Authentication dans la console Firebase.",
+      "sessionExpired": "Votre session a expiré. Reconnectez-vous.",
+      "tooManyRequests": "Trop de tentatives. Patientez un instant et réessayez.",
+      "unavailable": "Les comptes ne sont pas disponibles dans cette version.",
+      "userDisabled": "Ce compte a été désactivé.",
+      "weakPassword": "Choisissez un mot de passe d'au moins 6 caractères.",
+      "wrongCredentials": "E-mail ou mot de passe incorrect."
+    },
     "cache": {
       "appListCorrupt": "La liste d'applications enregistrée est corrompue : {error}",
       "appNotFound": "Application introuvable.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "Les traductions enregistrées sont corrompues : {error}",
       "writeAppList": "Impossible d'enregistrer la liste d'applications.",
       "writeTranslations": "Impossible d'enregistrer les traductions."
+    },
+    "cloud": {
+      "alreadyLocal": "Cette application est déjà sur cette machine. Utilisez plutôt Récupérer du cloud pour examiner les différences.",
+      "denied": "Le cloud a rejeté cette requête. Reconnectez-vous ou vérifiez les règles de sécurité du projet. ({error})",
+      "notFound": "Cette application n'est pas dans votre espace cloud.",
+      "read": "Impossible de lire depuis le cloud : {error}",
+      "signedOut": "Connectez-vous d'abord pour utiliser la synchronisation cloud.",
+      "unavailable": "La synchronisation cloud n'est pas disponible dans cette version.",
+      "write": "Impossible d'écrire vers le cloud : {error}"
     },
     "editor": {
       "invalidKey": "Utilisez la notation par points avec des lettres, des chiffres, « _ » ou « - » (ex. nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "JSON invalide : {error}",
       "noKeys": "Le fichier ne contient aucune clé de traduction.",
       "notObject": "Le fichier doit contenir un objet JSON au niveau racine."
+    },
+    "sync": {
+      "noLinkedProject": "Cette application n'est liée à aucun dossier de projet.",
+      "projectFolderMissing": "Le dossier du projet ne se trouve plus à {path}. Réimportez le projet pour le relier.",
+      "snapshotCorrupt": "La référence de synchronisation enregistrée est corrompue et a été réinitialisée : {error}",
+      "writeSnapshot": "Impossible d'enregistrer la référence de synchronisation."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "Les builds ne sont pas signées : votre système demandera une confirmation à la première ouverture.",
       "upToDate": "Vous avez la dernière version."
     }
+  },
+  "sync": {
+    "action": "Synchroniser avec le projet",
+    "adoptLanguages": "Ajouter et réanalyser",
+    "appliedNoneToast": "Rien récupéré - vos valeurs ont été conservées.",
+    "appliedToast": "{count} modifications récupérées du projet.",
+    "apply": "Appliquer {count} modifications",
+    "applyNone": "Appliquer",
+    "applying": "Application...",
+    "breadcrumb": "Synchronisation",
+    "clean": {
+      "body": "Le dossier du projet et cette application contiennent les mêmes traductions.",
+      "title": "Tout est synchronisé"
+    },
+    "firstRun": {
+      "body": "Aucune trace de l'état précédent du dossier n'existe : chaque différence est donc listée pour examen. Rien n'est appliqué avant votre choix.",
+      "title": "Première synchronisation de cette application"
+    },
+    "folderLabel": "Dossier lié",
+    "keepAllMine": "Tout conserver",
+    "keepMine": "Conserver la mienne",
+    "kind": {
+      "added": "Ajoutée sur le disque",
+      "changed": "Modifiée sur le disque",
+      "conflict": "Conflit",
+      "deleted": "Supprimée sur le disque"
+    },
+    "localOnly": "{count} modifications locales ne sont pas encore sur le disque. Utilisez Enregistrer dans le projet pour les écrire.",
+    "missingLanguages": {
+      "body": "Cette application suit {languages}, mais le dossier n'a aucun fichier correspondant. Ils ont été laissés intacts.",
+      "title": "Aucun fichier sur le disque"
+    },
+    "newLanguages": {
+      "body": "Le dossier contient des fichiers pour {languages}, que cette application ne suit pas encore.",
+      "title": "Nouvelles langues sur le disque"
+    },
+    "recheck": "Vérifier à nouveau",
+    "scanning": "Lecture du dossier du projet...",
+    "summary": {
+      "added": "{count} ajoutées sur le disque",
+      "changed": "{count} modifiées sur le disque",
+      "conflicts": "{count} conflits",
+      "deleted": "{count} supprimées sur le disque",
+      "title": "{count} différences trouvées"
+    },
+    "takeAllDisk": "Tout prendre du disque",
+    "takeDisk": "Prendre du disque",
+    "undecided": "{count} conflits nécessitent encore un choix",
+    "valueAbsent": "(aucune valeur)",
+    "valueEmpty": "(vide)",
+    "valueInApp": "Dans LingoDesk",
+    "valueOnDisk": "Sur le disque"
   },
   "theme": {
     "amber": {

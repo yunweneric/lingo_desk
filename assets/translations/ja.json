@@ -153,6 +153,76 @@
       "subtitle": "現在のローカライズ用ワークスペース"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "このウィンドウを閉じて LingoDesk に戻れます。",
+      "failed": "サインインは完了しませんでした。",
+      "success": "サインインしました。LingoDesk が処理を完了しています。"
+    },
+    "continueWithGoogle": "Google で続行",
+    "displayName": "表示名",
+    "displayNameHint": "任意",
+    "email": "メールアドレス",
+    "emailHint": "you@example.com",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "haveAccount": "すでにアカウントをお持ちですか？サインイン",
+    "needAccount": "アカウントがまだですか？作成する",
+    "or": "または",
+    "password": "パスワード",
+    "passwordHint": "6 文字以上",
+    "resetSent": "パスワード再設定メールを {email} に送信しました。",
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "signUp": "アカウントを作成",
+    "signedOutBody": "LingoDesk はアカウントなしでも完全に動作します。自分のクラウドワークスペースにアプリを同期したい場合のみサインインしてください。",
+    "title": "アカウント",
+    "unavailable": {
+      "title": "このビルドではクラウドを利用できません"
+    },
+    "unavailableBody": "アカウントとクラウド同期には構成済みの Firebase プロジェクトが必要で、Linux では利用できません。それ以外はいつもどおり動作します。",
+    "verifyEmail": "アカウントを保護するためメールアドレスを確認してください。",
+    "welcomeToast": "{email} としてサインインしました。"
+  },
+  "cloud": {
+    "apply": "{count} 件の変更を適用",
+    "delete": "クラウドから削除",
+    "deleteBody": "クラウドワークスペース内のコピーが削除されます。このマシン上のアプリはそのままです。",
+    "deleteTitle": "{name} をクラウドから削除しますか？",
+    "deletedToast": "{name} をクラウドワークスペースから削除しました。",
+    "empty": {
+      "body": "「アプリ」ページからアプリをアップロードすると、ここに表示され、別のマシンで取得できるようになります。",
+      "title": "ワークスペースにはまだ何もありません"
+    },
+    "inWorkspace": {
+      "title": "ワークスペース内"
+    },
+    "keyCount": "{count} 個のキー",
+    "localOnly": {
+      "body": "これらのアプリは一度もアップロードされていません。アップロードするまで何も送信されません。",
+      "title": "このマシンのみ"
+    },
+    "menuEntry": "クラウドワークスペース",
+    "pull": "クラウドから取得",
+    "pullNew": "このマシンに取得",
+    "pulledNoneToast": "何も取得しませんでした - 値はそのまま保持されました。",
+    "pulledToast": "クラウドから {count} 件の変更を取得しました。",
+    "push": "クラウドにアップロード",
+    "pushedAt": "{time} にアップロード",
+    "pushedToast": "{name} をクラウドワークスペースにアップロードしました。",
+    "remoteOnly": {
+      "body": "これらのアプリはワークスペースにありますが、このマシンにはありません。",
+      "title": "クラウドのみ"
+    },
+    "repush": "再アップロード",
+    "reviewTitle": "クラウドの変更を確認",
+    "signedOut": {
+      "body": "アップロードするまでアプリはこのマシンに留まります。自動的に送信されることはありません。",
+      "title": "クラウド同期を使うにはサインインしてください"
+    },
+    "title": "クラウドワークスペース",
+    "upToDate": "すでにクラウドと一致しています。",
+    "valueInCloud": "クラウド"
+  },
   "common": {
     "back": "戻る",
     "cancel": "キャンセル",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "ターゲット言語を 1 つ以上選んでください。",
       "sourceIsTarget": "ソース言語をターゲット言語にもすることはできません。"
     },
+    "auth": {
+      "emailInUse": "このメールアドレスにはすでにアカウントがあります。サインインしてください。",
+      "emailRequired": "メールアドレスを入力してください。",
+      "generic": "サインインに失敗しました: {error}",
+      "googleFailed": "Google サインインが完了しませんでした: {error}",
+      "googleNoToken": "Google が ID トークンを返しませんでした。",
+      "googleUnavailable": "このビルドでは Google サインインが設定されていません。",
+      "invalidEmail": "メールアドレスの形式ではないようです。",
+      "network": "接続がありません。ネットワークを確認してもう一度お試しください。",
+      "passwordRequired": "パスワードを入力してください。",
+      "providerDisabled": "このサインイン方法は Firebase プロジェクトで有効になっていません。Firebase コンソールの Authentication で有効にしてください。",
+      "sessionExpired": "セッションの有効期限が切れました。もう一度サインインしてください。",
+      "tooManyRequests": "試行回数が多すぎます。しばらく待ってからお試しください。",
+      "unavailable": "このビルドではアカウントを利用できません。",
+      "userDisabled": "このアカウントは無効化されています。",
+      "weakPassword": "6 文字以上のパスワードを設定してください。",
+      "wrongCredentials": "メールアドレスまたはパスワードが違います。"
+    },
     "cache": {
       "appListCorrupt": "保存されたアプリ一覧が壊れています: {error}",
       "appNotFound": "アプリが見つかりません。",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "保存された翻訳が壊れています: {error}",
       "writeAppList": "アプリ一覧を保存できませんでした。",
       "writeTranslations": "翻訳を保存できませんでした。"
+    },
+    "cloud": {
+      "alreadyLocal": "そのアプリはすでにこのマシンにあります。差分を確認するには「クラウドから取得」を使ってください。",
+      "denied": "クラウドがこのリクエストを拒否しました。もう一度サインインするか、プロジェクトのセキュリティルールを確認してください。（{error}）",
+      "notFound": "そのアプリはクラウドワークスペースにありません。",
+      "read": "クラウドから読み取れませんでした: {error}",
+      "signedOut": "クラウド同期を使うにはまずサインインしてください。",
+      "unavailable": "このビルドではクラウド同期を利用できません。",
+      "write": "クラウドに書き込めませんでした: {error}"
     },
     "editor": {
       "invalidKey": "英数字と「_」「-」を使ったドット記法にしてください（例: nav.home）。",
@@ -400,6 +497,12 @@
       "invalid": "JSON が不正です: {error}",
       "noKeys": "このファイルには翻訳キーが含まれていません。",
       "notObject": "ファイルの最上位は JSON オブジェクトである必要があります。"
+    },
+    "sync": {
+      "noLinkedProject": "このアプリはプロジェクトフォルダーに紐づいていません。",
+      "projectFolderMissing": "プロジェクトフォルダーが {path} に見つかりません。再インポートして紐づけ直してください。",
+      "snapshotCorrupt": "保存された同期基準が壊れていたためリセットしました: {error}",
+      "writeSnapshot": "同期基準を保存できませんでした。"
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "ビルドは署名されていないため、初回起動時にシステムの確認が必要です。",
       "upToDate": "最新のリリースです。"
     }
+  },
+  "sync": {
+    "action": "プロジェクトと同期",
+    "adoptLanguages": "追加して再スキャン",
+    "appliedNoneToast": "何も適用しませんでした - 値はそのまま保持されました。",
+    "appliedToast": "プロジェクトから {count} 件の変更を適用しました。",
+    "apply": "{count} 件の変更を適用",
+    "applyNone": "適用",
+    "applying": "適用中…",
+    "breadcrumb": "同期",
+    "clean": {
+      "body": "プロジェクトフォルダーとこのアプリは同じ翻訳を保持しています。",
+      "title": "すべて同期済みです"
+    },
+    "firstRun": {
+      "body": "フォルダーの以前の内容の記録がないため、すべての差分を確認用に一覧表示しています。選択するまで何も適用されません。",
+      "title": "このアプリの初回同期"
+    },
+    "folderLabel": "リンクされたフォルダー",
+    "keepAllMine": "すべて自分の値を保持",
+    "keepMine": "自分の値を保持",
+    "kind": {
+      "added": "ディスクで追加",
+      "changed": "ディスクで変更",
+      "conflict": "競合",
+      "deleted": "ディスクで削除"
+    },
+    "localOnly": "{count} 件のローカル編集はまだディスクにありません。「プロジェクトに保存」で書き出してください。",
+    "missingLanguages": {
+      "body": "このアプリは {languages} を管理していますが、フォルダーに該当ファイルがありません。そのままにしました。",
+      "title": "ディスクにファイルがありません"
+    },
+    "newLanguages": {
+      "body": "フォルダーには {languages} のファイルがありますが、このアプリはまだ管理していません。",
+      "title": "ディスク上の新しい言語"
+    },
+    "recheck": "再確認",
+    "scanning": "プロジェクトフォルダーを読み込み中…",
+    "summary": {
+      "added": "ディスクで {count} 件追加",
+      "changed": "ディスクで {count} 件変更",
+      "conflicts": "{count} 件の競合",
+      "deleted": "ディスクで {count} 件削除",
+      "title": "{count} 件の差分が見つかりました"
+    },
+    "takeAllDisk": "すべてディスクを採用",
+    "takeDisk": "ディスクを採用",
+    "undecided": "{count} 件の競合がまだ選択待ちです",
+    "valueAbsent": "（値なし）",
+    "valueEmpty": "（空）",
+    "valueInApp": "LingoDesk 内",
+    "valueOnDisk": "ディスク上"
   },
   "theme": {
     "amber": {

@@ -5,7 +5,7 @@ import '../../../../core/usecases/usecase.dart';
 import '../../data/datasources/scanned_project_data.dart';
 import '../entities/scanned_project.dart';
 import '../repositories/file_upload_repository.dart';
-import '../translation_grouping.dart';
+import '../project_grouping.dart';
 import 'parse_translation_file.dart';
 
 class ScanProjectFolderParams {
@@ -47,28 +47,5 @@ class ScanProjectFolder
   Future<ScannedProject> _group(
     ScannedProjectData data,
     List<ScannedLanguageGroup>? existing,
-  ) async {
-    final grouper = TranslationGrouper(parseTranslationFile);
-    if (existing != null) {
-      grouper.seed(existing);
-    }
-
-    for (final file in data.files) {
-      await grouper.add(
-        GroupingCandidate(
-          displayPath: file.relativePath,
-          fileName: file.fileName,
-          parentDirName: file.parentDirName,
-          content: file.content,
-        ),
-      );
-    }
-
-    return ScannedProject(
-      rootPath: data.rootPath,
-      projectName: data.projectName,
-      groups: grouper.groups,
-      skipped: grouper.skipped,
-    );
-  }
+  ) => groupScannedProject(data, parseTranslationFile, existing: existing);
 }

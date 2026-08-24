@@ -29,6 +29,13 @@ const _maxDepth = 8;
 /// Upper bound on files read, so picking a huge folder cannot hang the UI.
 const _maxFiles = 500;
 
+/// Whether [root] is still a directory on disk.
+///
+/// A linked project can be moved, renamed or deleted between imports, and
+/// a re-scan needs to say so plainly rather than reporting every key as
+/// deleted.
+Future<bool> folderExists(String root) async => Directory(root).existsSync();
+
 /// Walks [root] and returns every `.json` file that sits inside a
 /// translation folder.
 ///

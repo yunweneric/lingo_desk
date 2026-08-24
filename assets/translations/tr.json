@@ -153,6 +153,76 @@
       "subtitle": "Mevcut yerelleştirme çalışma alanları"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Bu pencereyi kapatıp LingoDesk'e dönebilirsiniz.",
+      "failed": "Oturum açma tamamlanmadı.",
+      "success": "Oturum açıldı. LingoDesk işlemi tamamlıyor."
+    },
+    "continueWithGoogle": "Google ile devam et",
+    "displayName": "Görünen ad",
+    "displayNameHint": "İsteğe bağlı",
+    "email": "E-posta",
+    "emailHint": "siz@ornek.com",
+    "forgotPassword": "Parolanızı mı unuttunuz?",
+    "haveAccount": "Zaten hesabınız var mı? Oturum açın",
+    "needAccount": "Henüz hesabınız yok mu? Bir tane oluşturun",
+    "or": "veya",
+    "password": "Parola",
+    "passwordHint": "En az 6 karakter",
+    "resetSent": "Parola sıfırlama e-postası {email} adresine gönderildi.",
+    "signIn": "Oturum aç",
+    "signOut": "Oturumu kapat",
+    "signUp": "Hesap oluştur",
+    "signedOutBody": "LingoDesk hesap olmadan da eksiksiz çalışır. Yalnızca uygulamalarınızı kendi bulut çalışma alanınızla eşitlemek istiyorsanız oturum açın.",
+    "title": "Hesap",
+    "unavailable": {
+      "title": "Bu derlemede bulut kullanılamıyor"
+    },
+    "unavailableBody": "Hesaplar ve bulut eşitleme yapılandırılmış bir Firebase projesi gerektirir ve Linux'ta desteklenmez. Diğer her şey her zamanki gibi çalışır.",
+    "verifyEmail": "Hesabı güvence altına almak için e-posta adresinizi doğrulayın.",
+    "welcomeToast": "{email} olarak oturum açıldı."
+  },
+  "cloud": {
+    "apply": "{count} değişikliği uygula",
+    "delete": "Buluttan kaldır",
+    "deleteBody": "Bulut çalışma alanınızdaki kopya silinir. Bu makinedeki uygulamaya dokunulmaz.",
+    "deleteTitle": "{name} buluttan kaldırılsın mı?",
+    "deletedToast": "{name} bulut çalışma alanınızdan kaldırıldı.",
+    "empty": {
+      "body": "Uygulamalar sayfasından bir uygulama gönderin; burada görünecek ve başka bir makinede indirilmeye hazır olacak.",
+      "title": "Çalışma alanınızda henüz bir şey yok"
+    },
+    "inWorkspace": {
+      "title": "Çalışma alanınızda"
+    },
+    "keyCount": "{count} anahtar",
+    "localOnly": {
+      "body": "Bu uygulamalar hiç gönderilmedi. Siz göndermeden hiçbir şey yüklenmez.",
+      "title": "Yalnızca bu makinede"
+    },
+    "menuEntry": "Bulut çalışma alanı",
+    "pull": "Buluttan indir",
+    "pullNew": "Bu makineye indir",
+    "pulledNoneToast": "Hiçbir şey indirilmedi - değerleriniz korundu.",
+    "pulledToast": "Buluttan {count} değişiklik indirildi.",
+    "push": "Buluta gönder",
+    "pushedAt": "{time} gönderildi",
+    "pushedToast": "{name} bulut çalışma alanınıza gönderildi.",
+    "remoteOnly": {
+      "body": "Bu uygulamalar çalışma alanınızda var ama bu makinede yok.",
+      "title": "Yalnızca bulutta"
+    },
+    "repush": "Yeniden gönder",
+    "reviewTitle": "Bulut değişikliklerini gözden geçir",
+    "signedOut": {
+      "body": "Uygulamalarınız siz göndermedikçe bu makinede kalır. Hiçbir şey otomatik olarak yüklenmez.",
+      "title": "Bulut eşitlemeyi kullanmak için oturum açın"
+    },
+    "title": "Bulut çalışma alanı",
+    "upToDate": "Bulutla zaten güncel.",
+    "valueInCloud": "Bulutta"
+  },
   "common": {
     "back": "Geri",
     "cancel": "İptal",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "En az bir hedef dil seçin.",
       "sourceIsTarget": "Kaynak dil aynı zamanda hedef dil olamaz."
     },
+    "auth": {
+      "emailInUse": "Bu e-postanın zaten bir hesabı var. Bunun yerine oturum açın.",
+      "emailRequired": "E-posta adresinizi girin.",
+      "generic": "Oturum açma başarısız: {error}",
+      "googleFailed": "Google ile oturum açma tamamlanmadı: {error}",
+      "googleNoToken": "Google bir kimlik belirteci döndürmedi.",
+      "googleUnavailable": "Google ile oturum açma bu derleme için yapılandırılmamış.",
+      "invalidEmail": "Bu bir e-posta adresine benzemiyor.",
+      "network": "Bağlantı yok. Ağınızı kontrol edip yeniden deneyin.",
+      "passwordRequired": "Parolanızı girin.",
+      "providerDisabled": "Bu oturum açma yöntemi Firebase projesinde etkin değil. Firebase konsolunda Authentication altından etkinleştirin.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Yeniden oturum açın.",
+      "tooManyRequests": "Çok fazla deneme. Biraz bekleyip yeniden deneyin.",
+      "unavailable": "Bu derlemede hesaplar kullanılamıyor.",
+      "userDisabled": "Bu hesap devre dışı bırakılmış.",
+      "weakPassword": "En az 6 karakterli bir parola seçin.",
+      "wrongCredentials": "E-posta veya parola yanlış."
+    },
     "cache": {
       "appListCorrupt": "Kayıtlı uygulama listesi bozuk: {error}",
       "appNotFound": "Uygulama bulunamadı.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "Kayıtlı çeviriler bozuk: {error}",
       "writeAppList": "Uygulama listesi kaydedilemedi.",
       "writeTranslations": "Çeviriler kaydedilemedi."
+    },
+    "cloud": {
+      "alreadyLocal": "Bu uygulama zaten bu makinede. Farkları görmek için Buluttan indir seçeneğini kullanın.",
+      "denied": "Bulut bu isteği reddetti. Yeniden oturum açın veya projenin güvenlik kurallarını kontrol edin. ({error})",
+      "notFound": "Bu uygulama bulut çalışma alanınızda değil.",
+      "read": "Buluttan okunamadı: {error}",
+      "signedOut": "Bulut eşitlemeyi kullanmak için önce oturum açın.",
+      "unavailable": "Bu derlemede bulut eşitleme kullanılamıyor.",
+      "write": "Buluta yazılamadı: {error}"
     },
     "editor": {
       "invalidKey": "Harf, rakam, “_” veya “-” ile nokta gösterimi kullanın (örn. nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "Geçersiz JSON: {error}",
       "noKeys": "Dosyada hiç çeviri anahtarı yok.",
       "notObject": "Dosya en üst düzeyde bir JSON nesnesi içermeli."
+    },
+    "sync": {
+      "noLinkedProject": "Bu uygulama hiçbir proje klasörüne bağlı değil.",
+      "projectFolderMissing": "Proje klasörü artık {path} konumunda değil. Yeniden bağlamak için projeyi tekrar içe aktarın.",
+      "snapshotCorrupt": "Kaydedilmiş eşitleme referansı bozuk ve sıfırlandı: {error}",
+      "writeSnapshot": "Eşitleme referansı kaydedilemedi."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "Yapılar imzasızdır, bu yüzden sistem ilk açılışta onay ister.",
       "upToDate": "En son sürümü kullanıyorsunuz."
     }
+  },
+  "sync": {
+    "action": "Projeyle eşitle",
+    "adoptLanguages": "Ekle ve yeniden tara",
+    "appliedNoneToast": "Hiçbir şey uygulanmadı - değerleriniz korundu.",
+    "appliedToast": "Projeden {count} değişiklik uygulandı.",
+    "apply": "{count} değişikliği uygula",
+    "applyNone": "Uygula",
+    "applying": "Uygulanıyor...",
+    "breadcrumb": "Eşitleme",
+    "clean": {
+      "body": "Proje klasörü ve bu uygulama aynı çevirileri içeriyor.",
+      "title": "Her şey uyumlu"
+    },
+    "firstRun": {
+      "body": "Klasörün daha önce ne içerdiğine dair bir kayıt yok, bu yüzden her fark gözden geçirmeniz için listelendi. Siz seçim yapmadan hiçbir şey uygulanmaz.",
+      "title": "Bu uygulamanın ilk eşitlemesi"
+    },
+    "folderLabel": "Bağlı klasör",
+    "keepAllMine": "Tümünü benimkiyle tut",
+    "keepMine": "Benimkini tut",
+    "kind": {
+      "added": "Diskte eklendi",
+      "changed": "Diskte değişti",
+      "conflict": "Çakışma",
+      "deleted": "Diskte silindi"
+    },
+    "localOnly": "{count} yerel düzenleme henüz diskte değil. Yazmak için Projeye kaydet seçeneğini kullanın.",
+    "missingLanguages": {
+      "body": "Bu uygulama {languages} dillerini izliyor ama klasörde bunlar için dosya yok. Dokunulmadan bırakıldılar.",
+      "title": "Diskte dosya yok"
+    },
+    "newLanguages": {
+      "body": "Klasörde {languages} için dosyalar var ama bu uygulama onları henüz izlemiyor.",
+      "title": "Diskte yeni diller"
+    },
+    "recheck": "Yeniden denetle",
+    "scanning": "Proje klasörü okunuyor...",
+    "summary": {
+      "added": "{count} diskte eklendi",
+      "changed": "{count} diskte değişti",
+      "conflicts": "{count} çakışma",
+      "deleted": "{count} diskte silindi",
+      "title": "{count} fark bulundu"
+    },
+    "takeAllDisk": "Tümü için diski kullan",
+    "takeDisk": "Diski kullan",
+    "undecided": "{count} çakışma hâlâ bir seçim bekliyor",
+    "valueAbsent": "(değer yok)",
+    "valueEmpty": "(boş)",
+    "valueInApp": "LingoDesk'te",
+    "valueOnDisk": "Diskte"
   },
   "theme": {
     "amber": {

@@ -153,6 +153,76 @@
       "subtitle": "Huidige lokalisatiewerkruimtes"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Je kunt dit venster sluiten en terugkeren naar LingoDesk.",
+      "failed": "Aanmelden is niet voltooid.",
+      "success": "Aangemeld. LingoDesk rondt het af."
+    },
+    "continueWithGoogle": "Doorgaan met Google",
+    "displayName": "Weergavenaam",
+    "displayNameHint": "Optioneel",
+    "email": "E-mail",
+    "emailHint": "jij@voorbeeld.nl",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "haveAccount": "Heb je al een account? Meld je aan",
+    "needAccount": "Nog geen account? Maak er een",
+    "or": "of",
+    "password": "Wachtwoord",
+    "passwordHint": "Minstens 6 tekens",
+    "resetSent": "E-mail voor opnieuw instellen verzonden naar {email}.",
+    "signIn": "Aanmelden",
+    "signOut": "Afmelden",
+    "signUp": "Account maken",
+    "signedOutBody": "LingoDesk werkt volledig zonder account. Meld je alleen aan als je je apps wilt synchroniseren met je eigen cloudwerkruimte.",
+    "title": "Account",
+    "unavailable": {
+      "title": "Cloud is niet beschikbaar in deze build"
+    },
+    "unavailableBody": "Accounts en cloudsynchronisatie vereisen een geconfigureerd Firebase-project en worden niet ondersteund op Linux. De rest werkt gewoon.",
+    "verifyEmail": "Bevestig je e-mailadres om het account te beveiligen.",
+    "welcomeToast": "Aangemeld als {email}."
+  },
+  "cloud": {
+    "apply": "{count} wijzigingen toepassen",
+    "delete": "Uit de cloud verwijderen",
+    "deleteBody": "De kopie in je cloudwerkruimte wordt verwijderd. De app op deze machine blijft ongemoeid.",
+    "deleteTitle": "{name} uit de cloud verwijderen?",
+    "deletedToast": "{name} verwijderd uit je cloudwerkruimte.",
+    "empty": {
+      "body": "Upload een app vanaf de pagina Apps en die verschijnt hier, klaar om op een andere machine op te halen.",
+      "title": "Nog niets in je werkruimte"
+    },
+    "inWorkspace": {
+      "title": "In je werkruimte"
+    },
+    "keyCount": "{count} sleutels",
+    "localOnly": {
+      "body": "Deze apps zijn nooit geüpload. Er wordt niets verzonden totdat jij het uploadt.",
+      "title": "Alleen op deze machine"
+    },
+    "menuEntry": "Cloudwerkruimte",
+    "pull": "Ophalen uit de cloud",
+    "pullNew": "Ophalen naar deze machine",
+    "pulledNoneToast": "Niets opgehaald - je waarden zijn behouden.",
+    "pulledToast": "{count} wijzigingen uit de cloud opgehaald.",
+    "push": "Uploaden naar de cloud",
+    "pushedAt": "Geüpload {time}",
+    "pushedToast": "{name} geüpload naar je cloudwerkruimte.",
+    "remoteOnly": {
+      "body": "Deze apps staan in je werkruimte maar niet op deze machine.",
+      "title": "Alleen in de cloud"
+    },
+    "repush": "Opnieuw uploaden",
+    "reviewTitle": "Cloudwijzigingen bekijken",
+    "signedOut": {
+      "body": "Je apps blijven op deze machine tot je ze uploadt. Er wordt niets automatisch verzonden.",
+      "title": "Meld je aan om cloudsynchronisatie te gebruiken"
+    },
+    "title": "Cloudwerkruimte",
+    "upToDate": "Al bij met de cloud.",
+    "valueInCloud": "In de cloud"
+  },
   "common": {
     "back": "Terug",
     "cancel": "Annuleren",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "Kies minstens één doeltaal.",
       "sourceIsTarget": "De brontaal kan niet ook een doeltaal zijn."
     },
+    "auth": {
+      "emailInUse": "Dat e-mailadres heeft al een account. Meld je in plaats daarvan aan.",
+      "emailRequired": "Voer je e-mailadres in.",
+      "generic": "Aanmelden mislukt: {error}",
+      "googleFailed": "Aanmelden met Google is niet voltooid: {error}",
+      "googleNoToken": "Google heeft geen identiteitstoken teruggegeven.",
+      "googleUnavailable": "Aanmelden met Google is niet ingesteld voor deze build.",
+      "invalidEmail": "Dat lijkt geen e-mailadres.",
+      "network": "Geen verbinding. Controleer je netwerk en probeer het opnieuw.",
+      "passwordRequired": "Voer je wachtwoord in.",
+      "providerDisabled": "Die aanmeldmethode is niet ingeschakeld in het Firebase-project. Schakel die in onder Authentication in de Firebase-console.",
+      "sessionExpired": "Je sessie is verlopen. Meld je opnieuw aan.",
+      "tooManyRequests": "Te veel pogingen. Wacht even en probeer het opnieuw.",
+      "unavailable": "Accounts zijn niet beschikbaar in deze build.",
+      "userDisabled": "Dat account is uitgeschakeld.",
+      "weakPassword": "Kies een wachtwoord van minstens 6 tekens.",
+      "wrongCredentials": "Onjuist e-mailadres of wachtwoord."
+    },
     "cache": {
       "appListCorrupt": "De opgeslagen app-lijst is beschadigd: {error}",
       "appNotFound": "App niet gevonden.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "De opgeslagen vertalingen zijn beschadigd: {error}",
       "writeAppList": "De app-lijst kon niet worden opgeslagen.",
       "writeTranslations": "De vertalingen konden niet worden opgeslagen."
+    },
+    "cloud": {
+      "alreadyLocal": "Die app staat al op deze machine. Gebruik Ophalen uit de cloud om de verschillen te bekijken.",
+      "denied": "De cloud heeft dat verzoek geweigerd. Meld je opnieuw aan of controleer de beveiligingsregels van het project. ({error})",
+      "notFound": "Die app staat niet in je cloudwerkruimte.",
+      "read": "Kan niet uit de cloud lezen: {error}",
+      "signedOut": "Meld je eerst aan om cloudsynchronisatie te gebruiken.",
+      "unavailable": "Cloudsynchronisatie is niet beschikbaar in deze build.",
+      "write": "Kan niet naar de cloud schrijven: {error}"
     },
     "editor": {
       "invalidKey": "Gebruik puntnotatie met letters, cijfers, „_” of „-” (bijv. nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "Ongeldige JSON: {error}",
       "noKeys": "Het bestand bevat geen vertaalsleutels.",
       "notObject": "Het bestand moet op het hoogste niveau een JSON-object bevatten."
+    },
+    "sync": {
+      "noLinkedProject": "Deze app is niet gekoppeld aan een projectmap.",
+      "projectFolderMissing": "De projectmap staat niet meer op {path}. Importeer het project opnieuw om het te koppelen.",
+      "snapshotCorrupt": "De opgeslagen synchronisatiereferentie is beschadigd en is opnieuw ingesteld: {error}",
+      "writeSnapshot": "Kan de synchronisatiereferentie niet opslaan."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "De builds zijn niet ondertekend, dus je systeem vraagt de eerste keer om een bevestiging.",
       "upToDate": "Je hebt de nieuwste release."
     }
+  },
+  "sync": {
+    "action": "Synchroniseren met project",
+    "adoptLanguages": "Toevoegen en opnieuw scannen",
+    "appliedNoneToast": "Niets toegepast - je waarden zijn behouden.",
+    "appliedToast": "{count} wijzigingen uit het project toegepast.",
+    "apply": "{count} wijzigingen toepassen",
+    "applyNone": "Toepassen",
+    "applying": "Bezig met toepassen...",
+    "breadcrumb": "Synchronisatie",
+    "clean": {
+      "body": "De projectmap en deze app bevatten dezelfde vertalingen.",
+      "title": "Alles loopt gelijk"
+    },
+    "firstRun": {
+      "body": "Er is geen vastlegging van wat de map eerder bevatte, dus elk verschil wordt ter beoordeling getoond. Er wordt niets toegepast tot jij kiest.",
+      "title": "Eerste synchronisatie van deze app"
+    },
+    "folderLabel": "Gekoppelde map",
+    "keepAllMine": "Alles van mij behouden",
+    "keepMine": "De mijne behouden",
+    "kind": {
+      "added": "Toegevoegd op schijf",
+      "changed": "Gewijzigd op schijf",
+      "conflict": "Conflict",
+      "deleted": "Verwijderd op schijf"
+    },
+    "localOnly": "{count} lokale bewerkingen staan nog niet op schijf. Gebruik Opslaan in project om ze weg te schrijven.",
+    "missingLanguages": {
+      "body": "Deze app beheert {languages}, maar de map heeft daar geen bestand voor. Ze zijn ongemoeid gelaten.",
+      "title": "Geen bestand op schijf"
+    },
+    "newLanguages": {
+      "body": "De map bevat bestanden voor {languages}, die deze app nog niet beheert.",
+      "title": "Nieuwe talen op schijf"
+    },
+    "recheck": "Opnieuw controleren",
+    "scanning": "Projectmap wordt gelezen...",
+    "summary": {
+      "added": "{count} toegevoegd op schijf",
+      "changed": "{count} gewijzigd op schijf",
+      "conflicts": "{count} conflicten",
+      "deleted": "{count} verwijderd op schijf",
+      "title": "{count} verschillen gevonden"
+    },
+    "takeAllDisk": "Overal de schijf gebruiken",
+    "takeDisk": "Schijf gebruiken",
+    "undecided": "{count} conflicten hebben nog een keuze nodig",
+    "valueAbsent": "(geen waarde)",
+    "valueEmpty": "(leeg)",
+    "valueInApp": "In LingoDesk",
+    "valueOnDisk": "Op schijf"
   },
   "theme": {
     "amber": {

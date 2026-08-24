@@ -1,4 +1,4 @@
-package com.example.lingo_desk
+package com.lingodesk.app
 
 import io.flutter.embedding.android.FlutterActivity
 

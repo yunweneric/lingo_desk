@@ -153,6 +153,76 @@
       "subtitle": "Áreas de localização atuais"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Pode fechar esta janela e voltar ao LingoDesk.",
+      "failed": "A sessão não foi iniciada.",
+      "success": "Sessão iniciada. O LingoDesk está a concluir."
+    },
+    "continueWithGoogle": "Continuar com o Google",
+    "displayName": "Nome a apresentar",
+    "displayNameHint": "Opcional",
+    "email": "E-mail",
+    "emailHint": "voce@exemplo.com",
+    "forgotPassword": "Esqueceu-se da palavra-passe?",
+    "haveAccount": "Já tem conta? Inicie sessão",
+    "needAccount": "Ainda não tem conta? Crie uma",
+    "or": "ou",
+    "password": "Palavra-passe",
+    "passwordHint": "Pelo menos 6 caracteres",
+    "resetSent": "E-mail de reposição enviado para {email}.",
+    "signIn": "Iniciar sessão",
+    "signOut": "Terminar sessão",
+    "signUp": "Criar conta",
+    "signedOutBody": "O LingoDesk funciona por completo sem conta. Inicie sessão apenas se quiser sincronizar as suas apps com o seu próprio espaço na nuvem.",
+    "title": "Conta",
+    "unavailable": {
+      "title": "A nuvem não está disponível nesta compilação"
+    },
+    "unavailableBody": "As contas e a sincronização na nuvem precisam de um projeto Firebase configurado e não são suportadas em Linux. Tudo o resto funciona normalmente.",
+    "verifyEmail": "Verifique o seu e-mail para proteger a conta.",
+    "welcomeToast": "Sessão iniciada como {email}."
+  },
+  "cloud": {
+    "apply": "Aplicar {count} alterações",
+    "delete": "Remover da nuvem",
+    "deleteBody": "A cópia no seu espaço na nuvem é eliminada. A app nesta máquina não é alterada.",
+    "deleteTitle": "Remover {name} da nuvem?",
+    "deletedToast": "{name} removida do seu espaço na nuvem.",
+    "empty": {
+      "body": "Envie uma app a partir da página Apps e ela aparecerá aqui, pronta a obter noutra máquina.",
+      "title": "Ainda não há nada no seu espaço"
+    },
+    "inWorkspace": {
+      "title": "No seu espaço"
+    },
+    "keyCount": "{count} chaves",
+    "localOnly": {
+      "body": "Estas apps nunca foram enviadas. Nada é carregado até que as envie.",
+      "title": "Apenas nesta máquina"
+    },
+    "menuEntry": "Espaço na nuvem",
+    "pull": "Obter da nuvem",
+    "pullNew": "Obter para esta máquina",
+    "pulledNoneToast": "Nada obtido - os seus valores foram mantidos.",
+    "pulledToast": "Obtidas {count} alterações da nuvem.",
+    "push": "Enviar para a nuvem",
+    "pushedAt": "Enviada {time}",
+    "pushedToast": "{name} enviada para o seu espaço na nuvem.",
+    "remoteOnly": {
+      "body": "Estas apps estão no seu espaço mas não nesta máquina.",
+      "title": "Apenas na nuvem"
+    },
+    "repush": "Enviar novamente",
+    "reviewTitle": "Rever alterações da nuvem",
+    "signedOut": {
+      "body": "As suas apps ficam nesta máquina até as enviar. Nada é carregado automaticamente.",
+      "title": "Inicie sessão para usar a sincronização na nuvem"
+    },
+    "title": "Espaço na nuvem",
+    "upToDate": "Já está atualizado com a nuvem.",
+    "valueInCloud": "Na nuvem"
+  },
   "common": {
     "back": "Voltar",
     "cancel": "Cancelar",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "Selecione pelo menos um idioma de destino.",
       "sourceIsTarget": "O idioma de origem não pode ser também um idioma de destino."
     },
+    "auth": {
+      "emailInUse": "Esse e-mail já tem conta. Inicie sessão em vez disso.",
+      "emailRequired": "Introduza o seu e-mail.",
+      "generic": "Falha ao iniciar sessão: {error}",
+      "googleFailed": "O início de sessão com o Google não foi concluído: {error}",
+      "googleNoToken": "O Google não devolveu um token de identidade.",
+      "googleUnavailable": "O início de sessão com o Google não está configurado nesta compilação.",
+      "invalidEmail": "Isso não parece um endereço de e-mail.",
+      "network": "Sem ligação. Verifique a sua rede e tente de novo.",
+      "passwordRequired": "Introduza a sua palavra-passe.",
+      "providerDisabled": "Esse método de início de sessão não está ativado no projeto Firebase. Ative-o em Authentication na consola do Firebase.",
+      "sessionExpired": "A sua sessão expirou. Inicie sessão novamente.",
+      "tooManyRequests": "Demasiadas tentativas. Aguarde um momento e tente de novo.",
+      "unavailable": "As contas não estão disponíveis nesta compilação.",
+      "userDisabled": "Essa conta foi desativada.",
+      "weakPassword": "Escolha uma palavra-passe com pelo menos 6 caracteres.",
+      "wrongCredentials": "E-mail ou palavra-passe incorretos."
+    },
     "cache": {
       "appListCorrupt": "A lista de apps guardada está corrompida: {error}",
       "appNotFound": "App não encontrada.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "As traduções guardadas estão corrompidas: {error}",
       "writeAppList": "Não foi possível guardar a lista de apps.",
       "writeTranslations": "Não foi possível guardar as traduções."
+    },
+    "cloud": {
+      "alreadyLocal": "Essa app já está nesta máquina. Use Obter da nuvem para rever as diferenças.",
+      "denied": "A nuvem rejeitou esse pedido. Inicie sessão novamente ou verifique as regras de segurança do projeto. ({error})",
+      "notFound": "Essa app não está no seu espaço na nuvem.",
+      "read": "Não foi possível ler da nuvem: {error}",
+      "signedOut": "Inicie sessão primeiro para usar a sincronização na nuvem.",
+      "unavailable": "A sincronização na nuvem não está disponível nesta compilação.",
+      "write": "Não foi possível escrever na nuvem: {error}"
     },
     "editor": {
       "invalidKey": "Use notação com pontos, com letras, dígitos, «_» ou «-» (ex.: nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "JSON inválido: {error}",
       "noKeys": "O ficheiro não contém chaves de tradução.",
       "notObject": "O ficheiro tem de conter um objeto JSON no nível superior."
+    },
+    "sync": {
+      "noLinkedProject": "Esta app não está ligada a nenhuma pasta de projeto.",
+      "projectFolderMissing": "A pasta do projeto já não está em {path}. Reimporte o projeto para a voltar a ligar.",
+      "snapshotCorrupt": "A referência de sincronização guardada está corrompida e foi reposta: {error}",
+      "writeSnapshot": "Não foi possível guardar a referência de sincronização."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "As compilações não estão assinadas, por isso o sistema pede confirmação na primeira abertura.",
       "upToDate": "Tem a versão mais recente."
     }
+  },
+  "sync": {
+    "action": "Sincronizar com o projeto",
+    "adoptLanguages": "Adicionar e reanalisar",
+    "appliedNoneToast": "Nada aplicado - os seus valores foram mantidos.",
+    "appliedToast": "Aplicadas {count} alterações do projeto.",
+    "apply": "Aplicar {count} alterações",
+    "applyNone": "Aplicar",
+    "applying": "A aplicar...",
+    "breadcrumb": "Sincronização",
+    "clean": {
+      "body": "A pasta do projeto e esta app têm as mesmas traduções.",
+      "title": "Está tudo em sintonia"
+    },
+    "firstRun": {
+      "body": "Não há registo do que a pasta continha antes, por isso todas as diferenças são listadas para revisão. Nada é aplicado até que escolha.",
+      "title": "Primeira sincronização desta app"
+    },
+    "folderLabel": "Pasta ligada",
+    "keepAllMine": "Manter todos os meus",
+    "keepMine": "Manter o meu",
+    "kind": {
+      "added": "Adicionada no disco",
+      "changed": "Alterada no disco",
+      "conflict": "Conflito",
+      "deleted": "Eliminada no disco"
+    },
+    "localOnly": "{count} edições locais ainda não estão no disco. Use Guardar no projeto para as escrever.",
+    "missingLanguages": {
+      "body": "Esta app gere {languages}, mas a pasta não tem ficheiros para esses idiomas. Ficaram intactos.",
+      "title": "Sem ficheiro no disco"
+    },
+    "newLanguages": {
+      "body": "A pasta tem ficheiros para {languages}, que esta app ainda não gere.",
+      "title": "Novos idiomas no disco"
+    },
+    "recheck": "Verificar de novo",
+    "scanning": "A ler a pasta do projeto...",
+    "summary": {
+      "added": "{count} adicionadas no disco",
+      "changed": "{count} alteradas no disco",
+      "conflicts": "{count} conflitos",
+      "deleted": "{count} eliminadas no disco",
+      "title": "{count} diferenças encontradas"
+    },
+    "takeAllDisk": "Usar o disco em tudo",
+    "takeDisk": "Usar o disco",
+    "undecided": "{count} conflitos ainda precisam de uma escolha",
+    "valueAbsent": "(sem valor)",
+    "valueEmpty": "(vazio)",
+    "valueInApp": "No LingoDesk",
+    "valueOnDisk": "No disco"
   },
   "theme": {
     "amber": {

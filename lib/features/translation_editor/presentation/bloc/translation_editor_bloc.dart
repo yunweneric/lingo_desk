@@ -13,6 +13,7 @@ import '../../../ai_translation/domain/entities/ai_translation_item.dart';
 import '../../../ai_translation/domain/usecases/translate_batch.dart';
 import '../../../app_management/domain/entities/app.dart';
 import '../../../app_management/domain/usecases/get_app_by_id.dart';
+import '../../../project_sync/domain/usecases/record_sync_baseline.dart';
 import '../../domain/entities/translation_entry.dart';
 import '../../domain/usecases/add_translation_key.dart';
 import '../../domain/usecases/delete_translation_key.dart';
@@ -38,6 +39,7 @@ class TranslationEditorBloc
     required this.revealExportLocation,
     required this.saveTranslations,
     required this.translateBatch,
+    required this.recordSyncBaseline,
     required this.aiSettings,
   }) : super(TranslationEditorInitial()) {
     on<LoadEditorEvent>(_onLoadEditor);
@@ -66,6 +68,7 @@ class TranslationEditorBloc
   final RevealExportLocation revealExportLocation;
   final SaveTranslations saveTranslations;
   final TranslateBatch translateBatch;
+  final RecordSyncBaseline recordSyncBaseline;
   final AiSettingsController aiSettings;
 
   String? _appId;
@@ -280,6 +283,15 @@ class TranslationEditorBloc
           languageFiles: app.languageFiles,
         ),
       );
+
+      // The folder now holds exactly what the app does for these
+      // languages, so this is the other moment the two sides provably
+      // agree. Moving the baseline here stops the next sync from
+      // reporting the values we just wrote as incoming changes.
+      if (result.isRight()) {
+        await _recordBaseline(appId, app, event.languages);
+      }
+
       return result.map(
         (outcome) => _exportedNotice(
           outcome.location,
@@ -292,6 +304,43 @@ class TranslationEditorBloc
         ),
       );
     });
+  }
+
+  /// Records the just-written values as what the project folder holds.
+  ///
+  /// Reads from the state rather than re-reading storage: the export took
+  /// its content from the same place a moment ago. A failure is ignored —
+  /// the files are written either way, and a stale baseline only costs a
+  /// noisier next sync.
+  Future<void> _recordBaseline(
+    String appId,
+    App app,
+    List<String> languages,
+  ) async {
+    final current = state;
+    if (current is! TranslationEditorLoaded) {
+      return;
+    }
+
+    // Mirrors what the exporter writes: every key in every selected
+    // language, blank where there is no value. A baseline that disagreed
+    // with the bytes on disk would resurface as phantom differences.
+    final filesByLanguage = <String, Map<String, String>>{
+      for (final language in languages)
+        language: {
+          for (final entry in current.entries)
+            entry.key: entry.values[language] ?? '',
+        },
+    };
+
+    await recordSyncBaseline(
+      RecordSyncBaselineParams(
+        appId: appId,
+        rootPath: app.projectPath ?? '',
+        languages: languages.toSet(),
+        filesByLanguage: filesByLanguage,
+      ),
+    );
   }
 
   Future<void> _onExportToFolder(

@@ -27,3 +27,21 @@ class FileFailure extends Failure {
 class AiFailure extends Failure {
   const AiFailure({required super.message});
 }
+
+/// Failure raised when signing in, signing up or refreshing a session
+/// fails.
+class AuthFailure extends Failure {
+  const AuthFailure({required super.message, this.isCancellation = false});
+
+  /// True when the user simply dismissed a sign-in sheet.
+  ///
+  /// Not really a failure, but it arrives on the same path, and the UI
+  /// needs to tell the two apart: a cancelled sign-in should leave the
+  /// screen quiet rather than raising a red toast.
+  final bool isCancellation;
+}
+
+/// Failure raised when a cloud read or write does not complete.
+class CloudFailure extends Failure {
+  const CloudFailure({required super.message});
+}

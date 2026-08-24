@@ -273,6 +273,16 @@ class _EditorViewState extends State<_EditorView> {
         compact: compact,
         onPressed: () => _openAppSettings(context, state),
       ),
+      // Reconciling with the source folder only makes sense for an app
+      // that came from one; hand-built apps have nothing to compare to.
+      if (state.app.hasProject)
+        EditorHeaderAction(
+          icon: HugeIcons.strokeRoundedRefresh,
+          label: LocaleKeys.syncBreadcrumb.tr(),
+          compact: compact,
+          tooltip: LocaleKeys.syncAction.tr(),
+          onPressed: () => _openProjectSync(context, state),
+        ),
       EditorHeaderAction(
         icon: HugeIcons.strokeRoundedSparkles,
         label: LocaleKeys.editorAiTranslate.tr(),
@@ -317,6 +327,17 @@ class _EditorViewState extends State<_EditorView> {
   ) async {
     final bloc = context.read<TranslationEditorBloc>();
     await context.push(AppRoutes.appSettings(state.app.id), extra: state.app);
+    bloc.add(LoadEditorEvent(widget.appId));
+  }
+
+  /// Opens the sync review, then reloads so pulled values show up in the
+  /// grid on return.
+  Future<void> _openProjectSync(
+    BuildContext context,
+    TranslationEditorLoaded state,
+  ) async {
+    final bloc = context.read<TranslationEditorBloc>();
+    await context.push(AppRoutes.projectSync(state.app.id));
     bloc.add(LoadEditorEvent(widget.appId));
   }
 

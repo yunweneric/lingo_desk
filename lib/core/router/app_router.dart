@@ -6,8 +6,11 @@ import '../../features/app_management/domain/entities/app.dart';
 import '../../features/app_management/presentation/pages/app_dashboard_page.dart';
 import '../../features/app_management/presentation/pages/apps_page.dart';
 import '../../features/app_settings/presentation/pages/app_settings_page.dart';
+import '../../features/auth/presentation/pages/settings_account_page.dart';
+import '../../features/cloud_sync/presentation/pages/cloud_workspace_page.dart';
 import '../../features/file_upload/presentation/pages/file_upload_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/project_sync/presentation/pages/project_sync_page.dart';
 import '../../features/settings/presentation/pages/settings_appearance_page.dart';
 import '../../features/settings/presentation/pages/settings_languages_page.dart';
 import '../../features/settings/presentation/pages/settings_profile_page.dart';
@@ -41,6 +44,12 @@ class AppRoutes {
   /// links and the sidebar footer still land somewhere.
   static const settings = '/settings';
   static const settingsProfile = '/settings/profile';
+
+  /// Sign in / sign out. Never redirected to: an account is optional.
+  static const settingsAccount = '/settings/account';
+
+  /// The signed-in user's pushed apps.
+  static const settingsCloud = '/settings/cloud';
   static const settingsAppearance = '/settings/appearance';
   static const settingsLanguages = '/settings/languages';
   static const settingsUpdates = '/settings/updates';
@@ -55,6 +64,10 @@ class AppRoutes {
   static String fileUpload(String appId, {bool popOnImport = false}) =>
       '/apps/$appId/upload${popOnImport ? '?pop=1' : ''}';
   static String editor(String appId) => '/apps/$appId/editor';
+
+  /// Review sheet for an app linked to a project folder: what changed on
+  /// disk and in the app since the last sync.
+  static String projectSync(String appId) => '/apps/$appId/sync';
 }
 
 /// Builds the app's [GoRouter].
@@ -117,6 +130,16 @@ GoRouter buildAppRouter(AppSettingsController settings) {
                 _fadePage(state, const SettingsProfilePage()),
           ),
           GoRoute(
+            path: AppRoutes.settingsAccount,
+            pageBuilder: (context, state) =>
+                _fadePage(state, const SettingsAccountPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.settingsCloud,
+            pageBuilder: (context, state) =>
+                _fadePage(state, const CloudWorkspacePage()),
+          ),
+          GoRoute(
             path: AppRoutes.settingsAppearance,
             pageBuilder: (context, state) =>
                 _fadePage(state, const SettingsAppearancePage()),
@@ -155,6 +178,13 @@ GoRouter buildAppRouter(AppSettingsController settings) {
                 app: state.extra as App,
                 popOnImport: state.uri.queryParameters['pop'] == '1',
               ),
+            ),
+          ),
+          GoRoute(
+            path: '/apps/:id/sync',
+            pageBuilder: (context, state) => _fadePage(
+              state,
+              ProjectSyncPage(appId: state.pathParameters['id']!),
             ),
           ),
           GoRoute(

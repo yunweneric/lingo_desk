@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// LingoDesk cloud workspaces.
+//
+// The whole model is "your own subtree, nobody else's": every document a
+// signed-in user can touch lives under `users/{uid}`, so authorisation is
+// one comparison and there is no path where one account can read another's
+// translations.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Everything under a user's own subtree, at any depth: the app
+    // documents and the translation chunks beneath them.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Anything not matched above is denied. Stated explicitly because a
+    // missing rule and a deny rule read very differently to the next
+    // person editing this file.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

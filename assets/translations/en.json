@@ -153,6 +153,77 @@
       "subtitle": "Current localization workspaces"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "You can close this window and return to LingoDesk.",
+      "failed": "Sign-in was not completed.",
+      "success": "Signed in. LingoDesk is finishing up."
+    },
+    "continueWithGoogle": "Continue with Google",
+    "displayName": "Display name",
+    "displayNameHint": "Optional",
+    "email": "Email",
+    "emailHint": "you@example.com",
+    "forgotPassword": "Forgot password?",
+    "haveAccount": "Already have an account? Sign in",
+    "localProfile": {},
+    "needAccount": "No account yet? Create one",
+    "or": "or",
+    "password": "Password",
+    "passwordHint": "At least 6 characters",
+    "resetSent": "Password reset email sent to {email}.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signUp": "Create account",
+    "signedOutBody": "LingoDesk works fully without an account. Sign in only if you want to sync your apps to your own cloud workspace.",
+    "title": "Account",
+    "unavailable": {
+      "title": "Cloud is not available in this build"
+    },
+    "unavailableBody": "Accounts and cloud sync need a configured Firebase project, and are not supported on Linux. Everything else works as usual.",
+    "verifyEmail": "Verify your email address to secure the account.",
+    "welcomeToast": "Signed in as {email}."
+  },
+  "cloud": {
+    "apply": "Apply {count} changes",
+    "delete": "Remove from cloud",
+    "deleteBody": "The copy in your cloud workspace is deleted. The app on this machine is untouched.",
+    "deleteTitle": "Remove {name} from the cloud?",
+    "deletedToast": "Removed {name} from your cloud workspace.",
+    "empty": {
+      "body": "Push an app from the Apps page and it will show up here, ready to pull on another machine.",
+      "title": "Nothing in your workspace yet"
+    },
+    "inWorkspace": {
+      "title": "In your workspace"
+    },
+    "keyCount": "{count} keys",
+    "localOnly": {
+      "body": "These apps have never been pushed. Nothing is uploaded until you push it.",
+      "title": "Only on this machine"
+    },
+    "menuEntry": "Cloud workspace",
+    "pull": "Pull from cloud",
+    "pullNew": "Pull to this machine",
+    "pulledNoneToast": "Nothing pulled - your values were kept.",
+    "pulledToast": "Pulled {count} changes from the cloud.",
+    "push": "Push to cloud",
+    "pushedAt": "Pushed {time}",
+    "pushedToast": "Pushed {name} to your cloud workspace.",
+    "remoteOnly": {
+      "body": "These apps are in your workspace but not on this machine.",
+      "title": "Only in the cloud"
+    },
+    "repush": "Push again",
+    "reviewTitle": "Review cloud changes",
+    "signedOut": {
+      "body": "Your apps stay on this machine until you push them. Nothing is uploaded automatically.",
+      "title": "Sign in to use cloud sync"
+    },
+    "title": "Cloud workspace",
+    "upToDate": "Already up to date with the cloud.",
+    "valueInCloud": "In cloud"
+  },
   "common": {
     "back": "Back",
     "cancel": "Cancel",
@@ -354,6 +425,24 @@
       "noTargetLanguage": "Select at least one target language.",
       "sourceIsTarget": "The source language cannot also be a target language."
     },
+    "auth": {
+      "emailInUse": "That email already has an account. Sign in instead.",
+      "emailRequired": "Enter your email address.",
+      "generic": "Sign-in failed: {error}",
+      "googleFailed": "Google sign-in did not complete: {error}",
+      "googleNoToken": "Google did not return an identity token.",
+      "googleUnavailable": "Google sign-in is not configured for this build.",
+      "invalidEmail": "That does not look like an email address.",
+      "network": "No connection. Check your network and try again.",
+      "passwordRequired": "Enter your password.",
+      "providerDisabled": "That sign-in method is not enabled on the Firebase project. Enable it under Authentication in the Firebase console.",
+      "sessionExpired": "Your session expired. Sign in again.",
+      "tooManyRequests": "Too many attempts. Wait a moment and try again.",
+      "unavailable": "Accounts are not available in this build.",
+      "userDisabled": "That account has been disabled.",
+      "weakPassword": "Pick a password of at least 6 characters.",
+      "wrongCredentials": "Wrong email or password."
+    },
     "cache": {
       "appListCorrupt": "Stored app list is corrupted: {error}",
       "appNotFound": "App not found.",
@@ -361,6 +450,15 @@
       "translationsCorrupt": "Stored translations are corrupted: {error}",
       "writeAppList": "Could not write the app list to storage.",
       "writeTranslations": "Could not write translations to storage."
+    },
+    "cloud": {
+      "alreadyLocal": "That app is already on this machine. Use Pull from cloud to review the differences instead.",
+      "denied": "The cloud rejected that request. Sign in again, or check the project's security rules. ({error})",
+      "notFound": "That app is not in your cloud workspace.",
+      "read": "Could not read from the cloud: {error}",
+      "signedOut": "Sign in first to use cloud sync.",
+      "unavailable": "Cloud sync is not available in this build.",
+      "write": "Could not write to the cloud: {error}"
     },
     "editor": {
       "invalidKey": "Use dot notation with letters, digits, \"_\" or \"-\" (e.g. nav.home).",
@@ -400,6 +498,12 @@
       "invalid": "Invalid JSON: {error}",
       "noKeys": "The file contains no translation keys.",
       "notObject": "The file must contain a JSON object at the top level."
+    },
+    "sync": {
+      "noLinkedProject": "This app is not linked to a project folder.",
+      "projectFolderMissing": "The project folder is no longer at {path}. Re-import the project to relink it.",
+      "snapshotCorrupt": "Stored sync baseline is corrupted and was reset: {error}",
+      "writeSnapshot": "Could not save the sync baseline."
     }
   },
   "landing": {
@@ -689,6 +793,60 @@
       "unsigned": "Builds are unsigned, so your system asks for a confirmation the first time you open one.",
       "upToDate": "You're on the latest release."
     }
+  },
+  "sync": {
+    "action": "Sync with project",
+    "adoptLanguages": "Add and re-scan",
+    "appliedNoneToast": "Nothing pulled - your values were kept.",
+    "appliedToast": "Pulled {count} changes from the project.",
+    "apply": "Apply {count} changes",
+    "applyNone": "Apply",
+    "applying": "Applying...",
+    "breadcrumb": "Sync",
+    "clean": {
+      "body": "The project folder and this app hold the same translations.",
+      "title": "Everything is in step"
+    },
+    "firstRun": {
+      "body": "There is no record of what the folder held before, so every difference is listed for you to review. Nothing is applied until you choose.",
+      "title": "First sync for this app"
+    },
+    "folderLabel": "Linked folder",
+    "keepAllMine": "Keep all mine",
+    "keepMine": "Keep mine",
+    "kind": {
+      "added": "Added on disk",
+      "changed": "Changed on disk",
+      "conflict": "Conflict",
+      "deleted": "Deleted on disk"
+    },
+    "localOnly": "{count} local edits are not on disk yet. Use Save to project to write them out.",
+    "missingLanguages": {
+      "body": "This app tracks {languages}, but the folder has no file for them. They were left alone.",
+      "title": "No file on disk"
+    },
+    "newLanguages": {
+      "body": "The folder has files for {languages}, which this app does not track yet.",
+      "title": "New locales on disk"
+    },
+    "noProject": {},
+    "recheck": "Check again",
+    "scanning": "Reading the project folder...",
+    "skipped": {},
+    "summary": {
+      "added": "{count} added on disk",
+      "changed": "{count} changed on disk",
+      "conflicts": "{count} conflicts",
+      "deleted": "{count} deleted on disk",
+      "title": "{count} differences found"
+    },
+    "takeAllDisk": "Use disk for all",
+    "takeDisk": "Use disk",
+    "undecided": "{count} conflicts still need a choice",
+    "valueAbsent": "(no value)",
+    "valueEmpty": "(empty)",
+    "valueInApp": "In LingoDesk",
+    "valueOnDisk": "On disk"
   },
   "theme": {
     "amber": {

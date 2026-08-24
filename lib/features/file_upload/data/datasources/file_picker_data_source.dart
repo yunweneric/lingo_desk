@@ -25,6 +25,12 @@ abstract class FilePickerDataSource {
   ///
   /// Returns `null` when the user cancels the folder picker.
   Future<ScannedProjectData?> pickProjectFolder();
+
+  /// Walks a folder the user already chose, without asking again.
+  ///
+  /// Returns `null` when [root] no longer exists — a project that was
+  /// moved, renamed or deleted since it was imported.
+  Future<ScannedProjectData?> scanFolderAt(String root);
 }
 
 class FilePickerDataSourceImpl implements FilePickerDataSource {
@@ -83,6 +89,20 @@ class FilePickerDataSourceImpl implements FilePickerDataSource {
       return null;
     }
 
+    return _read(root);
+  }
+
+  @override
+  Future<ScannedProjectData?> scanFolderAt(String root) async {
+    if (root.trim().isEmpty || !await folderExists(root)) {
+      return null;
+    }
+    return _read(root);
+  }
+
+  /// Walks [root] and wraps the result, turning any IO error into a
+  /// [FileException] the repository can map to a failure.
+  Future<ScannedProjectData> _read(String root) async {
     try {
       return ScannedProjectData(
         rootPath: root,

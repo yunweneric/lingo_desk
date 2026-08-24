@@ -153,6 +153,76 @@
       "subtitle": "Aktuella lokaliseringsarbetsytor"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Du kan stänga det här fönstret och återvända till LingoDesk.",
+      "failed": "Inloggningen slutfördes inte.",
+      "success": "Inloggad. LingoDesk slutför."
+    },
+    "continueWithGoogle": "Fortsätt med Google",
+    "displayName": "Visningsnamn",
+    "displayNameHint": "Valfritt",
+    "email": "E-post",
+    "emailHint": "du@exempel.se",
+    "forgotPassword": "Glömt lösenordet?",
+    "haveAccount": "Har du redan ett konto? Logga in",
+    "needAccount": "Inget konto än? Skapa ett",
+    "or": "eller",
+    "password": "Lösenord",
+    "passwordHint": "Minst 6 tecken",
+    "resetSent": "E-post för återställning skickad till {email}.",
+    "signIn": "Logga in",
+    "signOut": "Logga ut",
+    "signUp": "Skapa konto",
+    "signedOutBody": "LingoDesk fungerar fullt ut utan konto. Logga bara in om du vill synka dina appar med din egen molnyta.",
+    "title": "Konto",
+    "unavailable": {
+      "title": "Molnet är inte tillgängligt i det här bygget"
+    },
+    "unavailableBody": "Konton och molnsynk kräver ett konfigurerat Firebase-projekt och stöds inte på Linux. Allt annat fungerar som vanligt.",
+    "verifyEmail": "Verifiera din e-postadress för att skydda kontot.",
+    "welcomeToast": "Inloggad som {email}."
+  },
+  "cloud": {
+    "apply": "Tillämpa {count} ändringar",
+    "delete": "Ta bort från molnet",
+    "deleteBody": "Kopian i din molnyta tas bort. Appen på den här datorn rörs inte.",
+    "deleteTitle": "Ta bort {name} från molnet?",
+    "deletedToast": "{name} togs bort från din molnyta.",
+    "empty": {
+      "body": "Skicka upp en app från sidan Appar så dyker den upp här, redo att hämtas på en annan dator.",
+      "title": "Inget i din yta ännu"
+    },
+    "inWorkspace": {
+      "title": "I din yta"
+    },
+    "keyCount": "{count} nycklar",
+    "localOnly": {
+      "body": "De här apparna har aldrig skickats upp. Inget laddas upp förrän du gör det.",
+      "title": "Bara på den här datorn"
+    },
+    "menuEntry": "Molnyta",
+    "pull": "Hämta från molnet",
+    "pullNew": "Hämta till den här datorn",
+    "pulledNoneToast": "Inget hämtat - dina värden behölls.",
+    "pulledToast": "Hämtade {count} ändringar från molnet.",
+    "push": "Skicka till molnet",
+    "pushedAt": "Skickad {time}",
+    "pushedToast": "{name} skickades till din molnyta.",
+    "remoteOnly": {
+      "body": "De här apparna finns i din yta men inte på den här datorn.",
+      "title": "Bara i molnet"
+    },
+    "repush": "Skicka igen",
+    "reviewTitle": "Granska molnändringar",
+    "signedOut": {
+      "body": "Dina appar stannar på den här datorn tills du skickar upp dem. Inget laddas upp automatiskt.",
+      "title": "Logga in för att använda molnsynk"
+    },
+    "title": "Molnyta",
+    "upToDate": "Redan i fas med molnet.",
+    "valueInCloud": "I molnet"
+  },
   "common": {
     "back": "Tillbaka",
     "cancel": "Avbryt",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "Välj minst ett målspråk.",
       "sourceIsTarget": "Källspråket kan inte också vara ett målspråk."
     },
+    "auth": {
+      "emailInUse": "Den e-postadressen har redan ett konto. Logga in i stället.",
+      "emailRequired": "Ange din e-postadress.",
+      "generic": "Inloggningen misslyckades: {error}",
+      "googleFailed": "Google-inloggningen slutfördes inte: {error}",
+      "googleNoToken": "Google returnerade ingen identitetstoken.",
+      "googleUnavailable": "Google-inloggning är inte konfigurerad för det här bygget.",
+      "invalidEmail": "Det ser inte ut som en e-postadress.",
+      "network": "Ingen anslutning. Kontrollera nätverket och försök igen.",
+      "passwordRequired": "Ange ditt lösenord.",
+      "providerDisabled": "Den inloggningsmetoden är inte aktiverad i Firebase-projektet. Aktivera den under Authentication i Firebase-konsolen.",
+      "sessionExpired": "Din session har gått ut. Logga in igen.",
+      "tooManyRequests": "För många försök. Vänta en stund och försök igen.",
+      "unavailable": "Konton är inte tillgängliga i det här bygget.",
+      "userDisabled": "Det kontot har inaktiverats.",
+      "weakPassword": "Välj ett lösenord på minst 6 tecken.",
+      "wrongCredentials": "Fel e-post eller lösenord."
+    },
     "cache": {
       "appListCorrupt": "Den sparade applistan är skadad: {error}",
       "appNotFound": "Appen hittades inte.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "De sparade översättningarna är skadade: {error}",
       "writeAppList": "Applistan kunde inte sparas.",
       "writeTranslations": "Översättningarna kunde inte sparas."
+    },
+    "cloud": {
+      "alreadyLocal": "Den appen finns redan på den här datorn. Använd Hämta från molnet för att granska skillnaderna i stället.",
+      "denied": "Molnet avvisade begäran. Logga in igen eller kontrollera projektets säkerhetsregler. ({error})",
+      "notFound": "Den appen finns inte i din molnyta.",
+      "read": "Kunde inte läsa från molnet: {error}",
+      "signedOut": "Logga in först för att använda molnsynk.",
+      "unavailable": "Molnsynk är inte tillgängligt i det här bygget.",
+      "write": "Kunde inte skriva till molnet: {error}"
     },
     "editor": {
       "invalidKey": "Använd punktnotation med bokstäver, siffror, ”_” eller ”-” (t.ex. nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "Ogiltig JSON: {error}",
       "noKeys": "Filen innehåller inga översättningsnycklar.",
       "notObject": "Filen måste innehålla ett JSON-objekt på översta nivån."
+    },
+    "sync": {
+      "noLinkedProject": "Den här appen är inte kopplad till någon projektmapp.",
+      "projectFolderMissing": "Projektmappen finns inte längre i {path}. Importera projektet igen för att koppla om det.",
+      "snapshotCorrupt": "Den sparade synkreferensen är skadad och har återställts: {error}",
+      "writeSnapshot": "Kunde inte spara synkreferensen."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "Byggena är osignerade, så systemet ber om en bekräftelse första gången du öppnar ett.",
       "upToDate": "Du har den senaste utgåvan."
     }
+  },
+  "sync": {
+    "action": "Synka med projektet",
+    "adoptLanguages": "Lägg till och skanna om",
+    "appliedNoneToast": "Inget tillämpat - dina värden behölls.",
+    "appliedToast": "Tillämpade {count} ändringar från projektet.",
+    "apply": "Tillämpa {count} ändringar",
+    "applyNone": "Tillämpa",
+    "applying": "Tillämpar...",
+    "breadcrumb": "Synk",
+    "clean": {
+      "body": "Projektmappen och den här appen innehåller samma översättningar.",
+      "title": "Allt är i fas"
+    },
+    "firstRun": {
+      "body": "Det finns ingen notering om vad mappen innehöll tidigare, så varje skillnad listas för granskning. Inget tillämpas förrän du väljer.",
+      "title": "Första synken för den här appen"
+    },
+    "folderLabel": "Kopplad mapp",
+    "keepAllMine": "Behåll alla mina",
+    "keepMine": "Behåll min",
+    "kind": {
+      "added": "Tillagd på disk",
+      "changed": "Ändrad på disk",
+      "conflict": "Konflikt",
+      "deleted": "Borttagen på disk"
+    },
+    "localOnly": "{count} lokala ändringar finns inte på disk än. Använd Spara till projektet för att skriva ut dem.",
+    "missingLanguages": {
+      "body": "Den här appen hanterar {languages}, men mappen har inga filer för dem. De lämnades orörda.",
+      "title": "Ingen fil på disk"
+    },
+    "newLanguages": {
+      "body": "Mappen har filer för {languages}, som den här appen inte hanterar än.",
+      "title": "Nya språk på disk"
+    },
+    "recheck": "Kontrollera igen",
+    "scanning": "Läser projektmappen...",
+    "summary": {
+      "added": "{count} tillagda på disk",
+      "changed": "{count} ändrade på disk",
+      "conflicts": "{count} konflikter",
+      "deleted": "{count} borttagna på disk",
+      "title": "{count} skillnader hittades"
+    },
+    "takeAllDisk": "Använd disken för allt",
+    "takeDisk": "Använd disken",
+    "undecided": "{count} konflikter behöver fortfarande ett val",
+    "valueAbsent": "(inget värde)",
+    "valueEmpty": "(tomt)",
+    "valueInApp": "I LingoDesk",
+    "valueOnDisk": "På disk"
   },
   "theme": {
     "amber": {

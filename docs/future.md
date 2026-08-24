@@ -83,19 +83,17 @@ reasoning is public rather than sitting in someone's head.
 
 ### Project sync
 
-**Today the import is a snapshot.** Point LingoDesk at a folder and it reads
-what's there; change `en.json` in your editor afterwards and the app has no
-idea. The only way back into step is a re-import, which is a blunt instrument —
-it can't tell an intentional edit on disk from a stale value in the app.
+**Mostly shipped.** The link between an app and its source folder is a live
+one: LingoDesk records what the folder held at the last read and compares
+against it, so an edit on disk and an edit in the app are told apart rather
+than guessed at.
 
-The plan is to make the link between an app and its source folder a live one:
-
-- [ ] Detect that files in the linked project folder have changed since the
+- [x] Detect that files in the linked project folder have changed since the
       last read
-- [ ] Show what changed before anything is applied — keys added on disk, keys
+- [x] Show what changed before anything is applied — keys added on disk, keys
       deleted, values edited on either side
-- [ ] Pull those changes in, key by key or all at once
-- [ ] Flag genuine conflicts — a key edited both in the app and on disk since
+- [x] Pull those changes in, key by key or all at once
+- [x] Flag genuine conflicts — a key edited both in the app and on disk since
       the last sync — and make the user choose, rather than silently picking a
       winner
 - [ ] Watch the folder while the app is open, so the prompt arrives on its own
@@ -103,7 +101,8 @@ The plan is to make the link between an app and its source folder a live one:
 
 The hard part is not detection, it's the conflict story. A tool that quietly
 overwrites a translator's work on disk is worse than one that never syncs, so
-the default has to be "show me, then ask."
+the default has to be "show me, then ask." Nothing reaches storage until the
+review sheet is applied, and a conflict is held back until it is ruled on.
 
 ### Cloud workspaces
 
@@ -113,13 +112,19 @@ around is exactly the loop this app exists to remove.
 
 The plan is an **opt-in** Firebase backend:
 
-- [ ] Accounts, for people who want one
-- [ ] Push a local app to a shared workspace, and pull it on another machine
+- [x] Accounts, for people who want one — email/password and Google
+- [x] Push a local app to your own workspace, and pull it on another machine
 - [ ] Team members with roles — who can edit translations, who can only read,
       who can change locales and settings
 - [ ] Live presence and conflict handling for two people in the same grid
 - [ ] Per-workspace AI credentials, so a team shares a budget instead of
       everyone pasting their own key
+
+Pull goes through the same review sheet as a project sync: the two share one
+differ, so bringing a workspace copy down is conflict-aware rather than a
+replace. Cloud needs a configured Firebase project and is unavailable on
+Linux, where the plugins do not exist — the surface is absent there rather
+than broken. Setup is in [Firebase setup](firebase.md).
 
 Two constraints on this one, stated up front:
 

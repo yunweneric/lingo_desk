@@ -103,6 +103,22 @@ const List<AppDestination> kAppDestinations = [
     isActive: _isProfile,
     onTap: _goProfile,
   ),
+  // Sits right after the local profile: the two answer the same question
+  // ("who is this workspace") from opposite ends, local and signed-in.
+  AppDestination(
+    labelKey: LocaleKeys.authTitle,
+    icon: HugeIcons.strokeRoundedCloud,
+    group: NavGroup.settings,
+    isActive: _isAccount,
+    onTap: _goAccount,
+  ),
+  AppDestination(
+    labelKey: LocaleKeys.cloudTitle,
+    icon: HugeIcons.strokeRoundedCloudUpload,
+    group: NavGroup.settings,
+    isActive: _isCloud,
+    onTap: _goCloud,
+  ),
   AppDestination(
     labelKey: LocaleKeys.navAppearance,
     icon: HugeIcons.strokeRoundedPaintBoard,
@@ -185,6 +201,10 @@ bool _isAiProviders(String location) => location == AppRoutes.aiProviders;
 
 bool _isProfile(String location) => location == AppRoutes.settingsProfile;
 
+bool _isAccount(String location) => location == AppRoutes.settingsAccount;
+
+bool _isCloud(String location) => location == AppRoutes.settingsCloud;
+
 bool _isAppearance(String location) => location == AppRoutes.settingsAppearance;
 
 bool _isLanguages(String location) => location == AppRoutes.settingsLanguages;
@@ -200,6 +220,10 @@ void _goDashboard(BuildContext context) => context.go(AppRoutes.dashboard);
 void _goApps(BuildContext context) => context.go(AppRoutes.apps);
 void _goAiProviders(BuildContext context) => context.go(AppRoutes.aiProviders);
 void _goProfile(BuildContext context) => context.go(AppRoutes.settingsProfile);
+
+void _goAccount(BuildContext context) => context.go(AppRoutes.settingsAccount);
+
+void _goCloud(BuildContext context) => context.go(AppRoutes.settingsCloud);
 void _goAppearance(BuildContext context) =>
     context.go(AppRoutes.settingsAppearance);
 void _goLanguages(BuildContext context) =>

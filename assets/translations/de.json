@@ -153,6 +153,76 @@
       "subtitle": "Aktuelle Lokalisierungs-Workspaces"
     }
   },
+  "auth": {
+    "browser": {
+      "close": "Sie können dieses Fenster schließen und zu LingoDesk zurückkehren.",
+      "failed": "Die Anmeldung wurde nicht abgeschlossen.",
+      "success": "Angemeldet. LingoDesk schließt den Vorgang ab."
+    },
+    "continueWithGoogle": "Mit Google fortfahren",
+    "displayName": "Anzeigename",
+    "displayNameHint": "Optional",
+    "email": "E-Mail",
+    "emailHint": "du@beispiel.de",
+    "forgotPassword": "Passwort vergessen?",
+    "haveAccount": "Schon ein Konto? Jetzt anmelden",
+    "needAccount": "Noch kein Konto? Jetzt erstellen",
+    "or": "oder",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 6 Zeichen",
+    "resetSent": "E-Mail zum Zurücksetzen an {email} gesendet.",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "signUp": "Konto erstellen",
+    "signedOutBody": "LingoDesk funktioniert vollständig ohne Konto. Melden Sie sich nur an, wenn Sie Ihre Apps mit Ihrem eigenen Cloud-Bereich synchronisieren möchten.",
+    "title": "Konto",
+    "unavailable": {
+      "title": "Cloud ist in diesem Build nicht verfügbar"
+    },
+    "unavailableBody": "Konten und Cloud-Synchronisierung benötigen ein konfiguriertes Firebase-Projekt und werden unter Linux nicht unterstützt. Alles andere funktioniert wie gewohnt.",
+    "verifyEmail": "Bestätigen Sie Ihre E-Mail-Adresse, um das Konto abzusichern.",
+    "welcomeToast": "Angemeldet als {email}."
+  },
+  "cloud": {
+    "apply": "{count} Änderungen anwenden",
+    "delete": "Aus der Cloud entfernen",
+    "deleteBody": "Die Kopie in Ihrem Cloud-Bereich wird gelöscht. Die App auf diesem Rechner bleibt unberührt.",
+    "deleteTitle": "{name} aus der Cloud entfernen?",
+    "deletedToast": "{name} aus Ihrem Cloud-Bereich entfernt.",
+    "empty": {
+      "body": "Laden Sie eine App auf der Seite Apps hoch, dann erscheint sie hier und kann auf einem anderen Rechner geladen werden.",
+      "title": "Noch nichts in Ihrem Bereich"
+    },
+    "inWorkspace": {
+      "title": "In Ihrem Bereich"
+    },
+    "keyCount": "{count} Schlüssel",
+    "localOnly": {
+      "body": "Diese Apps wurden noch nie hochgeladen. Es wird nichts übertragen, bevor Sie es hochladen.",
+      "title": "Nur auf diesem Rechner"
+    },
+    "menuEntry": "Cloud-Bereich",
+    "pull": "Aus der Cloud laden",
+    "pullNew": "Auf diesen Rechner laden",
+    "pulledNoneToast": "Nichts geladen - Ihre Werte wurden behalten.",
+    "pulledToast": "{count} Änderungen aus der Cloud geladen.",
+    "push": "In die Cloud hochladen",
+    "pushedAt": "Hochgeladen {time}",
+    "pushedToast": "{name} in Ihren Cloud-Bereich hochgeladen.",
+    "remoteOnly": {
+      "body": "Diese Apps liegen in Ihrem Bereich, aber nicht auf diesem Rechner.",
+      "title": "Nur in der Cloud"
+    },
+    "repush": "Erneut hochladen",
+    "reviewTitle": "Cloud-Änderungen prüfen",
+    "signedOut": {
+      "body": "Ihre Apps bleiben auf diesem Rechner, bis Sie sie hochladen. Es wird nichts automatisch übertragen.",
+      "title": "Zum Nutzen der Cloud-Synchronisierung anmelden"
+    },
+    "title": "Cloud-Bereich",
+    "upToDate": "Bereits auf dem Stand der Cloud.",
+    "valueInCloud": "In der Cloud"
+  },
   "common": {
     "back": "Zurück",
     "cancel": "Abbrechen",
@@ -354,6 +424,24 @@
       "noTargetLanguage": "Wähle mindestens eine Zielsprache.",
       "sourceIsTarget": "Die Quellsprache kann nicht zugleich Zielsprache sein."
     },
+    "auth": {
+      "emailInUse": "Für diese E-Mail gibt es bereits ein Konto. Melden Sie sich stattdessen an.",
+      "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein.",
+      "generic": "Anmeldung fehlgeschlagen: {error}",
+      "googleFailed": "Die Google-Anmeldung wurde nicht abgeschlossen: {error}",
+      "googleNoToken": "Google hat kein Identitätstoken zurückgegeben.",
+      "googleUnavailable": "Die Google-Anmeldung ist für diesen Build nicht konfiguriert.",
+      "invalidEmail": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+      "network": "Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+      "passwordRequired": "Geben Sie Ihr Passwort ein.",
+      "providerDisabled": "Diese Anmeldemethode ist im Firebase-Projekt nicht aktiviert. Aktivieren Sie sie unter Authentication in der Firebase-Konsole.",
+      "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
+      "tooManyRequests": "Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut.",
+      "unavailable": "Konten sind in diesem Build nicht verfügbar.",
+      "userDisabled": "Dieses Konto wurde deaktiviert.",
+      "weakPassword": "Wählen Sie ein Passwort mit mindestens 6 Zeichen.",
+      "wrongCredentials": "Falsche E-Mail oder falsches Passwort."
+    },
     "cache": {
       "appListCorrupt": "Die gespeicherte App-Liste ist beschädigt: {error}",
       "appNotFound": "App nicht gefunden.",
@@ -361,6 +449,15 @@
       "translationsCorrupt": "Die gespeicherten Übersetzungen sind beschädigt: {error}",
       "writeAppList": "Die App-Liste konnte nicht gespeichert werden.",
       "writeTranslations": "Die Übersetzungen konnten nicht gespeichert werden."
+    },
+    "cloud": {
+      "alreadyLocal": "Diese App ist bereits auf diesem Rechner. Nutzen Sie stattdessen Aus der Cloud laden, um die Unterschiede zu prüfen.",
+      "denied": "Die Cloud hat diese Anfrage abgelehnt. Melden Sie sich erneut an oder prüfen Sie die Sicherheitsregeln des Projekts. ({error})",
+      "notFound": "Diese App ist nicht in Ihrem Cloud-Bereich.",
+      "read": "Lesen aus der Cloud fehlgeschlagen: {error}",
+      "signedOut": "Melden Sie sich zuerst an, um die Cloud-Synchronisierung zu nutzen.",
+      "unavailable": "Cloud-Synchronisierung ist in diesem Build nicht verfügbar.",
+      "write": "Schreiben in die Cloud fehlgeschlagen: {error}"
     },
     "editor": {
       "invalidKey": "Verwende Punktnotation mit Buchstaben, Ziffern, „_“ oder „-“ (z. B. nav.home).",
@@ -400,6 +497,12 @@
       "invalid": "Ungültiges JSON: {error}",
       "noKeys": "Die Datei enthält keine Übersetzungsschlüssel.",
       "notObject": "Die Datei muss auf oberster Ebene ein JSON-Objekt enthalten."
+    },
+    "sync": {
+      "noLinkedProject": "Diese App ist mit keinem Projektordner verknüpft.",
+      "projectFolderMissing": "Der Projektordner liegt nicht mehr unter {path}. Importieren Sie das Projekt erneut, um es zu verknüpfen.",
+      "snapshotCorrupt": "Die gespeicherte Sync-Referenz ist beschädigt und wurde zurückgesetzt: {error}",
+      "writeSnapshot": "Die Sync-Referenz konnte nicht gespeichert werden."
     }
   },
   "landing": {
@@ -689,6 +792,58 @@
       "unsigned": "Die Builds sind unsigniert, dein System fragt beim ersten Öffnen deshalb nach einer Bestätigung.",
       "upToDate": "Du hast das neueste Release."
     }
+  },
+  "sync": {
+    "action": "Mit Projekt synchronisieren",
+    "adoptLanguages": "Hinzufügen und neu einlesen",
+    "appliedNoneToast": "Nichts übernommen - Ihre Werte wurden behalten.",
+    "appliedToast": "{count} Änderungen aus dem Projekt übernommen.",
+    "apply": "{count} Änderungen anwenden",
+    "applyNone": "Anwenden",
+    "applying": "Wird angewendet...",
+    "breadcrumb": "Sync",
+    "clean": {
+      "body": "Der Projektordner und diese App enthalten dieselben Übersetzungen.",
+      "title": "Alles ist im Gleichstand"
+    },
+    "firstRun": {
+      "body": "Es gibt keine Aufzeichnung des früheren Ordnerinhalts, daher wird jede Abweichung zur Prüfung aufgeführt. Nichts wird angewendet, bevor Sie entscheiden.",
+      "title": "Erste Synchronisierung dieser App"
+    },
+    "folderLabel": "Verknüpfter Ordner",
+    "keepAllMine": "Alle meine behalten",
+    "keepMine": "Meine behalten",
+    "kind": {
+      "added": "Auf der Festplatte hinzugefügt",
+      "changed": "Auf der Festplatte geändert",
+      "conflict": "Konflikt",
+      "deleted": "Auf der Festplatte gelöscht"
+    },
+    "localOnly": "{count} lokale Änderungen liegen noch nicht auf der Festplatte. Nutzen Sie Im Projekt speichern, um sie zu schreiben.",
+    "missingLanguages": {
+      "body": "Diese App führt {languages}, aber der Ordner enthält dafür keine Datei. Sie blieben unberührt.",
+      "title": "Keine Datei auf der Festplatte"
+    },
+    "newLanguages": {
+      "body": "Der Ordner enthält Dateien für {languages}, die diese App noch nicht führt.",
+      "title": "Neue Sprachen auf der Festplatte"
+    },
+    "recheck": "Erneut prüfen",
+    "scanning": "Projektordner wird gelesen...",
+    "summary": {
+      "added": "{count} auf der Festplatte hinzugefügt",
+      "changed": "{count} auf der Festplatte geändert",
+      "conflicts": "{count} Konflikte",
+      "deleted": "{count} auf der Festplatte gelöscht",
+      "title": "{count} Abweichungen gefunden"
+    },
+    "takeAllDisk": "Überall die Festplatte übernehmen",
+    "takeDisk": "Festplatte übernehmen",
+    "undecided": "{count} Konflikte brauchen noch eine Entscheidung",
+    "valueAbsent": "(kein Wert)",
+    "valueEmpty": "(leer)",
+    "valueInApp": "In LingoDesk",
+    "valueOnDisk": "Auf der Festplatte"
   },
   "theme": {
     "amber": {

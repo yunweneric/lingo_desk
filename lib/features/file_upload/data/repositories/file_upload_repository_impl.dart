@@ -38,4 +38,17 @@ class FileUploadRepositoryImpl implements FileUploadRepository {
       return Left(FileFailure(message: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, ScannedProjectData?>> scanProjectAt(
+    String root,
+  ) async {
+    try {
+      return Right(await filePickerDataSource.scanFolderAt(root));
+    } on FileException catch (e) {
+      return Left(FileFailure(message: e.message));
+    } on Exception catch (e) {
+      return Left(FileFailure(message: e.toString()));
+    }
+  }
 }

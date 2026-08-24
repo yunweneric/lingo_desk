@@ -12,6 +12,15 @@ class StorageKeys {
   /// JSON blob with the translation entries of a single app.
   static String translations(String appId) => 'lingo_desk_translations_$appId';
 
+  /// Baseline for the three-way merge: what the app's linked project
+  /// folder held the last time it was read.
+  static String diskSnapshot(String appId) => 'lingo_desk_disk_snapshot_$appId';
+
+  /// Baseline for the three-way merge against the signed-in user's cloud
+  /// workspace.
+  static String cloudSnapshot(String appId) =>
+      'lingo_desk_cloud_snapshot_$appId';
+
   /// App-level preferences.
   static const themeMode = 'lingo_desk_theme_mode';
 
@@ -35,6 +44,16 @@ class StorageKeys {
 
   /// Secure-storage key holding one entry's API key.
   static String aiApiKey(String id) => 'lingo_desk_ai_api_key_$id';
+
+  /// Refresh token for the signed-in cloud account.
+  ///
+  /// Lives in the platform keychain when one is reachable, with the same
+  /// plaintext fallback as the AI keys — see [AuthSessionStore].
+  static const authRefreshToken = 'lingo_desk_auth_refresh_token';
+
+  /// Cached profile of the signed-in account, so the sidebar can render
+  /// before the refresh call returns.
+  static const authUser = 'lingo_desk_auth_user';
 
   /// Pre-list layout: one key per provider, no metadata. Read once so a key
   /// saved by an earlier build is carried into the list instead of lost.

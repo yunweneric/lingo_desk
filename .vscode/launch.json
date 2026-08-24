@@ -2,12 +2,26 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "LingoDesk (Web)",
+      "name": "LingoDesk (Web) · dev",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "chrome"
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Web) · prod",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
     },
     {
       "name": "Landing page (Chrome)",
@@ -32,44 +46,114 @@
       ]
     },
     {
-      "name": "LingoDesk (macOS)",
+      "name": "LingoDesk (macOS) · dev",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "macos"
+      "deviceId": "macos",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
     },
     {
-      "name": "LingoDesk (iOS)",
+      "name": "LingoDesk (macOS) · prod",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "ios"
+      "deviceId": "macos",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
     },
     {
-      "name": "LingoDesk (Android)",
+      "name": "LingoDesk (iOS) · dev",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "android"
+      "deviceId": "ios",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
     },
     {
-      "name": "LingoDesk (Linux)",
+      "name": "LingoDesk (iOS) · prod",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "linux"
+      "deviceId": "ios",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
     },
     {
-      "name": "LingoDesk (Windows)",
+      "name": "LingoDesk (Android) · dev",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "deviceId": "windows"
+      "deviceId": "android",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Android) · prod",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "android",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Linux) · dev",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "linux",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Linux) · prod",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "linux",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Windows) · dev",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "windows",
+      "toolArgs": [
+        "--dart-define-from-file=env/dev.env.json"
+      ]
+    },
+    {
+      "name": "LingoDesk (Windows) · prod",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "windows",
+      "toolArgs": [
+        "--dart-define-from-file=env/env.json"
+      ]
     },
     {
       "name": "Run All Tests",

@@ -857,6 +857,23 @@ class _AppRowMenu extends StatelessWidget {
           label: LocaleKeys.appsMenuUploadFiles.tr(),
           icon: HugeIcons.strokeRoundedFileUpload,
         ),
+        // Only apps imported from a folder have something to reconcile
+        // against, so the entry is absent rather than disabled elsewhere.
+        if (overview.app.hasProject)
+          LingoDeskMenuItem(
+            value: 'sync',
+            label: LocaleKeys.syncAction.tr(),
+            icon: HugeIcons.strokeRoundedRefresh,
+          ),
+        // Push and pull live on the cloud page rather than here: both
+        // need to show what would change before they run, and a menu item
+        // is the wrong place for a decision.
+        if (canUseCloud())
+          LingoDeskMenuItem(
+            value: 'cloud',
+            label: LocaleKeys.cloudMenuEntry.tr(),
+            icon: HugeIcons.strokeRoundedCloudUpload,
+          ),
         const LingoDeskMenuItem.divider(),
         LingoDeskMenuItem(
           value: 'delete',
@@ -873,6 +890,10 @@ class _AppRowMenu extends StatelessWidget {
             openAppSettings(context, overview);
           case 'upload':
             openFileUpload(context, overview);
+          case 'sync':
+            openProjectSync(context, overview);
+          case 'cloud':
+            openCloudWorkspace(context);
           case 'delete':
             confirmDeleteApp(context, overview);
         }

@@ -337,7 +337,34 @@ class LocaleKeys {
   static const String errorsAppNameEmpty = 'errors.app.nameEmpty';
   static const String errorsAppNotFound = 'errors.cache.appNotFound';
   static const String errorsAppNotFoundId = 'errors.cache.appNotFoundId';
+  static const String errorsAuthEmailInUse = 'errors.auth.emailInUse';
+  static const String errorsAuthEmailRequired = 'errors.auth.emailRequired';
+  static const String errorsAuthGeneric = 'errors.auth.generic';
+  static const String errorsAuthGoogleFailed = 'errors.auth.googleFailed';
+  static const String errorsAuthGoogleNoToken = 'errors.auth.googleNoToken';
+  static const String errorsAuthGoogleUnavailable =
+      'errors.auth.googleUnavailable';
+  static const String errorsAuthInvalidEmail = 'errors.auth.invalidEmail';
+  static const String errorsAuthNetwork = 'errors.auth.network';
+  static const String errorsAuthPasswordRequired =
+      'errors.auth.passwordRequired';
+  static const String errorsAuthProviderDisabled =
+      'errors.auth.providerDisabled';
+  static const String errorsAuthSessionExpired = 'errors.auth.sessionExpired';
+  static const String errorsAuthTooManyRequests = 'errors.auth.tooManyRequests';
+  static const String errorsAuthUnavailable = 'errors.auth.unavailable';
+  static const String errorsAuthUserDisabled = 'errors.auth.userDisabled';
+  static const String errorsAuthWeakPassword = 'errors.auth.weakPassword';
+  static const String errorsAuthWrongCredentials =
+      'errors.auth.wrongCredentials';
   static const String errorsChooseFolder = 'errors.export.chooseFolder';
+  static const String errorsCloudAlreadyLocal = 'errors.cloud.alreadyLocal';
+  static const String errorsCloudDenied = 'errors.cloud.denied';
+  static const String errorsCloudNotFound = 'errors.cloud.notFound';
+  static const String errorsCloudRead = 'errors.cloud.read';
+  static const String errorsCloudSignedOut = 'errors.cloud.signedOut';
+  static const String errorsCloudUnavailable = 'errors.cloud.unavailable';
+  static const String errorsCloudWrite = 'errors.cloud.write';
   static const String errorsFilePickerOpen = 'errors.file.pickerOpen';
   static const String errorsFolderPickerOpen = 'errors.file.folderPickerOpen';
   static const String errorsImageConvert = 'errors.image.convert';
@@ -354,15 +381,19 @@ class LocaleKeys {
   static const String errorsNoDownloadsFolder =
       'errors.export.noDownloadsFolder';
   static const String errorsNoFilesToImport = 'errors.import.noFiles';
+  static const String errorsNoLinkedProject = 'errors.sync.noLinkedProject';
   static const String errorsNoProjectFolder = 'errors.export.noProjectFolder';
   static const String errorsNoTargetLanguage = 'errors.app.noTargetLanguage';
   static const String errorsNotAnImage = 'errors.image.notAnImage';
   static const String errorsNothingToExport = 'errors.export.nothingToExport';
   static const String errorsOpenPath = 'errors.file.openPath';
+  static const String errorsProjectFolderMissing =
+      'errors.sync.projectFolderMissing';
   static const String errorsProjectFolderRead = 'errors.file.projectFolderRead';
   static const String errorsRevealUnsupported = 'errors.file.revealUnsupported';
   static const String errorsSaveFile = 'errors.file.save';
   static const String errorsSelectLanguage = 'errors.export.selectLanguage';
+  static const String errorsSnapshotCorrupt = 'errors.sync.snapshotCorrupt';
   static const String errorsSourceIsTarget = 'errors.app.sourceIsTarget';
   static const String errorsStoredTranslationsCorrupt =
       'errors.cache.translationsCorrupt';
@@ -371,6 +402,7 @@ class LocaleKeys {
       'errors.file.unsupportedPlatform';
   static const String errorsWriteAppList = 'errors.cache.writeAppList';
   static const String errorsWriteFolder = 'errors.file.writeFolder';
+  static const String errorsWriteSnapshot = 'errors.sync.writeSnapshot';
   static const String errorsWriteTranslations =
       'errors.cache.writeTranslations';
 
@@ -650,4 +682,100 @@ class LocaleKeys {
   static const String landingWarningMacos = 'landing.warning.macos';
   static const String landingWarningWindows = 'landing.warning.windows';
   static const String landingYouAreHere = 'landing.flutter.youAreHere';
+
+  // ---- sync ----
+  static const String syncAction = 'sync.action';
+  static const String syncAdoptLanguages = 'sync.adoptLanguages';
+  static const String syncAppliedNoneToast = 'sync.appliedNoneToast';
+  static const String syncAppliedToast = 'sync.appliedToast';
+  static const String syncApply = 'sync.apply';
+  static const String syncApplyNone = 'sync.applyNone';
+  static const String syncApplying = 'sync.applying';
+  static const String syncBreadcrumb = 'sync.breadcrumb';
+  static const String syncCleanBody = 'sync.clean.body';
+  static const String syncCleanTitle = 'sync.clean.title';
+  static const String syncFirstRunBody = 'sync.firstRun.body';
+  static const String syncFirstRunTitle = 'sync.firstRun.title';
+  static const String syncFolderLabel = 'sync.folderLabel';
+  static const String syncKeepAllMine = 'sync.keepAllMine';
+  static const String syncKeepMine = 'sync.keepMine';
+  static const String syncKindAdded = 'sync.kind.added';
+  static const String syncKindChanged = 'sync.kind.changed';
+  static const String syncKindConflict = 'sync.kind.conflict';
+  static const String syncKindDeleted = 'sync.kind.deleted';
+  static const String syncLocalOnly = 'sync.localOnly';
+  static const String syncMissingLanguagesBody = 'sync.missingLanguages.body';
+  static const String syncMissingLanguagesTitle = 'sync.missingLanguages.title';
+  static const String syncNewLanguagesBody = 'sync.newLanguages.body';
+  static const String syncNewLanguagesTitle = 'sync.newLanguages.title';
+  static const String syncRecheck = 'sync.recheck';
+  static const String syncScanning = 'sync.scanning';
+  static const String syncSummaryAdded = 'sync.summary.added';
+  static const String syncSummaryChanged = 'sync.summary.changed';
+  static const String syncSummaryConflicts = 'sync.summary.conflicts';
+  static const String syncSummaryDeleted = 'sync.summary.deleted';
+  static const String syncSummaryTitle = 'sync.summary.title';
+  static const String syncTakeAllDisk = 'sync.takeAllDisk';
+  static const String syncTakeDisk = 'sync.takeDisk';
+  static const String syncUndecided = 'sync.undecided';
+  static const String syncValueAbsent = 'sync.valueAbsent';
+  static const String syncValueEmpty = 'sync.valueEmpty';
+  static const String syncValueInApp = 'sync.valueInApp';
+  static const String syncValueOnDisk = 'sync.valueOnDisk';
+
+  // ---- auth ----
+  static const String authBrowserClose = 'auth.browser.close';
+  static const String authBrowserFailed = 'auth.browser.failed';
+  static const String authBrowserSuccess = 'auth.browser.success';
+  static const String authContinueWithGoogle = 'auth.continueWithGoogle';
+  static const String authDisplayName = 'auth.displayName';
+  static const String authDisplayNameHint = 'auth.displayNameHint';
+  static const String authEmail = 'auth.email';
+  static const String authEmailHint = 'auth.emailHint';
+  static const String authForgotPassword = 'auth.forgotPassword';
+  static const String authHaveAccount = 'auth.haveAccount';
+  static const String authNeedAccount = 'auth.needAccount';
+  static const String authOr = 'auth.or';
+  static const String authPassword = 'auth.password';
+  static const String authPasswordHint = 'auth.passwordHint';
+  static const String authResetSent = 'auth.resetSent';
+  static const String authSignIn = 'auth.signIn';
+  static const String authSignOut = 'auth.signOut';
+  static const String authSignUp = 'auth.signUp';
+  static const String authSignedOutBody = 'auth.signedOutBody';
+  static const String authTitle = 'auth.title';
+  static const String authUnavailableBody = 'auth.unavailableBody';
+  static const String authUnavailableTitle = 'auth.unavailable.title';
+  static const String authVerifyEmail = 'auth.verifyEmail';
+  static const String authWelcomeToast = 'auth.welcomeToast';
+
+  // ---- cloud ----
+  static const String cloudApply = 'cloud.apply';
+  static const String cloudDelete = 'cloud.delete';
+  static const String cloudDeleteBody = 'cloud.deleteBody';
+  static const String cloudDeleteTitle = 'cloud.deleteTitle';
+  static const String cloudDeletedToast = 'cloud.deletedToast';
+  static const String cloudEmptyBody = 'cloud.empty.body';
+  static const String cloudEmptyTitle = 'cloud.empty.title';
+  static const String cloudInWorkspaceTitle = 'cloud.inWorkspace.title';
+  static const String cloudKeyCount = 'cloud.keyCount';
+  static const String cloudLocalOnlyBody = 'cloud.localOnly.body';
+  static const String cloudLocalOnlyTitle = 'cloud.localOnly.title';
+  static const String cloudMenuEntry = 'cloud.menuEntry';
+  static const String cloudPull = 'cloud.pull';
+  static const String cloudPullNew = 'cloud.pullNew';
+  static const String cloudPulledNoneToast = 'cloud.pulledNoneToast';
+  static const String cloudPulledToast = 'cloud.pulledToast';
+  static const String cloudPush = 'cloud.push';
+  static const String cloudPushedAt = 'cloud.pushedAt';
+  static const String cloudPushedToast = 'cloud.pushedToast';
+  static const String cloudRemoteOnlyBody = 'cloud.remoteOnly.body';
+  static const String cloudRemoteOnlyTitle = 'cloud.remoteOnly.title';
+  static const String cloudRepush = 'cloud.repush';
+  static const String cloudReviewTitle = 'cloud.reviewTitle';
+  static const String cloudSignedOutBody = 'cloud.signedOut.body';
+  static const String cloudSignedOutTitle = 'cloud.signedOut.title';
+  static const String cloudTitle = 'cloud.title';
+  static const String cloudUpToDate = 'cloud.upToDate';
+  static const String cloudValueInCloud = 'cloud.valueInCloud';
 }
