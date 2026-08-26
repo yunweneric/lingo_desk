@@ -141,11 +141,38 @@ jobs:
           rm -rf "${STAGE_DIR}"
           ls -lh "${DMG_PATH}"
 
-      - name: Upload DMG
+      # What the in-app updater downloads. A disk image would have to be
+      # mounted, copied out of and unmounted, which is three more things to
+      # fail; an archive is unpacked in one call.
+      #
+      # `ditto`, categorically not `zip`: an .app is not an ordinary
+      # directory tree. FlutterMacOS.framework is Versions/A plus three
+      # symlinks, and the code signature seals those symlinks *as symlinks*.
+      # Anything that materialises a symlink as a copy of its target
+      # produces a bundle that fails verification for reasons
+      # indistinguishable from tampering.
+      - name: Create updater archive
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          APP_NAME=$(grep "PRODUCT_NAME" macos/Runner/Configs/AppInfo.xcconfig | cut -d'=' -f2 | xargs)
+          APP_PATH="build/macos/Build/Products/Release/${APP_NAME}.app"
+          ZIP_PATH="build/dist/${APP_NAME}-${VERSION}-macos.zip"
+
+          mkdir -p build/dist
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent \
+            "${APP_PATH}" "${ZIP_PATH}"
+          ls -lh "${ZIP_PATH}"
+
+      - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: lingodesk-macos-dmg
-          path: build/dist/*.dmg
+          name: lingodesk-macos
+          path: |
+            build/dist/*.dmg
+            build/dist/*.zip
           retention-days: 90
           if-no-files-found: error
 
@@ -322,13 +349,16 @@ jobs:
             | Platform | File |
             | --- | --- |
             | macOS | `LingoDesk-${{ needs.prepare.outputs.version }}-macos.dmg` |
+            | macOS (in-app updater) | `LingoDesk-${{ needs.prepare.outputs.version }}-macos.zip` |
             | Windows (installer) | `LingoDesk-${{ needs.prepare.outputs.version }}-windows-setup.exe` |
             | Windows (portable) | `LingoDesk-${{ needs.prepare.outputs.version }}-windows-portable.zip` |
             | Android (APK) | `LingoDesk-${{ needs.prepare.outputs.version }}-android.apk` |
             | Android (Play bundle) | `LingoDesk-${{ needs.prepare.outputs.version }}-android.aab` |
 
             The macOS build is a universal binary — one download runs natively
-            on both Apple Silicon and Intel.
+            on both Apple Silicon and Intel. The `-macos.zip` is what an
+            installed copy downloads when it updates itself; install the disk
+            image by hand the first time.
 
             > **Unsigned builds.** On macOS the first launch is blocked: open
             > **System Settings → Privacy & Security** and choose **Open Anyway**
@@ -366,7 +396,7 @@ jobs:
             echo ""
             echo "| Platform | Artifact | Status |"
             echo "| --- | --- | --- |"
-            echo "| macOS | \`lingodesk-macos-dmg\` (.dmg) | ${MACOS_RESULT} |"
+            echo "| macOS | \`lingodesk-macos\` (.dmg + .zip) | ${MACOS_RESULT} |"
             echo "| Windows | \`lingodesk-windows\` (.exe + .zip) | ${WINDOWS_RESULT} |"
             echo "| Android | \`lingodesk-android\` (.apk + .aab) | ${ANDROID_RESULT} |"
             echo ""

@@ -25,6 +25,11 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 
+    // Checking for, verifying and swapping in a new build. Registered here
+    // rather than in the app delegate because the engine's messenger is what
+    // the channel needs, and this is where the engine is.
+    UpdateChannel.register(with: flutterViewController.engine.binaryMessenger)
+
     super.awakeFromNib()
   }
 }

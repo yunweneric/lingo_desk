@@ -73,6 +73,50 @@ class AppPreferences {
     );
   }
 
+  /// Whether the app may ask GitHub about newer releases on its own.
+  ///
+  /// On by default. An app that quietly rots is worse for the user than one
+  /// request a day they can turn off in a single switch, and the Updates
+  /// pane says exactly what the request sends.
+  bool get updateChecksEnabled =>
+      _preferences.getBool(StorageKeys.updateChecksEnabled) ?? true;
+
+  Future<void> setUpdateChecksEnabled(bool enabled) {
+    return _preferences.setBool(StorageKeys.updateChecksEnabled, enabled);
+  }
+
+  /// When the last completed check finished.
+  DateTime? get lastUpdateCheckAt {
+    final raw = _preferences.getInt(StorageKeys.lastUpdateCheckAt);
+    return raw == null ? null : DateTime.fromMillisecondsSinceEpoch(raw);
+  }
+
+  Future<void> setLastUpdateCheckAt(DateTime? at) {
+    if (at == null) {
+      return _preferences.remove(StorageKeys.lastUpdateCheckAt);
+    }
+    return _preferences.setInt(
+      StorageKeys.lastUpdateCheckAt,
+      at.millisecondsSinceEpoch,
+    );
+  }
+
+  /// A release tag the user has said they do not want.
+  ///
+  /// Stored as the tag exactly as GitHub published it, so the comparison is
+  /// an equality on the same string rather than a second version parse that
+  /// could disagree with the first. Skipping one version does not stop the
+  /// next.
+  String? get skippedUpdateVersion =>
+      _preferences.getString(StorageKeys.skippedUpdateVersion);
+
+  Future<void> setSkippedUpdateVersion(String? tag) {
+    if (tag == null) {
+      return _preferences.remove(StorageKeys.skippedUpdateVersion);
+    }
+    return _preferences.setString(StorageKeys.skippedUpdateVersion, tag);
+  }
+
   /// Metadata for every saved AI key, one JSON object per entry. The
   /// secrets are not here — see `AiCredentialStore`.
   List<String> get aiKeys =>

@@ -92,13 +92,24 @@ class LingoDeskTextField extends StatefulWidget {
 }
 
 class _LingoDeskTextFieldState extends State<LingoDeskTextField> {
-  late final TextEditingController _controller =
-      widget.controller ?? TextEditingController();
-  late final FocusNode _focusNode = widget.focusNode ?? FocusNode();
+  /// Only created when the caller did not supply one, and only disposed
+  /// for the same reason — being non-null is the proof we own it.
+  TextEditingController? _fallbackController;
+  FocusNode? _fallbackFocusNode;
+
   bool _focused = false;
 
-  bool get _ownsController => widget.controller == null;
-  bool get _ownsFocusNode => widget.focusNode == null;
+  // Resolved on every use rather than captured once. Flutter reuses a
+  // State object whenever the (type, key) at a position still match, so a
+  // field list that changes shape — one that reveals an extra input, say —
+  // can hand this State a *different* widget with a different controller.
+  // Holding the first one meant two fields could end up rendering and
+  // writing the same controller: typing in one appeared in the other.
+  TextEditingController get _controller =>
+      widget.controller ?? (_fallbackController ??= TextEditingController());
+
+  FocusNode get _focusNode =>
+      widget.focusNode ?? (_fallbackFocusNode ??= FocusNode());
 
   @override
   void initState() {
@@ -107,10 +118,27 @@ class _LingoDeskTextFieldState extends State<LingoDeskTextField> {
   }
 
   @override
+  void didUpdateWidget(covariant LingoDeskTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode == widget.focusNode) {
+      return;
+    }
+    // The listener has to follow the node, or focus styling ends up
+    // tracking whichever field this State used to belong to.
+    (oldWidget.focusNode ?? _fallbackFocusNode)?.removeListener(
+      _handleFocusChange,
+    );
+    _focusNode.addListener(_handleFocusChange);
+    _focused = _focusNode.hasFocus;
+  }
+
+  @override
   void dispose() {
-    _focusNode.removeListener(_handleFocusChange);
-    if (_ownsFocusNode) _focusNode.dispose();
-    if (_ownsController) _controller.dispose();
+    (widget.focusNode ?? _fallbackFocusNode)?.removeListener(
+      _handleFocusChange,
+    );
+    _fallbackFocusNode?.dispose();
+    _fallbackController?.dispose();
     super.dispose();
   }
 

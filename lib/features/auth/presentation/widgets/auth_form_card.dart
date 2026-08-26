@@ -85,6 +85,7 @@ class _AuthFormCardState extends State<AuthFormCard> {
           const SizedBox(height: 16),
           if (state.isSignUp) ...[
             LingoDeskTextField(
+              key: const ValueKey('auth-display-name'),
               controller: _displayName,
               label: LocaleKeys.authDisplayName.tr(),
               hintText: LocaleKeys.authDisplayNameHint.tr(),
@@ -96,6 +97,7 @@ class _AuthFormCardState extends State<AuthFormCard> {
             const SizedBox(height: 12),
           ],
           LingoDeskTextField(
+            key: const ValueKey('auth-email'),
             controller: _email,
             label: LocaleKeys.authEmail.tr(),
             hintText: LocaleKeys.authEmailHint.tr(),
@@ -108,6 +110,7 @@ class _AuthFormCardState extends State<AuthFormCard> {
           ),
           const SizedBox(height: 12),
           LingoDeskTextField(
+            key: const ValueKey('auth-password'),
             controller: _password,
             label: LocaleKeys.authPassword.tr(),
             hintText: state.isSignUp ? LocaleKeys.authPasswordHint.tr() : null,

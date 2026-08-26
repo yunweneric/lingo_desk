@@ -181,16 +181,30 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return null; // Consent screen dismissed.
     }
 
-    _adopt(
-      await _post('signInWithIdp', {
-        // Identity Toolkit wants the provider response as a form-encoded
-        // blob rather than fields, which is why this looks like a query
-        // string inside a JSON body.
-        'postBody': 'id_token=${tokens.idToken}&providerId=google.com',
-        'requestUri': 'http://localhost',
-        'returnSecureToken': true,
-      }),
-    );
+    final body = await _post('signInWithIdp', {
+      // Identity Toolkit wants the provider response as a form-encoded
+      // blob rather than fields, which is why this looks like a query
+      // string inside a JSON body.
+      'postBody': 'id_token=${tokens.idToken}&providerId=google.com',
+      'requestUri': 'http://localhost',
+      'returnSecureToken': true,
+    });
+
+    // A *successful* response that signs nobody in. Firebase projects
+    // default to one account per email address, so a Google sign-in for an
+    // address that already has a password account comes back 200 with
+    // `needConfirmation` and no tokens. Left to fall through it reads as
+    // "no token", which tells the user nothing about what to do next —
+    // and what they have to do is sign in with their password first.
+    if (body['needConfirmation'] == true) {
+      throw AuthException(
+        LocaleKeys.errorsAuthGoogleAccountExists.tr(
+          namedArgs: {'email': '${body['email'] ?? ''}'},
+        ),
+      );
+    }
+
+    _adopt(body);
     return _reloadProfile();
   }
 
@@ -355,6 +369,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       'TOKEN_EXPIRED' ||
       'INVALID_REFRESH_TOKEN' ||
       'USER_NOT_FOUND' => LocaleKeys.errorsAuthSessionExpired.tr(),
+      // The identity token was well-formed but Firebase would not take it,
+      // nearly always because the OAuth client that minted it is not one
+      // this project accepts. Worth naming, because the generic message
+      // sends people looking in entirely the wrong place.
+      'INVALID_IDP_RESPONSE' ||
+      'MISSING_OR_INVALID_NONCE' => LocaleKeys.errorsAuthGoogleRejected.tr(),
+      'FEDERATED_USER_ID_ALREADY_LINKED' =>
+        LocaleKeys.errorsAuthGoogleAlreadyLinked.tr(),
       // CONFIGURATION_NOT_FOUND is what a brand-new project returns before
       // Authentication has ever been opened in the console, and
       // OPERATION_NOT_ALLOWED once it has but this provider is off. The

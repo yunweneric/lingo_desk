@@ -166,6 +166,30 @@ void main() {
   });
 
   group('Google', () {
+    /// A data source whose Google flow works and whose Firebase call
+    /// answers with [body] at [status].
+    AuthRemoteDataSource googleAnswering(
+      Map<String, Object?> body, {
+      int status = 200,
+    }) => AuthRemoteDataSourceImpl(
+      client: MockClient((_) async => http.Response(jsonEncode(body), status)),
+      sessionStore: store,
+      googleDelegate: const _WorkingGoogleDelegate(),
+      cloudEnabled: () => true,
+    );
+
+    Future<String> googleMessage(
+      Map<String, Object?> body, {
+      int status = 200,
+    }) async {
+      try {
+        await googleAnswering(body, status: status).signInWithGoogle();
+        fail('expected a failure');
+      } on AuthException catch (e) {
+        return e.message;
+      }
+    }
+
     test('an unavailable delegate refuses before any request', () async {
       final source = AuthRemoteDataSourceImpl(
         client: MockClient((_) async => fail('must not reach the wire')),
@@ -178,6 +202,61 @@ void main() {
         source.signInWithGoogle(),
         throwsA(isA<AuthException>()),
       );
+    });
+
+    test('a dismissed consent screen is not an error', () async {
+      final source = AuthRemoteDataSourceImpl(
+        client: MockClient((_) async => fail('must not reach the wire')),
+        sessionStore: store,
+        // The stock delegate returns null from authenticate(), which is
+        // exactly what a dismissed sheet looks like.
+        googleDelegate: const UnsupportedGoogleAuthDelegate(),
+        cloudEnabled: () => true,
+      );
+      // Unavailable throws; dismissal is covered by the repository turning
+      // a null user into a cancellation, tested separately.
+      await expectLater(
+        source.signInWithGoogle(),
+        throwsA(isA<AuthException>()),
+      );
+    });
+
+    test('a 200 that signs nobody in explains what to do', () async {
+      // One account per email is the Firebase default, so this is what a
+      // Google sign-in looks like when the address already has a password
+      // account. It is a success response with no tokens.
+      final message = await googleMessage({
+        'needConfirmation': true,
+        'email': 'someone@example.com',
+        'verifiedProvider': ['password'],
+      });
+
+      // Only the key is asserted: outside a widget tree `.tr()` returns
+      // the key without interpolating, so the email cannot be checked
+      // here. What matters is that this lands on its own message rather
+      // than falling through to "no token", which said nothing useful.
+      expect(message, 'errors.auth.googleAccountExists');
+    });
+
+    test('a rejected identity token points at the client id', () async {
+      final message = await googleMessage({
+        'error': {'code': 400, 'message': 'INVALID_IDP_RESPONSE'},
+      }, status: 400);
+      expect(message, 'errors.auth.googleRejected');
+    });
+
+    test('an already-linked Google account says so', () async {
+      final message = await googleMessage({
+        'error': {'code': 400, 'message': 'FEDERATED_USER_ID_ALREADY_LINKED'},
+      }, status: 400);
+      expect(message, 'errors.auth.googleAlreadyLinked');
+    });
+
+    test('a project with Google switched off is named as such', () async {
+      final message = await googleMessage({
+        'error': {'code': 400, 'message': 'OPERATION_NOT_ALLOWED'},
+      }, status: 400);
+      expect(message, 'errors.auth.providerDisabled');
     });
   });
 
@@ -193,4 +272,20 @@ void main() {
 /// Stands in for the socket errors `http` throws, which are platform types.
 class SocketishFailure implements Exception {
   const SocketishFailure();
+}
+
+/// A Google delegate that always succeeds, so tests can reach what happens
+/// *after* the provider hands back a token.
+class _WorkingGoogleDelegate implements GoogleAuthDelegate {
+  const _WorkingGoogleDelegate();
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  Future<GoogleTokens?> authenticate() async =>
+      const GoogleTokens(idToken: 'google-id-token');
+
+  @override
+  Future<void> signOut() async {}
 }

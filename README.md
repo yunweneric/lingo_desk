@@ -1,17 +1,56 @@
-# LingoDesk
+<div align="center">
 
-**A desktop workspace for JSON localization files.**
+<img src="assets/brand/icons/macos_app_icon.png" width="108" alt="" />
 
-### 🌍 [**See LingoDesk &rarr;**](https://yunweneric.github.io/lingo_desk/)
+<h1 align="center">LingoDesk</h1>
+
+<p align="center"><strong>A desktop workspace for JSON localization files. Every locale in one grid.</strong></p>
+
+<p align="center">
+  Import a project folder &nbsp;·&nbsp; edit every language side by side &nbsp;·&nbsp; see what's missing
+  <br />
+  AI translation from Anthropic, OpenAI or Gemini &nbsp;·&nbsp; write valid nested JSON back out
+  <br />
+  local-first, no account &nbsp;·&nbsp; optional cloud sync &nbsp;·&nbsp; 18 interface languages
+</p>
+
+<p align="center"><a href="https://yunweneric.github.io/lingo_desk/"><img height="28" alt="Visit the landing page" src="https://img.shields.io/badge/Landing_page-yunweneric.github.io-2FA396?style=for-the-badge&labelColor=0E1B18" /></a>&nbsp;&nbsp;<a href="https://github.com/yunweneric/lingo_desk/releases/latest"><img height="28" alt="Download the latest release" src="https://img.shields.io/badge/Download-macOS,_Windows,_Android-0E1B18?style=for-the-badge&logoColor=white" /></a></p>
+
+<p align="center"><img height="20" alt="Flutter" src="https://img.shields.io/badge/Flutter-3.38-02569B?style=flat-square&logo=flutter&logoColor=white" />&nbsp;<img height="20" alt="Dart" src="https://img.shields.io/badge/Dart-3.10-0175C2?style=flat-square&logo=dart&logoColor=white" />&nbsp;<img height="20" alt="macOS, Windows, Linux, web and mobile" src="https://img.shields.io/badge/Desktop,_Web,_Mobile-0F766E?style=flat-square" />&nbsp;<a href="https://github.com/yunweneric/lingo_desk/releases/latest"><img height="20" alt="Latest release" src="https://img.shields.io/github/v/release/yunweneric/lingo_desk?style=flat-square&color=2FA396" /></a>&nbsp;<a href="LICENSE"><img height="20" alt="MIT" src="https://img.shields.io/github/license/yunweneric/lingo_desk?style=flat-square&color=2FA396" /></a></p>
+
+<br />
+
+<p align="center"><img src="screenshots/editor.png" width="900" alt="LingoDesk's translation editor: one row per key, one column per locale, with coverage per language above it" /></p>
+
+<br />
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/dashboard.png" alt="Dashboard: coverage per app and per target locale" /><p align="center"><sub><b>Dashboard</b> — coverage per app, and per target locale</sub></p></td>
+<td width="50%"><img src="screenshots/apps.png" alt="Apps: every project in the workspace with its locales" /><p align="center"><sub><b>Apps</b> — every project, its locales and its icon</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="screenshots/ai-providers.png" alt="AI providers: keys for Anthropic, OpenAI and Gemini" /><p align="center"><sub><b>AI providers</b> — keys in the system keychain, model per key</sub></p></td>
+<td width="50%"><img src="screenshots/appearance.png" alt="Appearance: theme mode and palette" /><p align="center"><sub><b>Appearance</b> — theme mode and palette</sub></p></td>
+</tr>
+</table>
+
+</div>
+
+<br />
 
 LingoDesk replaces the loop of opening `en.json`, `fr.json`, `es.json` side by
 side and hand-syncing keys between them. Point it at a project folder, edit
 every locale in one grid, let an AI fill the gaps, and write the files back
 where they came from.
 
+**[yunweneric.github.io/lingo_desk](https://yunweneric.github.io/lingo_desk/)** —
+the landing page, which is this repository compiled for the web from
+`lib/main_landing.dart`; see [Landing page](#landing-page).
+
 Built with **Flutter** — macOS, Windows, Linux, web and mobile from one
 codebase. Everything is stored on your machine; there is no backend and no
-account.
+account unless you opt into cloud sync.
 
 ---
 

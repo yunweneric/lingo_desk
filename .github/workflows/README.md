@@ -71,13 +71,15 @@ Builds the macOS `.dmg` and the Windows `.exe` installer, and publishes a GitHub
 | --- | --- | --- |
 | `prepare` | ubuntu | Resolves the Flutter SDK version from `.fvmrc` and the artifact version (tag name on tags, `pubspec` version + short SHA otherwise) |
 | `verify` | ubuntu | `pub get`, format check, `flutter analyze`, `flutter test` — gates both builds |
-| `build-macos` | macos | `flutter build macos --release`, packages the `.app` + `/Applications` symlink into a compressed DMG via `hdiutil` |
+| `build-macos` | macos | `flutter build macos --release`, packages the `.app` + `/Applications` symlink into a compressed DMG via `hdiutil`, and archives the `.app` itself with `ditto` for the in-app updater |
 | `build-windows` | windows | `flutter build windows --release`, compiles `windows/installer/lingo_desk.iss` with Inno Setup into a setup `.exe`, plus a portable `.zip` |
 | `release` | ubuntu | Tags only: downloads both artifacts and creates the GitHub Release |
 | `summary` | ubuntu | Writes a build summary to the run page |
 
 **Artifacts** (90 days retention):
-- `lingodesk-macos-dmg` — `LingoDesk-<version>-macos.dmg`
+- `lingodesk-macos` — `LingoDesk-<version>-macos.dmg` and `LingoDesk-<version>-macos.zip`
+  (the zip is the archive an installed copy downloads to update itself; `ditto`
+  is what preserves the framework symlinks a code signature seals)
 - `lingodesk-windows` — `LingoDesk-<version>-windows-setup.exe` and `LingoDesk-<version>-windows-portable.zip`
 
 **Cutting a release:**

@@ -20,3 +20,9 @@ Future<void> revealInFileManager(String path) async {
 /// Web never joins paths, but the signature has to exist for the
 /// conditional import to type-check.
 String pathSeparator() => '/';
+
+/// Web has no temp folder to unpack a download into.
+Future<String?> createTemporaryDirectory(String prefix) async => null;
+
+/// Nothing was written on web, so there is nothing to remove.
+Future<void> deletePath(String path) async {}

@@ -93,3 +93,41 @@ String _parentOf(String path) {
 /// The platform's path separator, used when joining a folder to a
 /// filename without pulling in a path package.
 String pathSeparator() => Platform.pathSeparator;
+
+/// Creates a fresh scratch directory under the system temp folder and
+/// returns its path.
+///
+/// A downloaded update is unpacked and checked by the platform before
+/// anything is installed, so it needs somewhere of its own that can be
+/// deleted wholesale afterwards.
+Future<String?> createTemporaryDirectory(String prefix) async {
+  try {
+    final directory = await Directory.systemTemp.createTemp(prefix);
+    return directory.path;
+  } on FileSystemException {
+    return null;
+  }
+}
+
+/// Removes [path], whether it is a file or a directory, and says nothing
+/// when there was nothing there.
+Future<void> deletePath(String path) async {
+  final directory = Directory(path);
+  if (directory.existsSync()) {
+    try {
+      await directory.delete(recursive: true);
+    } on FileSystemException {
+      // Best effort: a scratch folder that survives is litter, not a
+      // failure the user can do anything about.
+    }
+    return;
+  }
+  final file = File(path);
+  if (file.existsSync()) {
+    try {
+      await file.delete();
+    } on FileSystemException {
+      // As above.
+    }
+  }
+}

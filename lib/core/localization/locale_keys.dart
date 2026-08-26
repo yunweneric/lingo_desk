@@ -175,6 +175,46 @@ class LocaleKeys {
   static const String settingsUpdatesSubtitle = 'settings.updates.subtitle';
   static const String settingsUpdatesUnsigned = 'settings.updates.unsigned';
   static const String settingsUpdatesUpToDate = 'settings.updates.upToDate';
+  static const String settingsUpdatesAutoDetail = 'settings.updates.autoDetail';
+  static const String settingsUpdatesAutoTitle = 'settings.updates.autoTitle';
+  static const String settingsUpdatesCheckAgain = 'settings.updates.checkAgain';
+  static const String settingsUpdatesDownloadManual =
+      'settings.updates.downloadManual';
+  static const String settingsUpdatesErrorChecksum =
+      'settings.updates.errorChecksum';
+  static const String settingsUpdatesErrorGeneric =
+      'settings.updates.errorGeneric';
+  static const String settingsUpdatesErrorMissing =
+      'settings.updates.errorMissing';
+  static const String settingsUpdatesErrorMoved = 'settings.updates.errorMoved';
+  static const String settingsUpdatesErrorNotNewer =
+      'settings.updates.errorNotNewer';
+  static const String settingsUpdatesErrorNotOurApp =
+      'settings.updates.errorNotOurApp';
+  static const String settingsUpdatesErrorRejected =
+      'settings.updates.errorRejected';
+  static const String settingsUpdatesErrorRestart =
+      'settings.updates.errorRestart';
+  static const String settingsUpdatesErrorUnpack =
+      'settings.updates.errorUnpack';
+  static const String settingsUpdatesErrorUnwritable =
+      'settings.updates.errorUnwritable';
+  static const String settingsUpdatesInstall = 'settings.updates.install';
+  static const String settingsUpdatesInstalling = 'settings.updates.installing';
+  static const String settingsUpdatesLastChecked =
+      'settings.updates.lastChecked';
+  static const String settingsUpdatesManualOnly = 'settings.updates.manualOnly';
+  static const String settingsUpdatesNeverChecked =
+      'settings.updates.neverChecked';
+  static const String settingsUpdatesProgress = 'settings.updates.progress';
+  static const String settingsUpdatesReady = 'settings.updates.ready';
+  static const String settingsUpdatesSkip = 'settings.updates.skip';
+  static const String settingsUpdatesToastAction =
+      'settings.updates.toastAction';
+  static const String settingsUpdatesToastMessage =
+      'settings.updates.toastMessage';
+  static const String settingsUpdatesToastTitle = 'settings.updates.toastTitle';
+  static const String settingsUpdatesVerifying = 'settings.updates.verifying';
   static const String settingsSwatchActive = 'settings.appearance.swatchActive';
   static const String settingsSwatchBackground =
       'settings.appearance.swatchBackground';
@@ -340,8 +380,13 @@ class LocaleKeys {
   static const String errorsAuthEmailInUse = 'errors.auth.emailInUse';
   static const String errorsAuthEmailRequired = 'errors.auth.emailRequired';
   static const String errorsAuthGeneric = 'errors.auth.generic';
+  static const String errorsAuthGoogleAccountExists =
+      'errors.auth.googleAccountExists';
+  static const String errorsAuthGoogleAlreadyLinked =
+      'errors.auth.googleAlreadyLinked';
   static const String errorsAuthGoogleFailed = 'errors.auth.googleFailed';
   static const String errorsAuthGoogleNoToken = 'errors.auth.googleNoToken';
+  static const String errorsAuthGoogleRejected = 'errors.auth.googleRejected';
   static const String errorsAuthGoogleUnavailable =
       'errors.auth.googleUnavailable';
   static const String errorsAuthInvalidEmail = 'errors.auth.invalidEmail';

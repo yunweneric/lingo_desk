@@ -36,6 +36,17 @@ class StorageKeys {
   /// Target locales pre-selected when creating a new app.
   static const defaultTargetLanguages = 'lingo_desk_default_target_languages';
 
+  /// Whether the app may ask GitHub about newer releases on its own.
+  static const updateChecksEnabled = 'lingo_desk_update_checks_enabled';
+
+  /// When the last completed check finished, as epoch milliseconds, so a
+  /// launch-time check does not fire again on every window open.
+  static const lastUpdateCheckAt = 'lingo_desk_update_last_check_at';
+
+  /// A release tag the user has said they do not want, stored exactly as
+  /// GitHub published it.
+  static const skippedUpdateVersion = 'lingo_desk_update_skipped_version';
+
   /// AI translation keys. The metadata list (id, provider, label, model) is
   /// a plain preference; each secret lives in the platform keychain under
   /// [aiApiKey], addressed by the entry's id.

@@ -22,8 +22,8 @@ class SettingsPane extends StatelessWidget {
   const SettingsPane({
     super.key,
     required this.title,
-    required this.listenable,
     required this.builder,
+    this.listenable,
   });
 
   /// Last breadcrumb segment, and the name of the sidebar item that leads
@@ -31,9 +31,10 @@ class SettingsPane extends StatelessWidget {
   final String title;
 
   /// The controller(s) this pane reads; the body rebuilds when they
-  /// notify, since settings write straight through rather than round-trip
-  /// through a bloc.
-  final Listenable listenable;
+  /// notify, since most settings write straight through rather than
+  /// round-trip through a bloc. Null for a pane that watches a bloc of its
+  /// own and does its own rebuilding.
+  final Listenable? listenable;
 
   final WidgetBuilder builder;
 
@@ -62,33 +63,45 @@ class SettingsPane extends StatelessWidget {
             ),
             if (needsSwitcher) const SettingsPaneSwitcher(),
             Expanded(
-              child: ListenableBuilder(
-                listenable: listenable,
-                builder: (context, _) {
-                  return ResponsiveBuilder(
-                    builder: (context, size, constraints) {
-                      final horizontal = size.pagePadding;
-
-                      return SingleChildScrollView(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontal,
-                          20,
-                          horizontal,
-                          28,
-                        ),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: builder(context),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
+              child: _Body(listenable: listenable, builder: builder),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The scrolling body, wrapped in a [ListenableBuilder] only when the pane
+/// brought something to listen to.
+class _Body extends StatelessWidget {
+  const _Body({required this.listenable, required this.builder});
+
+  final Listenable? listenable;
+  final WidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final source = listenable;
+    if (source == null) {
+      return _scroller(context);
+    }
+    return ListenableBuilder(
+      listenable: source,
+      builder: (context, _) => _scroller(context),
+    );
+  }
+
+  Widget _scroller(BuildContext context) {
+    return ResponsiveBuilder(
+      builder: (context, size, constraints) {
+        final horizontal = size.pagePadding;
+
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(horizontal, 20, horizontal, 28),
+          child: SizedBox(width: double.infinity, child: builder(context)),
+        );
+      },
     );
   }
 }

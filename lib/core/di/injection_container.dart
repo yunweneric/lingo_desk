@@ -29,7 +29,6 @@ import '../preferences/app_preferences.dart';
 import '../preferences/app_settings_controller.dart';
 import '../preferences/auth_controller.dart';
 import '../sync/export.dart';
-import '../updates/update_controller.dart';
 import '../updates/update_service.dart';
 
 /// Global service locator instance
@@ -65,13 +64,11 @@ Future<void> init() async {
   getIt.registerLazySingleton<EntrySnapshotStore>(
     () => EntrySnapshotStoreImpl(preferences: getIt()),
   );
-  // One controller for the whole run: the update check is remembered so
-  // reopening the pane does not ask GitHub again.
+  // One service for the whole run; the bloc that drives it is owned by
+  // `LingoDeskApp`, which is what gives its periodic check a lifetime that
+  // ends when the app does.
   getIt.registerLazySingleton<UpdateService>(
-    () => UpdateService(client: getIt()),
-  );
-  getIt.registerLazySingleton<UpdateController>(
-    () => UpdateController(getIt()),
+    () => UpdateService(preferences: getIt(), httpClient: getIt()),
   );
   getIt.registerLazySingleton<AiCredentialStore>(
     () => AiCredentialStore(
