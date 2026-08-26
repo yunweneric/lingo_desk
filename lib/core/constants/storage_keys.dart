@@ -36,6 +36,11 @@ class StorageKeys {
   /// Target locales pre-selected when creating a new app.
   static const defaultTargetLanguages = 'lingo_desk_default_target_languages';
 
+  /// Whether the editor's language band is open. One flag for every app:
+  /// the choice is about how much of the window the band should take,
+  /// which does not change from one project to the next.
+  static const editorLanguagesExpanded = 'lingo_desk_editor_languages_open';
+
   /// Whether the app may ask GitHub about newer releases on its own.
   static const updateChecksEnabled = 'lingo_desk_update_checks_enabled';
 

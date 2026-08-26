@@ -7,6 +7,7 @@ import '../../features/app_management/presentation/pages/app_dashboard_page.dart
 import '../../features/app_management/presentation/pages/apps_page.dart';
 import '../../features/app_settings/presentation/pages/app_settings_page.dart';
 import '../../features/auth/presentation/pages/auth_page.dart';
+import '../../features/cloud_sync/presentation/pages/app_cloud_sync_page.dart';
 import '../../features/cloud_sync/presentation/pages/cloud_workspace_page.dart';
 import '../../features/file_upload/presentation/pages/file_upload_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -70,6 +71,10 @@ class AppRoutes {
   /// Review sheet for an app linked to a project folder: what changed on
   /// disk and in the app since the last sync.
   static String projectSync(String appId) => '/apps/$appId/sync';
+
+  /// One app's push/pull against the signed-in user's cloud workspace,
+  /// reached from the editor rather than from the workspace listing.
+  static String appCloudSync(String appId) => '/apps/$appId/cloud';
 }
 
 /// Builds the app's [GoRouter].
@@ -186,6 +191,13 @@ GoRouter buildAppRouter(AppSettingsController settings) {
             pageBuilder: (context, state) => _fadePage(
               state,
               ProjectSyncPage(appId: state.pathParameters['id']!),
+            ),
+          ),
+          GoRoute(
+            path: '/apps/:id/cloud',
+            pageBuilder: (context, state) => _fadePage(
+              state,
+              AppCloudSyncPage(appId: state.pathParameters['id']!),
             ),
           ),
           GoRoute(

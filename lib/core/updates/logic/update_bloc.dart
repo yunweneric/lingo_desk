@@ -208,10 +208,7 @@ class UpdateBloc extends Bloc<UpdateEvent, UpdateState> {
       // state it should leave behind is the offer to try again.
       emit(
         e.reason == 'cancelled'
-            ? state.copyWith(
-                status: UpdateStatus.available,
-                receivedBytes: 0,
-              )
+            ? state.copyWith(status: UpdateStatus.available, receivedBytes: 0)
             : state.copyWith(
                 status: UpdateStatus.failed,
                 errorCode: 'download_failed',

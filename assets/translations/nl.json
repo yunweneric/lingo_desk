@@ -146,6 +146,7 @@
       "colUpdated": "Bijgewerkt",
       "complete": "compleet",
       "hideLanguages": "Talen verbergen",
+      "inCloud": "In je cloudwerkruimte",
       "less": "Minder",
       "noMatches": "Geen app komt overeen met je zoekopdracht.",
       "searchSubtitle": "{matches} van {total} apps komen overeen met „{query}”",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "{count} wijzigingen toepassen",
+    "breadcrumb": "Cloud",
     "delete": "Uit de cloud verwijderen",
     "deleteBody": "De kopie in je cloudwerkruimte wordt verwijderd. De app op deze machine blijft ongemoeid.",
     "deleteTitle": "{name} uit de cloud verwijderen?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Cloudwerkruimte",
     "pull": "Ophalen uit de cloud",
+    "pullHint": "Leest de cloudkopie en toont elk verschil voordat hier iets wordt geschreven.",
     "pullNew": "Ophalen naar deze machine",
     "pulledNoneToast": "Niets opgehaald - je waarden zijn behouden.",
     "pulledToast": "{count} wijzigingen uit de cloud opgehaald.",
     "push": "Uploaden naar de cloud",
+    "pushHint": "Uploadt de sleutels en vertalingen van deze app en vervangt de kopie in je werkruimte.",
     "pushedAt": "Geüpload {time}",
     "pushedToast": "{name} geüpload naar je cloudwerkruimte.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Sleutels en waarden zoeken",
     "showInFolder": "In map tonen",
     "sourceText": "Brontekst",
+    "syncCloudHint": "Zet deze app in je werkruimte, of haal op wat daar al staat.",
+    "syncProject": "Projectmap",
     "title": "Editor",
     "translate": "Vertalen",
     "translateCount": {

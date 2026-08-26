@@ -33,9 +33,10 @@ class AuthController extends ChangeNotifier {
   /// Called with `await` during DI, so the sidebar and the account page
   /// never flash "signed out" before the persisted session loads.
   Future<void> load() async {
-    if (!CloudAvailability.isEnabled) {
-      return;
-    }
+    // No availability gate here on purpose. The data source already
+    // returns an inert stream and a no-op restore when no project is
+    // configured, so repeating the check would only make this class
+    // untestable without build-time defines.
     _subscription = _repository.authStateChanges().listen((user) {
       if (_user?.uid == user?.uid && _user?.email == user?.email) {
         return; // Nothing the UI would render differently.

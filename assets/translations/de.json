@@ -146,6 +146,7 @@
       "colUpdated": "Geändert",
       "complete": "vollständig",
       "hideLanguages": "Sprachen ausblenden",
+      "inCloud": "In deinem Cloud-Workspace",
       "less": "Weniger",
       "noMatches": "Keine App passt zu deiner Suche.",
       "searchSubtitle": "{matches} von {total} Apps passen zu „{query}“",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "{count} Änderungen anwenden",
+    "breadcrumb": "Cloud",
     "delete": "Aus der Cloud entfernen",
     "deleteBody": "Die Kopie in Ihrem Cloud-Bereich wird gelöscht. Die App auf diesem Rechner bleibt unberührt.",
     "deleteTitle": "{name} aus der Cloud entfernen?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Cloud-Bereich",
     "pull": "Aus der Cloud laden",
+    "pullHint": "Liest die Cloud-Kopie und zeigt jeden Unterschied, bevor hier etwas geschrieben wird.",
     "pullNew": "Auf diesen Rechner laden",
     "pulledNoneToast": "Nichts geladen - Ihre Werte wurden behalten.",
     "pulledToast": "{count} Änderungen aus der Cloud geladen.",
     "push": "In die Cloud hochladen",
+    "pushHint": "Lädt die Schlüssel und Übersetzungen dieser App hoch und ersetzt die Kopie in deinem Workspace.",
     "pushedAt": "Hochgeladen {time}",
     "pushedToast": "{name} in Ihren Cloud-Bereich hochgeladen.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Schlüssel und Werte durchsuchen",
     "showInFolder": "Im Ordner anzeigen",
     "sourceText": "Quelltext",
+    "syncCloudHint": "Lade diese App in deinen Workspace hoch oder hole, was dort schon liegt.",
+    "syncProject": "Projektordner",
     "title": "Editor",
     "translate": "Übersetzen",
     "translateCount": {

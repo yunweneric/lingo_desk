@@ -8,6 +8,7 @@ class AppOverview {
     required this.missingCount,
     required this.missingByLanguage,
     required this.lastActivity,
+    this.isInCloud = false,
   });
 
   final App app;
@@ -23,6 +24,15 @@ class AppOverview {
 
   /// Most recent of metadata update and translation edit.
   final DateTime lastActivity;
+
+  /// Whether this machine has ever exchanged the app with the signed-in
+  /// user's Firebase workspace — i.e. a cloud copy exists.
+  ///
+  /// Read from the local cloud baseline rather than from Firestore, so
+  /// the dashboard can mark synced apps offline and without a round trip
+  /// per row. It goes false again when the cloud copy is deleted, which
+  /// is what clears that baseline.
+  final bool isInCloud;
 
   /// Total target cells (keys x target languages).
   int get totalCells => keyCount * app.targetLanguages.length;

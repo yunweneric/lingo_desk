@@ -150,6 +150,7 @@
       "colUpdated": "Změněno",
       "complete": "hotovo",
       "hideLanguages": "Skrýt jazyky",
+      "inCloud": "Ve vašem cloudovém pracovním prostoru",
       "less": "Méně",
       "noMatches": "Vašemu hledání neodpovídá žádná aplikace.",
       "searchSubtitle": "{matches} z {total} aplikací odpovídá „{query}“",
@@ -188,6 +189,7 @@
   },
   "cloud": {
     "apply": "Použít {count} změn",
+    "breadcrumb": "Cloud",
     "delete": "Odebrat z cloudu",
     "deleteBody": "Kopie ve vašem cloudovém prostoru bude smazána. Aplikace na tomto počítači zůstane nedotčena.",
     "deleteTitle": "Odebrat {name} z cloudu?",
@@ -206,10 +208,12 @@
     },
     "menuEntry": "Cloudový prostor",
     "pull": "Stáhnout z cloudu",
+    "pullHint": "Načte kopii z cloudu a před jakýmkoli zápisem ukáže každý rozdíl.",
     "pullNew": "Stáhnout do tohoto počítače",
     "pulledNoneToast": "Nic nestaženo - vaše hodnoty byly zachovány.",
     "pulledToast": "Staženo {count} změn z cloudu.",
     "push": "Odeslat do cloudu",
+    "pushHint": "Nahraje klíče a překlady této aplikace a nahradí kopii ve vašem pracovním prostoru.",
     "pushedAt": "Odesláno {time}",
     "pushedToast": "{name} odesláno do vašeho cloudového prostoru.",
     "remoteOnly": {
@@ -438,6 +442,8 @@
     "searchHint": "Hledat klíče a hodnoty",
     "showInFolder": "Zobrazit ve složce",
     "sourceText": "Zdrojový text",
+    "syncCloudHint": "Nahrajte tuto aplikaci do svého pracovního prostoru nebo stáhněte, co tam už je.",
+    "syncProject": "Složka projektu",
     "title": "Editor",
     "translate": "Přeložit",
     "translateCount": {

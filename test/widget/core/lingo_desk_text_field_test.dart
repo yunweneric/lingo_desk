@@ -74,14 +74,14 @@ void main() {
       final fields = tester.widgetList<TextField>(find.byType(TextField));
       expect(
         fields.map((f) => f.controller?.text),
-        [null, 'AAA', 'BBB'],
+        // The revealed field has no caller controller, so it gets its own
+        // empty one; A and B must still be themselves.
+        ['', 'AAA', 'BBB'],
         reason: 'the revealed field owns its own, then A then B',
       );
     });
 
-    testWidgets('swapping the controller outright is honoured', (
-      tester,
-    ) async {
+    testWidgets('swapping the controller outright is honoured', (tester) async {
       final first = TextEditingController(text: 'first');
       final second = TextEditingController(text: 'second');
 
@@ -101,9 +101,7 @@ void main() {
   });
 
   group('ownership', () {
-    testWidgets('a caller-owned controller outlives the field', (
-      tester,
-    ) async {
+    testWidgets('a caller-owned controller outlives the field', (tester) async {
       // Disposing a controller the caller still holds would throw the next
       // time they touched it.
       final controller = TextEditingController(text: 'kept');

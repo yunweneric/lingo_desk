@@ -146,6 +146,7 @@
       "colUpdated": "Mise à jour",
       "complete": "terminés",
       "hideLanguages": "Masquer les langues",
+      "inCloud": "Dans votre espace de travail cloud",
       "less": "Moins",
       "noMatches": "Aucune application ne correspond à votre recherche.",
       "searchSubtitle": "{matches} application(s) sur {total} correspondent à « {query} »",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "Appliquer {count} modifications",
+    "breadcrumb": "Cloud",
     "delete": "Retirer du cloud",
     "deleteBody": "La copie dans votre espace cloud est supprimée. L'application sur cette machine n'est pas touchée.",
     "deleteTitle": "Retirer {name} du cloud ?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Espace cloud",
     "pull": "Récupérer du cloud",
+    "pullHint": "Lit la copie cloud et montre chaque différence avant d'écrire quoi que ce soit ici.",
     "pullNew": "Récupérer sur cette machine",
     "pulledNoneToast": "Rien récupéré - vos valeurs ont été conservées.",
     "pulledToast": "{count} modifications récupérées du cloud.",
     "push": "Envoyer vers le cloud",
+    "pushHint": "Envoie les clés et traductions de cette app en remplaçant la copie de votre espace de travail.",
     "pushedAt": "Envoyé {time}",
     "pushedToast": "{name} envoyé vers votre espace cloud.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Rechercher clés et valeurs",
     "showInFolder": "Afficher dans le dossier",
     "sourceText": "Texte source",
+    "syncCloudHint": "Envoyez cette app vers votre espace de travail, ou récupérez ce qui s'y trouve.",
+    "syncProject": "Dossier du projet",
     "title": "Éditeur",
     "translate": "Traduire",
     "translateCount": {

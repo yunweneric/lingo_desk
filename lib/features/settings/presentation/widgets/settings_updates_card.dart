@@ -290,10 +290,8 @@ class _ReleaseBlock extends StatelessWidget {
     // opposed to a file the user opens. Both halves matter: a read-only
     // install location rules it out, and so does a release that published
     // no archive to swap in.
-    final swapsItself = state.canInstallInPlace && identical(
-      asset,
-      release.installable,
-    );
+    final swapsItself =
+        state.canInstallInPlace && identical(asset, release.installable);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

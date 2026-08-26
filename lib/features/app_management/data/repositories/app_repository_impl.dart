@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
+import '../../../../core/sync/export.dart';
 import '../../domain/entities/app.dart';
 import '../../domain/entities/app_overview.dart';
 import '../../domain/repositories/app_repository.dart';
@@ -10,9 +11,16 @@ import '../models/app_model.dart';
 import '../../../../core/localization/export.dart';
 
 class AppRepositoryImpl implements AppRepository {
-  const AppRepositoryImpl({required this.localDataSource});
+  const AppRepositoryImpl({
+    required this.localDataSource,
+    required this.snapshotStore,
+  });
 
   final AppLocalDataSource localDataSource;
+
+  /// Consulted only for the presence of a cloud baseline, which is what
+  /// tells the dashboard an app has a copy in the workspace.
+  final EntrySnapshotStore snapshotStore;
 
   @override
   Future<Either<Failure, List<App>>> getApps() async {
@@ -35,7 +43,8 @@ class AppRepositoryImpl implements AppRepository {
       for (final json in appsJson) {
         final app = AppModel.fromJson(json);
         final blob = await localDataSource.getTranslationBlob(app.id);
-        overviews.add(_buildOverview(app, blob));
+        final isInCloud = await snapshotStore.has(app.id, SnapshotSource.cloud);
+        overviews.add(_buildOverview(app, blob, isInCloud: isInCloud));
       }
       overviews.sort((a, b) => b.lastActivity.compareTo(a.lastActivity));
       return Right(overviews);
@@ -99,7 +108,11 @@ class AppRepositoryImpl implements AppRepository {
     }
   }
 
-  AppOverview _buildOverview(App app, Map<String, dynamic>? blob) {
+  AppOverview _buildOverview(
+    App app,
+    Map<String, dynamic>? blob, {
+    required bool isInCloud,
+  }) {
     final entries = blob == null
         ? const <String, dynamic>{}
         : Map<String, dynamic>.from(blob['entries'] as Map? ?? {});
@@ -138,6 +151,7 @@ class AppRepositoryImpl implements AppRepository {
       missingCount: missingCount,
       missingByLanguage: missingByLanguage,
       lastActivity: lastActivity,
+      isInCloud: isInCloud,
     );
   }
 }

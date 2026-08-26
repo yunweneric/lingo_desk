@@ -78,6 +78,15 @@ class AppPreferences {
   /// On by default. An app that quietly rots is worse for the user than one
   /// request a day they can turn off in a single switch, and the Updates
   /// pane says exactly what the request sends.
+  /// Null until the user has opened or closed the band themselves, so the
+  /// first visit can pick a default from how many languages there are.
+  bool? get editorLanguagesExpanded =>
+      _preferences.getBool(StorageKeys.editorLanguagesExpanded);
+
+  Future<void> setEditorLanguagesExpanded(bool expanded) {
+    return _preferences.setBool(StorageKeys.editorLanguagesExpanded, expanded);
+  }
+
   bool get updateChecksEnabled =>
       _preferences.getBool(StorageKeys.updateChecksEnabled) ?? true;
 

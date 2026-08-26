@@ -146,6 +146,7 @@
       "colUpdated": "Updated",
       "complete": "complete",
       "hideLanguages": "Hide languages",
+      "inCloud": "In your cloud workspace",
       "less": "Less",
       "noMatches": "No apps match your search.",
       "searchSubtitle": "{matches} of {total} apps match \"{query}\"",
@@ -185,6 +186,7 @@
   },
   "cloud": {
     "apply": "Apply {count} changes",
+    "breadcrumb": "Cloud",
     "delete": "Remove from cloud",
     "deleteBody": "The copy in your cloud workspace is deleted. The app on this machine is untouched.",
     "deleteTitle": "Remove {name} from the cloud?",
@@ -203,10 +205,12 @@
     },
     "menuEntry": "Cloud workspace",
     "pull": "Pull from cloud",
+    "pullHint": "Reads the cloud copy and shows every difference before anything is written here.",
     "pullNew": "Pull to this machine",
     "pulledNoneToast": "Nothing pulled - your values were kept.",
     "pulledToast": "Pulled {count} changes from the cloud.",
     "push": "Push to cloud",
+    "pushHint": "Uploads this app's keys and translations, replacing the copy in your workspace.",
     "pushedAt": "Pushed {time}",
     "pushedToast": "Pushed {name} to your cloud workspace.",
     "remoteOnly": {
@@ -411,6 +415,8 @@
     "searchHint": "Search keys and values",
     "showInFolder": "Show in folder",
     "sourceText": "Source text",
+    "syncCloudHint": "Push this app to your workspace, or pull what is already there.",
+    "syncProject": "Project folder",
     "title": "Editor",
     "translate": "Translate",
     "translateCount": {
@@ -602,7 +608,8 @@
     "hero": {
       "body": "LingoDesk turns a folder of en.json, fr.json and es.json into one workspace: every key a row, every language a column, every missing string impossible to miss.",
       "pill": "Open source · MIT · No account, no backend",
-      "title": "Translate every locale\nfrom one clean desk."
+      "title": "Translate every locale\nfrom one clean desk.",
+      "dummy": "Testing sync"
     },
     "localeStrip": "20 locales built in · add any other in settings",
     "nav": {

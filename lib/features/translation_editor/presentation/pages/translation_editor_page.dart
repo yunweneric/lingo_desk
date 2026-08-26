@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/preferences/ai_settings_controller.dart';
+import '../../../../core/preferences/auth_controller.dart';
 import '../../../../core/responsive/breakpoints.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/lingo_desk_motion.dart';
@@ -58,6 +59,10 @@ class _EditorView extends StatefulWidget {
 
 class _EditorViewState extends State<_EditorView> {
   final _searchController = TextEditingController();
+
+  /// Watched rather than read once: signing in on another page has to
+  /// make the cloud action appear when the editor comes back into view.
+  final _auth = getIt<AuthController>();
 
   @override
   void dispose() {
@@ -240,22 +245,26 @@ class _EditorViewState extends State<_EditorView> {
       );
     }
 
-    // One bar over the grid: what is in it, what of it is shown, and the
-    // way to add to it — pinned right, the only action among readouts.
+    // One bar over the grid: how to find a row, how to narrow the rows,
+    // and the way to add one — pinned right, the only action among
+    // controls. The key, missing and language totals used to sit here
+    // too; they are facts about the app rather than controls for the
+    // grid, and they now live in the language band above.
     return Row(
       children: [
+        // Left-anchored and capped: a search field stretched across a
+        // wide window is all target and no shape.
         Expanded(
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              ..._summaryTiles(state),
-              SizedBox(width: 260, child: search),
-              missingOnly,
-            ],
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: search,
+            ),
           ),
         ),
+        const SizedBox(width: 10),
+        missingOnly,
         const SizedBox(width: 10),
         addKey,
       ],
@@ -274,16 +283,29 @@ class _EditorViewState extends State<_EditorView> {
         compact: compact,
         onPressed: () => _openAppSettings(context, state),
       ),
-      // Reconciling with the source folder only makes sense for an app
-      // that came from one; hand-built apps have nothing to compare to.
-      if (state.app.hasProject)
-        EditorHeaderAction(
-          icon: HugeIcons.strokeRoundedRefresh,
-          label: LocaleKeys.syncBreadcrumb.tr(),
+      // Both ways an app is reconciled with something outside it — the
+      // folder it came from and the workspace it is pushed to — behind
+      // one control. Two more named buttons would not fit the band, and
+      // "sync" is one idea to the person pressing it either way.
+      //
+      // Rebuilt on the account rather than read once: signing in on
+      // another page has to make the cloud destination appear.
+      ListenableBuilder(
+        listenable: _auth,
+        builder: (context, _) => _SyncButton(
+          state: state,
           compact: compact,
-          tooltip: LocaleKeys.syncAction.tr(),
-          onPressed: () => _openProjectSync(context, state),
+          // Reconciling with the source folder only makes sense for an
+          // app that came from one; hand-built apps have nothing to
+          // compare to. Cloud needs a configured project and an account.
+          destinations: [
+            if (state.app.hasProject) _SyncDestination.project,
+            if (_auth.isCloudAvailable && _auth.isSignedIn)
+              _SyncDestination.cloud,
+          ],
+          onSelected: _openSync,
         ),
+      ),
       EditorHeaderAction(
         icon: HugeIcons.strokeRoundedSearchReplace,
         label: LocaleKeys.editorFindReplace.tr(),
@@ -366,14 +388,18 @@ class _EditorViewState extends State<_EditorView> {
     );
   }
 
-  /// Opens the sync review, then reloads so pulled values show up in the
-  /// grid on return.
-  Future<void> _openProjectSync(
+  /// Opens one of the two sync reviews, then reloads so values pulled
+  /// from either side show up in the grid on return.
+  Future<void> _openSync(
     BuildContext context,
     TranslationEditorLoaded state,
+    _SyncDestination destination,
   ) async {
     final bloc = context.read<TranslationEditorBloc>();
-    await context.push(AppRoutes.projectSync(state.app.id));
+    await context.push(switch (destination) {
+      _SyncDestination.project => AppRoutes.projectSync(state.app.id),
+      _SyncDestination.cloud => AppRoutes.appCloudSync(state.app.id),
+    });
     bloc.add(LoadEditorEvent(widget.appId));
   }
 
@@ -454,6 +480,105 @@ class _EditorViewState extends State<_EditorView> {
       _ExportDestination.project => ExportToProjectEvent(languages),
       _ExportDestination.folder => ExportToFolderEvent(languages),
     });
+  }
+}
+
+/// What an app can be reconciled against.
+enum _SyncDestination { project, cloud }
+
+/// The editor's single sync trigger.
+///
+/// One destination makes it a plain button that goes straight there —
+/// a menu of one is a click spent on nothing. Two makes it a menu, so
+/// the band carries one control rather than two.
+class _SyncButton extends StatelessWidget {
+  const _SyncButton({
+    required this.state,
+    required this.destinations,
+    required this.onSelected,
+    required this.compact,
+  });
+
+  final TranslationEditorLoaded state;
+  final List<_SyncDestination> destinations;
+  final bool compact;
+  final void Function(
+    BuildContext context,
+    TranslationEditorLoaded state,
+    _SyncDestination destination,
+  )
+  onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    if (destinations.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    if (destinations.length == 1) {
+      final only = destinations.first;
+      return EditorHeaderAction(
+        icon: _iconFor(only),
+        label: _labelFor(only),
+        compact: compact,
+        tooltip: _tooltipFor(only),
+        onPressed: () => onSelected(context, state, only),
+      );
+    }
+
+    return LingoDeskMenuButton<_SyncDestination>(
+      tooltip: LocaleKeys.syncBreadcrumb.tr(),
+      menuWidth: 300,
+      onSelected: (destination) => onSelected(context, state, destination),
+      items: [
+        LingoDeskMenuItem(
+          value: _SyncDestination.project,
+          label: LocaleKeys.editorSyncProject.tr(),
+          icon: HugeIcons.strokeRoundedFolderSync,
+          // The folder is the reassurance: this is the side that reads
+          // files the user has open somewhere else.
+          description: state.app.projectPath,
+        ),
+        LingoDeskMenuItem(
+          value: _SyncDestination.cloud,
+          label: LocaleKeys.cloudMenuEntry.tr(),
+          icon: HugeIcons.strokeRoundedCloud,
+          description: LocaleKeys.editorSyncCloudHint.tr(),
+        ),
+      ],
+      // The menu owns the tap, so the button is here for its looks only.
+      child: IgnorePointer(
+        child: EditorHeaderAction(
+          icon: HugeIcons.strokeRoundedRefresh,
+          label: LocaleKeys.syncBreadcrumb.tr(),
+          // The menu trigger above already carries the tooltip.
+          tooltip: '',
+          compact: compact,
+          onPressed: () {},
+        ),
+      ),
+    );
+  }
+
+  List<List<dynamic>> _iconFor(_SyncDestination destination) {
+    return switch (destination) {
+      _SyncDestination.project => HugeIcons.strokeRoundedRefresh,
+      _SyncDestination.cloud => HugeIcons.strokeRoundedCloud,
+    };
+  }
+
+  String _labelFor(_SyncDestination destination) {
+    return switch (destination) {
+      _SyncDestination.project => LocaleKeys.syncBreadcrumb.tr(),
+      _SyncDestination.cloud => LocaleKeys.cloudBreadcrumb.tr(),
+    };
+  }
+
+  String _tooltipFor(_SyncDestination destination) {
+    return switch (destination) {
+      _SyncDestination.project => LocaleKeys.syncAction.tr(),
+      _SyncDestination.cloud => LocaleKeys.cloudTitle.tr(),
+    };
   }
 }
 
@@ -675,34 +800,6 @@ class _EditorChrome extends StatelessWidget {
 /// height a themed button already has, so the readouts, the field and
 /// the chip line up with it rather than each finding its own.
 const double _barHeight = 48;
-
-/// The totals the old header subtitle used to carry.
-///
-/// Spread into the toolbar rather than grouped in a widget of their own,
-/// so on a narrow pane a single tile drops to the next line instead of
-/// all three moving together.
-List<Widget> _summaryTiles(TranslationEditorLoaded state) {
-  return [
-    WorkspaceMetaTile(
-      label: LocaleKeys.dashboardStatKeys.tr(),
-      value: '${state.entries.length}',
-      icon: HugeIcons.strokeRoundedKey01,
-      height: _barHeight,
-    ),
-    WorkspaceMetaTile(
-      label: LocaleKeys.dashboardMetricMissing.tr(),
-      value: '${state.totalMissing}',
-      icon: HugeIcons.strokeRoundedAlertCircle,
-      height: _barHeight,
-    ),
-    WorkspaceMetaTile(
-      label: LocaleKeys.appsTableColLanguages.tr(),
-      value: '${state.app.allLanguages.length}',
-      icon: HugeIcons.strokeRoundedLanguageSquare,
-      height: _barHeight,
-    ),
-  ];
-}
 
 /// Live progress for the running AI pass.
 ///

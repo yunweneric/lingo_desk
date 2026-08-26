@@ -63,6 +63,18 @@ const double _expanderColumn = 30;
 /// Gutter the trailing row menu sits in, reserved in the header too.
 const double _rowMenuWidth = 32;
 
+/// Breathing room between two columns, in the header and in every row.
+///
+/// Without it a full progress bar runs straight into its percentage and
+/// the percentage into the status pill, and the eye reads three columns
+/// as one block.
+const double _columnGap = 16;
+
+/// Gaps a row actually contains: one between each pair of the six
+/// flexible columns. Subtracted from the row width before the flexes are
+/// applied so the languages measurement below stays honest.
+const int _columnGaps = 5;
+
 /// Every app with its file counters, coverage and status.
 class AppsTable extends StatelessWidget {
   const AppsTable({super.key, required this.state});
@@ -87,7 +99,11 @@ class AppsTable extends StatelessWidget {
         // the surface border, the row padding, the leading expander and
         // the trailing menu.
         final rowWidth =
-            constraints.maxWidth - 42 - _expanderColumn - _rowMenuWidth;
+            constraints.maxWidth -
+            42 -
+            _expanderColumn -
+            _rowMenuWidth -
+            _columnGap * _columnGaps;
         final languagesWidth = rowWidth * 3 / 16;
         // Language codes are two letters, so one measurement covers every
         // badge; the chip is reserved at its widest label.
@@ -204,26 +220,31 @@ class _TableHeader extends StatelessWidget {
         children: [
           const SizedBox(width: _expanderColumn),
           _HeaderCell(LocaleKeys.appsTableColApp.tr(), flex: 4, tokens: tokens),
+          const SizedBox(width: _columnGap),
           _HeaderCell(
             LocaleKeys.appsTableColLanguages.tr(),
             flex: 3,
             tokens: tokens,
           ),
+          const SizedBox(width: _columnGap),
           _HeaderCell(
             LocaleKeys.appsTableColFiles.tr(),
             flex: 2,
             tokens: tokens,
           ),
+          const SizedBox(width: _columnGap),
           _HeaderCell(
             LocaleKeys.appsTableColProgress.tr(),
             flex: 3,
             tokens: tokens,
           ),
+          const SizedBox(width: _columnGap),
           _HeaderCell(
             LocaleKeys.appsTableColStatus.tr(),
             flex: 2,
             tokens: tokens,
           ),
+          const SizedBox(width: _columnGap),
           _HeaderCell(
             LocaleKeys.appsTableColUpdated.tr(),
             flex: 2,
@@ -379,11 +400,23 @@ class _AppRowState extends State<_AppRow> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  app.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.labelLarge,
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        app.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.labelLarge,
+                                      ),
+                                    ),
+                                    if (overview.isInCloud) ...[
+                                      const SizedBox(width: 6),
+                                      _CloudMark(tokens: tokens),
+                                    ],
+                                  ],
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
@@ -402,6 +435,7 @@ class _AppRowState extends State<_AppRow> {
                         ],
                       ),
                     ),
+                    const SizedBox(width: _columnGap),
                     Expanded(
                       flex: 3,
                       child: Row(
@@ -430,6 +464,7 @@ class _AppRowState extends State<_AppRow> {
                         ],
                       ),
                     ),
+                    const SizedBox(width: _columnGap),
                     Expanded(
                       flex: 2,
                       child: Column(
@@ -451,6 +486,7 @@ class _AppRowState extends State<_AppRow> {
                         ],
                       ),
                     ),
+                    const SizedBox(width: _columnGap),
                     Expanded(
                       flex: 3,
                       child: WorkspaceProgressBar(
@@ -459,6 +495,7 @@ class _AppRowState extends State<_AppRow> {
                         showPercentage: true,
                       ),
                     ),
+                    const SizedBox(width: _columnGap),
                     Expanded(
                       flex: 2,
                       child: Align(
@@ -469,6 +506,7 @@ class _AppRowState extends State<_AppRow> {
                         ),
                       ),
                     ),
+                    const SizedBox(width: _columnGap),
                     Expanded(
                       flex: 2,
                       child: Text(
@@ -547,11 +585,21 @@ class _AppCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        app.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelLarge,
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              app.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ),
+                          if (overview.isInCloud) ...[
+                            const SizedBox(width: 6),
+                            _CloudMark(tokens: tokens),
+                          ],
+                        ],
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -609,6 +657,30 @@ class _AppCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The cloud beside an app's name: this app has a copy in the signed-in
+/// user's Firebase workspace.
+///
+/// Deliberately quiet — an icon in the accent rather than another pill.
+/// The row already carries two pills, and syncing is a property of the
+/// app, not a fourth status to scan.
+class _CloudMark extends StatelessWidget {
+  const _CloudMark({required this.tokens});
+
+  final LingoDeskTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: LocaleKeys.appsTableInCloud.tr(),
+      child: LingoDeskIcon(
+        HugeIcons.strokeRoundedCloud,
+        size: 15,
+        color: tokens.accent,
       ),
     );
   }

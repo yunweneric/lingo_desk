@@ -146,6 +146,7 @@
       "colUpdated": "Güncellendi",
       "complete": "tamam",
       "hideLanguages": "Dilleri gizle",
+      "inCloud": "Bulut çalışma alanınızda",
       "less": "Daha az",
       "noMatches": "Aramanızla eşleşen uygulama yok.",
       "searchSubtitle": "{total} uygulamadan {matches} tanesi “{query}” ile eşleşiyor",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "{count} değişikliği uygula",
+    "breadcrumb": "Bulut",
     "delete": "Buluttan kaldır",
     "deleteBody": "Bulut çalışma alanınızdaki kopya silinir. Bu makinedeki uygulamaya dokunulmaz.",
     "deleteTitle": "{name} buluttan kaldırılsın mı?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Bulut çalışma alanı",
     "pull": "Buluttan indir",
+    "pullHint": "Bulut kopyasını okur ve buraya bir şey yazılmadan önce tüm farkları gösterir.",
     "pullNew": "Bu makineye indir",
     "pulledNoneToast": "Hiçbir şey indirilmedi - değerleriniz korundu.",
     "pulledToast": "Buluttan {count} değişiklik indirildi.",
     "push": "Buluta gönder",
+    "pushHint": "Bu uygulamanın anahtarlarını ve çevirilerini yükler, çalışma alanınızdaki kopyanın yerine geçer.",
     "pushedAt": "{time} gönderildi",
     "pushedToast": "{name} bulut çalışma alanınıza gönderildi.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Anahtar ve değerlerde ara",
     "showInFolder": "Klasörde göster",
     "sourceText": "Kaynak metin",
+    "syncCloudHint": "Bu uygulamayı çalışma alanınıza gönderin ya da oradakini alın.",
+    "syncProject": "Proje klasörü",
     "title": "Düzenleyici",
     "translate": "Çevir",
     "translateCount": {

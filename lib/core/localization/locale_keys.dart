@@ -93,6 +93,7 @@ class LocaleKeys {
   static const String appsTableColUpdated = 'apps.table.colUpdated';
   static const String appsTableComplete = 'apps.table.complete';
   static const String appsTableHideLanguages = 'apps.table.hideLanguages';
+  static const String appsTableInCloud = 'apps.table.inCloud';
   static const String appsTableLess = 'apps.table.less';
   static const String appsTableNoMatches = 'apps.table.noMatches';
   static const String appsTableSearchSubtitle = 'apps.table.searchSubtitle';
@@ -588,6 +589,8 @@ class LocaleKeys {
   static const String editorReplacedNone = 'editor.replacedNone';
   static const String editorReplacedToast = 'editor.replacedToast';
   static const String editorSearchHint = 'editor.searchHint';
+  static const String editorSyncCloudHint = 'editor.syncCloudHint';
+  static const String editorSyncProject = 'editor.syncProject';
   static const String editorShowInFolder = 'editor.showInFolder';
   static const String editorSourceText = 'editor.sourceText';
   static const String editorTitle = 'editor.title';
@@ -814,6 +817,7 @@ class LocaleKeys {
 
   // ---- cloud ----
   static const String cloudApply = 'cloud.apply';
+  static const String cloudBreadcrumb = 'cloud.breadcrumb';
   static const String cloudDelete = 'cloud.delete';
   static const String cloudDeleteBody = 'cloud.deleteBody';
   static const String cloudDeleteTitle = 'cloud.deleteTitle';
@@ -826,10 +830,12 @@ class LocaleKeys {
   static const String cloudLocalOnlyTitle = 'cloud.localOnly.title';
   static const String cloudMenuEntry = 'cloud.menuEntry';
   static const String cloudPull = 'cloud.pull';
+  static const String cloudPullHint = 'cloud.pullHint';
   static const String cloudPullNew = 'cloud.pullNew';
   static const String cloudPulledNoneToast = 'cloud.pulledNoneToast';
   static const String cloudPulledToast = 'cloud.pulledToast';
   static const String cloudPush = 'cloud.push';
+  static const String cloudPushHint = 'cloud.pushHint';
   static const String cloudPushedAt = 'cloud.pushedAt';
   static const String cloudPushedToast = 'cloud.pushedToast';
   static const String cloudRemoteOnlyBody = 'cloud.remoteOnly.body';

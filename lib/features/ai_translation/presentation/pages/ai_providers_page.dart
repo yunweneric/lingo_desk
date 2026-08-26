@@ -4,14 +4,11 @@ import 'package:hugeicons/hugeicons.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/preferences/ai_credential_store.dart';
 import '../../../../core/preferences/ai_settings_controller.dart';
-import '../../../../core/responsive/breakpoints.dart';
 import '../../../../core/theme/lingo_desk_theme.dart';
 import '../../../../core/theme/lingo_desk_tokens.dart';
 import '../../../../core/widgets/lingo_desk_animations.dart';
 import '../../../../core/widgets/lingo_desk_icon.dart';
 import '../../../../core/widgets/lingo_desk_toast.dart';
-import '../../../../core/widgets/app_shell_scope.dart';
-import '../../../../core/widgets/workspace_page_header.dart';
 import '../../../settings/presentation/pages/settings_pane.dart';
 import '../../../../core/widgets/workspace_scaffold.dart';
 import '../../domain/entities/ai_key.dart';
@@ -186,76 +183,40 @@ class _AiProvidersPageState extends State<AiProvidersPage> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = LingoDeskTokens.of(context);
-
-    return ColoredBox(
-      color: tokens.background,
-      child: SafeArea(
-        child: ListenableBuilder(
-          listenable: _settings,
-          builder: (context, _) {
-            return Column(
-              children: [
-                WorkspacePageHeader(
-                  breadcrumb: [
-                    Crumb.workspace,
-                    Crumb(LocaleKeys.navSettings.tr()),
-                    Crumb(LocaleKeys.navAiProviders.tr()),
-                  ],
-                  actions: [
-                    FilledButton.icon(
-                      onPressed: _addKey,
-                      icon: const LingoDeskIcon(
-                        HugeIcons.strokeRoundedAdd01,
-                        color: Colors.white,
-                        size: 17,
-                      ),
-                      label: Text(LocaleKeys.aiAddKey.tr()),
-                    ),
-                  ],
-                ),
-                // This screen belongs to the settings group, so on a phone
-                // it carries the same pane switcher its siblings do.
-                if (AppShellScope.maybeOf(context)?.sizeClass.isCompact ??
-                    false)
-                  const SettingsPaneSwitcher(),
-                Expanded(
-                  child: ResponsiveBuilder(
-                    builder: (context, size, constraints) {
-                      final horizontal = size.pagePadding;
-
-                      return SingleChildScrollView(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontal,
-                          20,
-                          horizontal,
-                          28,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            FadeSlideIn(child: _Summary(settings: _settings)),
-                            const SizedBox(height: 16),
-                            FadeSlideIn.staggered(
-                              index: 1,
-                              child: AiKeysTable(
-                                settings: _settings,
-                                testingKeyId: _testingKeyId,
-                                onAction: _handleAction,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            _StorageNote(store: _store),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            );
-          },
+    // Built on the shared settings chassis rather than its own chrome.
+    // Rolling its own meant this pane dropped the settings navigation the
+    // moment you arrived — the one screen in the group you cannot get out
+    // of without the sidebar.
+    return SettingsPane(
+      title: LocaleKeys.navAiProviders.tr(),
+      listenable: _settings,
+      actions: [
+        FilledButton.icon(
+          onPressed: _addKey,
+          icon: const LingoDeskIcon(
+            HugeIcons.strokeRoundedAdd01,
+            color: Colors.white,
+            size: 17,
+          ),
+          label: Text(LocaleKeys.aiAddKey.tr()),
         ),
+      ],
+      builder: (context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FadeSlideIn(child: _Summary(settings: _settings)),
+          const SizedBox(height: 16),
+          FadeSlideIn.staggered(
+            index: 1,
+            child: AiKeysTable(
+              settings: _settings,
+              testingKeyId: _testingKeyId,
+              onAction: _handleAction,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _StorageNote(store: _store),
+        ],
       ),
     );
   }

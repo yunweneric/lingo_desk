@@ -8,7 +8,6 @@ import '../../../../core/theme/lingo_desk_motion.dart';
 import '../../../../core/theme/lingo_desk_theme.dart';
 import '../../../../core/theme/lingo_desk_tokens.dart';
 import '../../../../core/widgets/app_shell.dart';
-import '../../../../core/widgets/app_shell_scope.dart';
 import '../../../../core/widgets/lingo_desk_icon.dart';
 import '../../../../core/widgets/workspace_page_header.dart';
 import '../../../../core/localization/export.dart';
@@ -24,6 +23,7 @@ class SettingsPane extends StatelessWidget {
     required this.title,
     required this.builder,
     this.listenable,
+    this.actions = const [],
   });
 
   /// Last breadcrumb segment, and the name of the sidebar item that leads
@@ -36,18 +36,15 @@ class SettingsPane extends StatelessWidget {
   /// own and does its own rebuilding.
   final Listenable? listenable;
 
+  /// Buttons for the header band, for a pane that has an action of its
+  /// own — adding an API key, say. Most panes have none.
+  final List<Widget> actions;
+
   final WidgetBuilder builder;
 
   @override
   Widget build(BuildContext context) {
     final tokens = LingoDeskTokens.of(context);
-    // On a phone the nav is a bottom bar carrying one Settings entry, so
-    // the rail is not there to move between panes and the pane has to
-    // offer that itself. This asks the window's size class, not the
-    // pane's: a tablet leaves the page a compact-width column but still
-    // shows the rail beside it, and two navigations would be one too many.
-    final needsSwitcher =
-        AppShellScope.maybeOf(context)?.sizeClass.isCompact ?? false;
 
     return ColoredBox(
       color: tokens.background,
@@ -60,12 +57,86 @@ class SettingsPane extends StatelessWidget {
                 Crumb(LocaleKeys.navSettings.tr()),
                 Crumb(title),
               ],
+              actions: actions,
             ),
-            if (needsSwitcher) const SettingsPaneSwitcher(),
             Expanded(
-              child: _Body(listenable: listenable, builder: builder),
+              child: ResponsiveBuilder(
+                builder: (context, size, _) {
+                  final body = _Body(listenable: listenable, builder: builder);
+
+                  // A phone has no width to give away, so the panes stay a
+                  // scrolling row above the content. Anything wider gets
+                  // the list beside it, where the whole set is readable at
+                  // once and the eye does not have to scan sideways to
+                  // find out what else exists.
+                  if (size.isBelow(WindowSizeClass.medium)) {
+                    return Column(
+                      children: [
+                        const SettingsPaneSwitcher(),
+                        Expanded(child: body),
+                      ],
+                    );
+                  }
+
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SettingsPaneRail(),
+                      Expanded(child: body),
+                    ],
+                  );
+                },
+              ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The settings panes as a vertical list beside their content.
+///
+/// Same source and same rows as [SettingsPaneSwitcher] — only the axis
+/// differs — so a pane added to [kSettingsPanes] appears in both without a
+/// second list to keep in step.
+class SettingsPaneRail extends StatelessWidget {
+  const SettingsPaneRail({super.key});
+
+  /// Wide enough for the longest label without wrapping, narrow enough
+  /// that the pane it introduces still gets the page.
+  static const double width = 208;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = LingoDeskTokens.of(context);
+    final location = GoRouterState.of(context).uri.path;
+
+    return SizedBox(
+      width: width,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: tokens.background,
+          border: Border(right: BorderSide(color: tokens.border)),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(12, 16, 12, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final pane in kSettingsPanes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: _PanePill(
+                    destination: pane,
+                    selected: pane.isActive(location),
+                    // Full width, so the whole row is the target and the
+                    // labels line up as a list rather than a ragged edge.
+                    stretch: true,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -108,18 +179,15 @@ class _Body extends StatelessWidget {
 
 /// Moves between the settings panes when the sidebar isn't there to.
 ///
-/// Reads the same [kAppDestinations] the rail does, filtered to the
-/// settings group, so a pane added to the nav shows up here without a
-/// second list to remember.
+/// Reads [kSettingsPanes], the single list of panes, so adding one shows
+/// up here without a second place to remember.
 class SettingsPaneSwitcher extends StatelessWidget {
   const SettingsPaneSwitcher({super.key});
 
   @override
   Widget build(BuildContext context) {
     final tokens = LingoDeskTokens.of(context);
-    final panes = kAppDestinations
-        .where((destination) => destination.group == NavGroup.settings)
-        .toList();
+    const panes = kSettingsPanes;
     final location = GoRouterState.of(context).uri.path;
 
     return DecoratedBox(
@@ -148,10 +216,18 @@ class SettingsPaneSwitcher extends StatelessWidget {
 }
 
 class _PanePill extends StatelessWidget {
-  const _PanePill({required this.destination, required this.selected});
+  const _PanePill({
+    required this.destination,
+    required this.selected,
+    this.stretch = false,
+  });
 
   final AppDestination destination;
   final bool selected;
+
+  /// Fill the available width instead of hugging the label — what the
+  /// vertical rail wants, and what a horizontal row must not do.
+  final bool stretch;
 
   @override
   Widget build(BuildContext context) {
@@ -176,16 +252,32 @@ class _PanePill extends StatelessWidget {
             ),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: stretch ? MainAxisSize.max : MainAxisSize.min,
             children: [
               LingoDeskIcon(destination.icon, size: 17, color: foreground),
               const SizedBox(width: 8),
-              Text(
-                destination.labelKey.tr(),
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(color: foreground),
-              ),
+              // In the rail the row is a fixed width, so a long label in a
+              // wordier locale has to fold rather than overflow. In the
+              // horizontal row it must stay unbounded or every pill would
+              // stretch to fill the viewport.
+              if (stretch)
+                Expanded(
+                  child: Text(
+                    destination.labelKey.tr(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelLarge?.copyWith(color: foreground),
+                  ),
+                )
+              else
+                Text(
+                  destination.labelKey.tr(),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: foreground),
+                ),
             ],
           ),
         ),

@@ -133,7 +133,7 @@ Future<void> init() async {
   // Repositories
   // ==========================================
   getIt.registerLazySingleton<AppRepository>(
-    () => AppRepositoryImpl(localDataSource: getIt()),
+    () => AppRepositoryImpl(localDataSource: getIt(), snapshotStore: getIt()),
   );
   getIt.registerLazySingleton<AppIconRepository>(
     () => AppIconRepositoryImpl(dataSource: getIt()),

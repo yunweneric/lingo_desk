@@ -150,6 +150,7 @@
       "colUpdated": "Zmieniono",
       "complete": "ukończone",
       "hideLanguages": "Ukryj języki",
+      "inCloud": "W Twojej przestrzeni roboczej w chmurze",
       "less": "Mniej",
       "noMatches": "Żadna aplikacja nie pasuje do wyszukiwania.",
       "searchSubtitle": "{matches} z {total} aplikacji pasuje do „{query}”",
@@ -188,6 +189,7 @@
   },
   "cloud": {
     "apply": "Zastosuj {count} zmian",
+    "breadcrumb": "Chmura",
     "delete": "Usuń z chmury",
     "deleteBody": "Kopia w Twojej przestrzeni w chmurze zostanie usunięta. Aplikacja na tym komputerze pozostaje nienaruszona.",
     "deleteTitle": "Usunąć {name} z chmury?",
@@ -206,10 +208,12 @@
     },
     "menuEntry": "Przestrzeń w chmurze",
     "pull": "Pobierz z chmury",
+    "pullHint": "Odczytuje kopię z chmury i pokazuje każdą różnicę, zanim cokolwiek tu zapisze.",
     "pullNew": "Pobierz na ten komputer",
     "pulledNoneToast": "Nic nie pobrano - Twoje wartości zostały zachowane.",
     "pulledToast": "Pobrano {count} zmian z chmury.",
     "push": "Wyślij do chmury",
+    "pushHint": "Wysyła klucze i tłumaczenia tej aplikacji, zastępując kopię w Twojej przestrzeni roboczej.",
     "pushedAt": "Wysłano {time}",
     "pushedToast": "Wysłano {name} do Twojej przestrzeni w chmurze.",
     "remoteOnly": {
@@ -438,6 +442,8 @@
     "searchHint": "Szukaj kluczy i wartości",
     "showInFolder": "Pokaż w folderze",
     "sourceText": "Tekst źródłowy",
+    "syncCloudHint": "Wyślij tę aplikację do przestrzeni roboczej lub pobierz to, co już tam jest.",
+    "syncProject": "Folder projektu",
     "title": "Edytor",
     "translate": "Przetłumacz",
     "translateCount": {

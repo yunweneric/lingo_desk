@@ -59,6 +59,14 @@ abstract class EntrySnapshotStore {
   /// synced against [source].
   Future<EntrySnapshot?> read(String appId, SnapshotSource source);
 
+  /// Whether a baseline for [source] exists, without decoding it.
+  ///
+  /// The dashboard asks this once per app on every load purely to mark
+  /// which apps the workspace holds a copy of, and parsing every entry
+  /// map to answer "is there one" would make that load scale with the
+  /// size of the translations rather than with the number of apps.
+  Future<bool> has(String appId, SnapshotSource source);
+
   Future<void> write(
     String appId,
     SnapshotSource source,
@@ -108,6 +116,12 @@ class EntrySnapshotStoreImpl implements EntrySnapshotStore {
         LocaleKeys.errorsSnapshotCorrupt.tr(namedArgs: {'error': e.message}),
       );
     }
+  }
+
+  @override
+  Future<bool> has(String appId, SnapshotSource source) async {
+    final raw = preferences.getString(_keyFor(appId, source));
+    return raw != null && raw.isNotEmpty;
   }
 
   @override

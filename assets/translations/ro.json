@@ -148,6 +148,7 @@
       "colUpdated": "Actualizată",
       "complete": "gata",
       "hideLanguages": "Ascunde limbile",
+      "inCloud": "În spațiul tău de lucru din cloud",
       "less": "Mai puțin",
       "noMatches": "Nicio aplicație nu se potrivește căutării tale.",
       "searchSubtitle": "{matches} din {total} aplicații se potrivesc cu „{query}”",
@@ -186,6 +187,7 @@
   },
   "cloud": {
     "apply": "Aplică {count} modificări",
+    "breadcrumb": "Cloud",
     "delete": "Elimină din cloud",
     "deleteBody": "Copia din spațiul tău din cloud este ștearsă. Aplicația de pe acest calculator rămâne neatinsă.",
     "deleteTitle": "Elimini {name} din cloud?",
@@ -204,10 +206,12 @@
     },
     "menuEntry": "Spațiu în cloud",
     "pull": "Descarcă din cloud",
+    "pullHint": "Citește copia din cloud și arată fiecare diferență înainte de a scrie ceva aici.",
     "pullNew": "Descarcă pe acest calculator",
     "pulledNoneToast": "Nu s-a descărcat nimic - valorile tale au fost păstrate.",
     "pulledToast": "S-au descărcat {count} modificări din cloud.",
     "push": "Trimite în cloud",
+    "pushHint": "Încarcă cheile și traducerile acestei aplicații, înlocuind copia din spațiul tău de lucru.",
     "pushedAt": "Trimisă {time}",
     "pushedToast": "{name} a fost trimisă în spațiul tău din cloud.",
     "remoteOnly": {
@@ -424,6 +428,8 @@
     "searchHint": "Caută chei și valori",
     "showInFolder": "Arată în folder",
     "sourceText": "Text sursă",
+    "syncCloudHint": "Trimite această aplicație în spațiul tău de lucru sau adu ce este deja acolo.",
+    "syncProject": "Folderul proiectului",
     "title": "Editor",
     "translate": "Tradu",
     "translateCount": {

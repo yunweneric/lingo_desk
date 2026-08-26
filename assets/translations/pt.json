@@ -146,6 +146,7 @@
       "colUpdated": "Atualizada",
       "complete": "completos",
       "hideLanguages": "Ocultar idiomas",
+      "inCloud": "No seu espaço de trabalho na nuvem",
       "less": "Menos",
       "noMatches": "Nenhuma app corresponde à sua pesquisa.",
       "searchSubtitle": "{matches} de {total} apps correspondem a «{query}»",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "Aplicar {count} alterações",
+    "breadcrumb": "Nuvem",
     "delete": "Remover da nuvem",
     "deleteBody": "A cópia no seu espaço na nuvem é eliminada. A app nesta máquina não é alterada.",
     "deleteTitle": "Remover {name} da nuvem?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Espaço na nuvem",
     "pull": "Obter da nuvem",
+    "pullHint": "Lê a cópia na nuvem e mostra todas as diferenças antes de escrever aqui.",
     "pullNew": "Obter para esta máquina",
     "pulledNoneToast": "Nada obtido - os seus valores foram mantidos.",
     "pulledToast": "Obtidas {count} alterações da nuvem.",
     "push": "Enviar para a nuvem",
+    "pushHint": "Envia as chaves e traduções desta app, substituindo a cópia no seu espaço de trabalho.",
     "pushedAt": "Enviada {time}",
     "pushedToast": "{name} enviada para o seu espaço na nuvem.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Pesquisar chaves e valores",
     "showInFolder": "Mostrar na pasta",
     "sourceText": "Texto de origem",
+    "syncCloudHint": "Envie esta app para o seu espaço de trabalho, ou traga o que já está lá.",
+    "syncProject": "Pasta do projeto",
     "title": "Editor",
     "translate": "Traduzir",
     "translateCount": {

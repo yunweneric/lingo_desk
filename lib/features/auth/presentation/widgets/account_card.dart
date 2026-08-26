@@ -31,7 +31,7 @@ class AccountCard extends StatelessWidget {
             children: [
               AppAvatar(
                 name: user.label,
-                initials: _initialsOf(user.label),
+                initials: user.initials,
                 iconImage: null,
                 size: 44,
               ),
@@ -77,24 +77,6 @@ class AccountCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  /// Up to two uppercase letters, matching how the sidebar builds its
-  /// badge from the local profile name.
-  static String _initialsOf(String label) {
-    final words = label
-        .trim()
-        .split(RegExp(r'[\s._-]+'))
-        .where((word) => word.isNotEmpty)
-        .toList();
-    if (words.isEmpty) {
-      return '?';
-    }
-    if (words.length == 1) {
-      final word = words.first;
-      return word.substring(0, word.length >= 2 ? 2 : 1).toUpperCase();
-    }
-    return (words[0].substring(0, 1) + words[1].substring(0, 1)).toUpperCase();
   }
 }
 

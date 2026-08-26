@@ -146,6 +146,7 @@
       "colUpdated": "更新时间",
       "complete": "已完成",
       "hideLanguages": "隐藏语言",
+      "inCloud": "已在你的云工作区",
       "less": "收起",
       "noMatches": "没有应用符合你的搜索。",
       "searchSubtitle": "{total} 个应用中有 {matches} 个匹配「{query}」",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "应用 {count} 项更改",
+    "breadcrumb": "云端",
     "delete": "从云端移除",
     "deleteBody": "云端工作区中的副本将被删除。本机上的应用不受影响。",
     "deleteTitle": "从云端移除 {name}？",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "云端工作区",
     "pull": "从云端拉取",
+    "pullHint": "读取云端副本，并在写入之前展示每一处差异。",
     "pullNew": "拉取到本机",
     "pulledNoneToast": "未拉取任何内容 - 已保留您的值。",
     "pulledToast": "已从云端拉取 {count} 项更改。",
     "push": "上传到云端",
+    "pushHint": "上传该应用的键和译文，替换你工作区中的副本。",
     "pushedAt": "上传于 {time}",
     "pushedToast": "已将 {name} 上传到您的云端工作区。",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "搜索键和内容",
     "showInFolder": "在文件夹中显示",
     "sourceText": "源文本",
+    "syncCloudHint": "把这个应用推送到你的工作区，或拉取已经在那里的内容。",
+    "syncProject": "项目文件夹",
     "title": "编辑器",
     "translate": "翻译",
     "translateCount": {

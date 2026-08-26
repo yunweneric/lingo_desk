@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/localization/export.dart';
 import '../../../../core/router/app_router.dart';
-import '../../../../core/sync/export.dart';
 import '../../../../core/theme/lingo_desk_tokens.dart';
 import '../../../../core/widgets/lingo_desk_toast.dart';
 import '../../../../core/widgets/workspace_scaffold.dart';
@@ -14,12 +13,12 @@ import '../../../app_management/domain/entities/app.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../../auth/presentation/widgets/account_card.dart';
-import '../../../project_sync/presentation/widgets/sync_change_group.dart';
 import '../../../settings/presentation/pages/settings_pane.dart';
 import '../bloc/cloud_sync_bloc.dart';
 import '../bloc/cloud_sync_event.dart';
 import '../bloc/cloud_sync_state.dart';
 import '../widgets/cloud_app_tile.dart';
+import '../widgets/cloud_pull_review.dart';
 import '../widgets/local_app_tile.dart';
 
 /// The signed-in user's cloud workspace: what has been pushed, and the way
@@ -129,7 +128,7 @@ class _CloudWorkspaceViewState extends State<_CloudWorkspaceView> {
           // between two values needs the width, and it is a modal decision
           // in any case.
           if (state.pull != null) {
-            return _PullReview(state: state, bloc: bloc);
+            return CloudPullReview(state: state, bloc: bloc);
           }
 
           return _Listing(state: state, bloc: bloc);
@@ -280,107 +279,6 @@ class _Listing extends StatelessWidget {
     if (confirmed ?? false) {
       bloc.add(DeleteCloudAppEvent(id));
     }
-  }
-}
-
-/// The pull review — the same widget the project sync uses, with the
-/// incoming side relabelled. Reusing it is what makes a cloud pull
-/// conflict-aware without a second implementation of the same decision.
-class _PullReview extends StatelessWidget {
-  const _PullReview({required this.state, required this.bloc});
-
-  final CloudSyncState state;
-  final CloudSyncBloc bloc;
-
-  @override
-  Widget build(BuildContext context) {
-    final report = state.pull!;
-    final tokens = LingoDeskTokens.of(context);
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                LocaleKeys.cloudReviewTitle.tr(),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: tokens.foreground,
-                ),
-              ),
-            ),
-            TextButton(
-              onPressed: () => bloc.add(CancelPullEvent()),
-              child: Text(LocaleKeys.commonCancel.tr()),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          LocaleKeys.syncSummaryTitle.tr(
-            namedArgs: {'count': '${report.diff.changes.length}'},
-          ),
-          style: theme.textTheme.bodySmall?.copyWith(color: tokens.muted),
-        ),
-        if (state.undecidedConflicts > 0) ...[
-          const SizedBox(height: 6),
-          Text(
-            LocaleKeys.syncUndecided.tr(
-              namedArgs: {'count': '${state.undecidedConflicts}'},
-            ),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: LingoDeskStatusStyle.resolve(
-                tokens,
-                LingoDeskStatus.error,
-              ).accent,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            TextButton(
-              onPressed: () => bloc.add(
-                AllPullDirectionsSetEvent(ChangeDirection.takeIncoming),
-              ),
-              child: Text(LocaleKeys.syncTakeAllDisk.tr()),
-            ),
-            TextButton(
-              onPressed: () => bloc.add(
-                AllPullDirectionsSetEvent(ChangeDirection.keepLocal),
-              ),
-              child: Text(LocaleKeys.syncKeepAllMine.tr()),
-            ),
-            const Spacer(),
-            FilledButton(
-              onPressed: state.isApplyingPull
-                  ? null
-                  : () => bloc.add(ApplyPullEvent()),
-              child: Text(
-                LocaleKeys.cloudApply.tr(
-                  namedArgs: {'count': '${state.pullIncomingCount}'},
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        for (final entry in report.diff.byKey.entries)
-          SyncChangeGroup(
-            translationKey: entry.key,
-            changes: entry.value,
-            directions: state.pullDirections,
-            decided: state.pullDecided,
-            incomingLabel: LocaleKeys.cloudValueInCloud.tr(),
-            onChangeDirection: (id, direction) =>
-                bloc.add(PullDirectionSetEvent(id, direction)),
-          ),
-      ],
-    );
   }
 }
 

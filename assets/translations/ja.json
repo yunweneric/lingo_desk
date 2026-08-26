@@ -146,6 +146,7 @@
       "colUpdated": "更新",
       "complete": "完了",
       "hideLanguages": "言語を隠す",
+      "inCloud": "クラウドワークスペースにあります",
       "less": "閉じる",
       "noMatches": "検索に一致するアプリはありません。",
       "searchSubtitle": "{total} 件中 {matches} 件が「{query}」に一致",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "{count} 件の変更を適用",
+    "breadcrumb": "クラウド",
     "delete": "クラウドから削除",
     "deleteBody": "クラウドワークスペース内のコピーが削除されます。このマシン上のアプリはそのままです。",
     "deleteTitle": "{name} をクラウドから削除しますか？",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "クラウドワークスペース",
     "pull": "クラウドから取得",
+    "pullHint": "クラウドのコピーを読み込み、ここに書き込む前にすべての差分を表示します。",
     "pullNew": "このマシンに取得",
     "pulledNoneToast": "何も取得しませんでした - 値はそのまま保持されました。",
     "pulledToast": "クラウドから {count} 件の変更を取得しました。",
     "push": "クラウドにアップロード",
+    "pushHint": "このアプリのキーと翻訳をアップロードし、ワークスペースのコピーを置き換えます。",
     "pushedAt": "{time} にアップロード",
     "pushedToast": "{name} をクラウドワークスペースにアップロードしました。",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "キーと値を検索",
     "showInFolder": "フォルダで表示",
     "sourceText": "原文",
+    "syncCloudHint": "このアプリをワークスペースへ送るか、そこにあるものを取り込みます。",
+    "syncProject": "プロジェクトフォルダ",
     "title": "エディタ",
     "translate": "翻訳",
     "translateCount": {

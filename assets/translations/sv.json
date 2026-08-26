@@ -146,6 +146,7 @@
       "colUpdated": "Uppdaterad",
       "complete": "klara",
       "hideLanguages": "Dölj språk",
+      "inCloud": "I din molnarbetsyta",
       "less": "Mindre",
       "noMatches": "Ingen app matchar din sökning.",
       "searchSubtitle": "{matches} av {total} appar matchar ”{query}”",
@@ -184,6 +185,7 @@
   },
   "cloud": {
     "apply": "Tillämpa {count} ändringar",
+    "breadcrumb": "Moln",
     "delete": "Ta bort från molnet",
     "deleteBody": "Kopian i din molnyta tas bort. Appen på den här datorn rörs inte.",
     "deleteTitle": "Ta bort {name} från molnet?",
@@ -202,10 +204,12 @@
     },
     "menuEntry": "Molnyta",
     "pull": "Hämta från molnet",
+    "pullHint": "Läser molnkopian och visar varje skillnad innan något skrivs här.",
     "pullNew": "Hämta till den här datorn",
     "pulledNoneToast": "Inget hämtat - dina värden behölls.",
     "pulledToast": "Hämtade {count} ändringar från molnet.",
     "push": "Skicka till molnet",
+    "pushHint": "Laddar upp appens nycklar och översättningar och ersätter kopian i din arbetsyta.",
     "pushedAt": "Skickad {time}",
     "pushedToast": "{name} skickades till din molnyta.",
     "remoteOnly": {
@@ -410,6 +414,8 @@
     "searchHint": "Sök nycklar och värden",
     "showInFolder": "Visa i mappen",
     "sourceText": "Källtext",
+    "syncCloudHint": "Skicka appen till din arbetsyta, eller hämta det som redan finns där.",
+    "syncProject": "Projektmapp",
     "title": "Redigerare",
     "translate": "Översätt",
     "translateCount": {

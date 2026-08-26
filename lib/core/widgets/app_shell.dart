@@ -9,6 +9,7 @@ import '../../features/app_management/presentation/bloc/app_management_event.dar
 import '../../features/app_management/presentation/bloc/app_management_state.dart';
 import '../di/injection_container.dart';
 import '../preferences/app_settings_controller.dart';
+import '../preferences/auth_controller.dart';
 import '../responsive/breakpoints.dart';
 import '../responsive/touch.dart';
 import '../router/app_router.dart';
@@ -96,6 +97,27 @@ const List<AppDestination> kAppDestinations = [
     isActive: _isImport,
     onTap: openImportProject,
   ),
+  // Six settings panes behind one door. They used to sit here as six
+  // separate rows, which made the rail longer than the work it led to —
+  // and buried Dashboard, Apps and Import among things you touch once.
+  // The panes now live in [kSettingsPanes] and are reached through
+  // [SettingsPaneSwitcher], exactly as the phone's bottom bar already
+  // did it.
+  AppDestination(
+    labelKey: LocaleKeys.navSettings,
+    icon: HugeIcons.strokeRoundedSettings01,
+    group: NavGroup.settings,
+    isActive: _isAnySettings,
+    onTap: _goProfile,
+  ),
+];
+
+/// The settings panes, in the order they appear in the switcher.
+///
+/// Not sidebar destinations any more: one Settings entry leads here, and
+/// [SettingsPaneSwitcher] moves between them once you have arrived. Adding
+/// a pane means adding it here and nowhere else.
+const List<AppDestination> kSettingsPanes = [
   AppDestination(
     labelKey: LocaleKeys.navProfile,
     icon: HugeIcons.strokeRoundedUserCircle,
@@ -177,6 +199,11 @@ const List<AppDestination> kBottomNavDestinations = [
     onTap: _goProfile,
   ),
 ];
+
+/// How many sidebar entries a group has, so an empty one renders nothing
+/// and a single-entry one renders no heading.
+int _countIn(NavGroup group) =>
+    kAppDestinations.where((d) => d.group == group).length;
 
 bool _isDashboard(String location) => location == AppRoutes.dashboard;
 
@@ -431,7 +458,15 @@ class AppSidebar extends StatelessWidget {
                   _SidebarFooter(
                     collapsed: collapsed,
                     onTap: () {
-                      context.go(AppRoutes.settingsProfile);
+                      // Follow whatever the card is showing: the account
+                      // lives on the cloud page, the local profile in
+                      // settings. Tapping a signed-in identity and landing
+                      // on the local profile would not follow.
+                      context.go(
+                        getIt<AuthController>().isSignedIn
+                            ? AppRoutes.settingsCloud
+                            : AppRoutes.settingsProfile,
+                      );
                       onItemTap?.call();
                     },
                   ),
@@ -475,7 +510,7 @@ class _SidebarSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final (index, group) in NavGroup.values.indexed) ...[
-          if (!collapsed)
+          if (!collapsed && _countIn(group) > 1)
             Padding(
               padding: EdgeInsets.fromLTRB(10, index == 0 ? 0 : 18, 10, 8),
               child: Text(
@@ -484,8 +519,10 @@ class _SidebarSection extends StatelessWidget {
               ),
             )
           // The first group needs no rule above it — the mark already
-          // separates it from the top of the rail.
-          else if (index != 0)
+          // separates it from the top of the rail. A single-entry group
+          // gets the rule rather than a heading: "SETTINGS / Settings"
+          // reads as a mistake.
+          else if (index != 0 && _countIn(group) > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
               child: Divider(color: tokens.border, height: 1, thickness: 1),
@@ -641,10 +678,19 @@ class _SidebarFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = LingoDeskTokens.of(context);
     final settings = getIt<AppSettingsController>();
+    final auth = getIt<AuthController>();
 
+    // Both can change what this card says, so it listens to both: the
+    // local profile while signed out, the account once signed in.
     return ListenableBuilder(
-      listenable: settings,
+      listenable: Listenable.merge([settings, auth]),
       builder: (context, _) {
+        // A signed-in account speaks for the workspace; the local profile
+        // is the fallback identity for when nobody is.
+        final user = auth.user;
+        final name = user?.label ?? settings.profileName;
+        final initials = user?.initials ?? settings.profileInitials;
+
         final avatar = Container(
           width: 34,
           height: 34,
@@ -657,7 +703,7 @@ class _SidebarFooter extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
-            settings.profileInitials,
+            initials,
             style: TextStyle(
               color: tokens.onBrand,
               fontWeight: FontWeight.w800,
@@ -667,7 +713,9 @@ class _SidebarFooter extends StatelessWidget {
 
         if (collapsed) {
           return Tooltip(
-            message: settings.profileName,
+            // The email is the useful half when signed in: the name is
+            // already the letters on the tile.
+            message: user == null ? name : '$name\n${user.email}',
             child: InkWell(
               onTap: onTap,
               borderRadius: BorderRadius.circular(12),
@@ -679,9 +727,15 @@ class _SidebarFooter extends StatelessWidget {
           );
         }
 
-        final subtitle = settings.profileEmail.isEmpty
-            ? LocaleKeys.navLocalStorage.tr()
-            : settings.profileEmail;
+        final subtitle = switch (user) {
+          // Signed in: say who, so it is obvious which account a push
+          // would go to.
+          final signedIn? => signedIn.email,
+          _ when settings.profileEmail.isNotEmpty => settings.profileEmail,
+          // Nobody signed in and no local email: name the storage instead,
+          // which is the honest description of where the work lives.
+          _ => LocaleKeys.navLocalStorage.tr(),
+        };
 
         // Deliberately not lifted on hover: this card is a button, and a
         // target that rises out from under the pointer is a target you
@@ -705,7 +759,7 @@ class _SidebarFooter extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        settings.profileName,
+                        name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelLarge,
@@ -723,6 +777,14 @@ class _SidebarFooter extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (user != null) ...[
+                  LingoDeskIcon(
+                    HugeIcons.strokeRoundedCloud,
+                    size: 15,
+                    color: tokens.accent,
+                  ),
+                  const SizedBox(width: 6),
+                ],
                 LingoDeskIcon(
                   HugeIcons.strokeRoundedMoreHorizontal,
                   size: 18,
